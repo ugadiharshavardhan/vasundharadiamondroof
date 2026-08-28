@@ -1,0 +1,758 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ============================================================
+   DESIGN SYSTEM — Vasundhara Diamond Roofs
+   "Countless Tales of Precious"
+
+   Tier 1: brand primitives (raw palette)
+   Tier 2: semantic tokens (what the UI actually consumes)
+   ============================================================ */
+
+@theme {
+  /* ---------- Tier 1: brand primitives ----------
+
+     THE HOUSE, IN ONE PARAGRAPH. Vasundhara is a contemporary jewellery
+     house rooted in India's royal artistic heritage — in that order. The
+     identity is drawn out of an old royal archive: miniature painting,
+     palace mural, textile, manuscript margin. But it is TRANSLATED into a
+     contemporary editorial experience, not reproduced. The balance the
+     whole system is tuned to is roughly 75/25 — contemporary luxury first,
+     heritage art second.
+
+     WHAT THAT MEANS IN PRACTICE, and it is the rule most easily broken:
+     IVORY IS THE SITE. Warm ivory is the dominant canvas and it should win
+     by a wide margin — more of the page is ivory than is everything else
+     put together. The deep grounds are punctuation. Heritage red,
+     terracotta and gold are ornament and pattern. When a page starts to
+     read as "an ethnic site" that ratio has slipped, and the fix is always
+     to take colour away, never to rebalance it with more.
+
+     NINE COLOURS ARE THE BRAND, and each has exactly one job:
+
+       WARM IVORY          the canvas. The reading surface. Never #FFFFFF.
+       WARM CREAM          the raised surface — cards, alt bands, archive.
+       DEEP NAVY           the night ground. Hero, editorial full-bleed.
+       DEEP TEAL           craftsmanship, and the selected heritage bands.
+       DEEP BURGUNDY       dramatic and emotional passages ONLY. Rare.
+       LIGHT HERITAGE RED  the pattern colour. Ornament and linework.
+       DUSTY TERRACOTTA    heritage red's warmer neighbour, for art only.
+       ANTIQUE GOLD        linework, hairlines, rules, the emblem.
+       SOFT GOLD           gold's dark-ground voice.
+
+     WHY NAVY, AND NOT A NEUTRAL BLACK. The deep indigo ground is the most
+     recognisable single thing about a Rajasthani miniature — the borders,
+     the night skies and the field a court scene is set against are all
+     that blue. A neutral black would be the generic-luxury choice and it
+     would throw away the one piece of heritage colour that costs the page
+     nothing to carry.
+
+     THREE HUES ARE RATIONED HARD. Burgundy appears on ONE band and it is
+     the emotional one. Heritage red is pattern and ornament, never a text
+     ground (see the note on --color-brand-heritage-red). Gold is an accent
+     and never a surface. If a fourth deep ground is being reached for, the
+     answer is a different VALUE of navy or teal, not a new hue.
+
+     NEVER BRIGHT YELLOW GOLD. Both display golds here are antique —
+     desaturated and browned. A saturated yellow reads as costume jewellery
+     and as a template, and it is the fastest way to lose the art direction
+     entirely. */
+
+  /* ---- THE INKS. Deep charcoal reads; warm grey supports. Both are warm
+          on purpose: a neutral grey on warm ivory reads as a rendering
+          fault rather than as a colour choice. ---- */
+  --color-brand-charcoal: #23201c;
+  --color-brand-charcoal-soft: #5c554a;
+
+  /* ---- THE GROUNDS, LIGHT. Ivory is the site; cream is the one step up
+          from it. There is no third light value and there should not be:
+          two adjacent light bands separate by taking these two, and a
+          third near-ivory is a distinction nobody can see. ---- */
+  --color-brand-ivory: #f6f0eb; /* THE canvas */
+  --color-brand-cream: #e4dbcf; /* raised surface, cards, alt bands */
+
+  /* ---- THE GROUNDS, DEEP. Three, and each owns a kind of section:
+
+            navy   the night. Hero, and the full-bleed editorial frame.
+            teal   the workshop. Craftsmanship, heritage, the footer.
+            burg   the emotional register. ONE band, and it earns it. ---- */
+  --color-brand-navy: #122c29;
+  --color-brand-teal: #153f3c;
+  --color-brand-burgundy: #3b1518;
+
+  /* ---- HERITAGE RED. The colour the pattern system is built on, and the
+          one that replaced the heavy maroon grounds the site used to carry.
+
+          IT IS NOT A TEXT GROUND, and that is a measured limit rather than
+          a preference: ivory on #a85f55 lands at 4.00:1 and charcoal at
+          3.42:1, so nothing legible can sit on it as a full band. It is
+          correct as pattern, linework, ornament, and as a wash under about
+          20%. A band that wants to feel red takes BURGUNDY as its ground
+          and prints the red pattern over it — which is also the more
+          period-accurate reading, since that is how a red manuscript
+          border actually sits against its field. ---- */
+  --color-brand-heritage-red: #a85f55;
+  --color-brand-terracotta: #b96f65; /* dusty, one step warmer — art only */
+
+  /* Heritage red darkened until it holds type on ivory (5.16:1) and on
+     cream (4.55:1). It exists so a red LABEL can be legible rather than
+     merely decorative — the same job gold-ink does for gold. */
+  --color-brand-red-ink: #8f5148;
+
+  /* ---- ANTIQUE GOLD. The colour a visitor should be able to name after
+          leaving. Four values, because gold has to work on five grounds
+          and two hexes cannot:
+
+            gold        THE brand gold. Hairlines, rules, borders, ornament,
+                        the emblem. Decorative — it is never asked to be
+                        read as text on a light ground.
+            gold-soft   the same metal lifted. Ornament on the deep grounds,
+                        and pattern wherever gold needs more presence.
+            gold-ink    gold darkened until it holds 5.16:1 on ivory and
+                        4.55:1 on cream, so a gold EYEBROW is legible.
+            gold-leaf   gold lifted until it holds 4.52:1 on teal — the
+                        tightest of the three deep grounds — and 8.23:1 on
+                        navy. The dark-ground text voice.
+
+          The -ink and -leaf values are DERIVED, not decorative. Do not
+          re-point them at the display golds to "keep the palette pure":
+          that trade is a whole tier of type falling under AA. ---- */
+  --color-brand-gold: #b78a4c;
+  --color-brand-gold-soft: #d8a865;
+  --color-brand-gold-ink: #795d3a;
+  --color-brand-gold-leaf: #d0b280;
+
+  /* ---------- Tier 2: semantic tokens ----------
+
+     `accent` is the LIGHT-ground voice — antique gold darkened until it
+     holds text. `accent-light` is the DARK-ground voice — gold leaf, which
+     the hero and every .on-inverse block reads. Never re-point
+     `accent-light` at something that only works on paper.
+
+     Borders are gold, not grey. A neutral hairline is the fastest way to
+     make a heritage page look generic; the house rules its panels in gold
+     the way its brocade does. */
+  --color-background: var(--color-brand-ivory);
+  --color-surface: var(--color-brand-cream);
+  --color-surface-inverse: var(--color-brand-navy);
+  --color-text: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
+  --color-border-inverse: color-mix(
+    in srgb,
+    var(--color-brand-gold-soft) 26%,
+    transparent
+  );
+
+  /* On-inverse (text sitting on dark surfaces) */
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+
+  /* ---------- Typography ---------- */
+    --font-display: var(--font-baskerville), var(--font-cormorant), Georgia, serif;
+    --font-heading: var(--font-baskerville), var(--font-cormorant), Georgia, serif;
+    --font-body: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
+    --font-nav: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
+    --font-label: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
+    --font-sans: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
+
+  /* ---------- Spacing scale ----------
+     Wider than before. Luxury on this site comes from space and hierarchy,
+     never from adding elements. */
+  --spacing-gutter: 1.5rem;
+  --spacing-section: 7rem;
+  --spacing-section-lg: 10rem;
+
+  /* ---------- Grid / layout ---------- */
+  --container-content: 1440px;
+  --container-prose: 42rem;
+
+  /* ---------- Motion system ----------
+     Three speeds, two curves. Components must not invent their own. */
+  --duration-fast: 200ms;
+  --duration-medium: 400ms;
+  --duration-slow: 900ms;
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Layout constant shared by the sticky header and the mobile menu panel.
+   Kept outside @theme so it can vary per breakpoint.
+
+   This is the height of the whole header BLOCK, gutter included — not of
+   the pill inside it. The pill is that height minus the header's own
+   padding, so raising this number makes the pill taller and the gutter
+   stays put. It went up when the header became a floating pill: the logo
+   is a two-line lockup, and at the old 65px block height the pill came out
+   at 45px and clipped it. */
+:root {
+  --header-height: 4.75rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 5.75rem;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings inherit the display family by default */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-brand-navy);
+  color: var(--color-brand-ivory);
+}
+
+/* ============================================================
+   ACCESSIBILITY DEFAULTS
+   ============================================================ */
+
+/* Visible keyboard focus everywhere. Never remove without replacing. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Dark surfaces need a light focus ring to stay visible */
+.on-inverse :focus-visible {
+  outline-color: var(--color-accent-light);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   THE CHAPTERS
+
+   The page is read as an illustrated manuscript, so the bands are
+   chapters and each chapter has a ground. Every world re-points the SAME
+   semantic tokens, so Button, Media, Container and the type-* scale keep
+   working unchanged inside any of them — nothing needs a per-world
+   variant.
+
+   THE SEQUENCE MATTERS AS MUCH AS THE COLOURS, and the rule is absolute:
+   DARK AND LIGHT STRICTLY ALTERNATE. Two heavy grounds in a row read as
+   one very long dark passage — the drop into the second one means nothing,
+   and the page feels top-heavy exactly where it should feel paced.
+
+      1  Hero                   NIGHT    deep navy         DARK
+      2  House of Vasundhara    —        ivory             light
+      3  Our Tale               EMBER    deep burgundy     DARK
+      4  Heritage Timeline      COURT    ivory + brocade   light
+      5  Craftsmanship          WORKSHOP deep teal         DARK
+      6  Royal Archive          LEAF     warm cream        light
+      7  Worn Across Gen.       NIGHT    deep navy         DARK
+      8  Gallery                LEAF     warm cream        light
+      9  The Reach              —        ivory             light
+     10  Footer                 WORKSHOP deep teal         DARK
+
+   8 into 9 is the only light pair, and it clears the value step: cream
+   into ivory is a full value apart, so the seam still reads.
+
+   FIVE RULES, all easy to break by accident when a band is added:
+
+     Dark and light alternate. Adding a band means re-checking the whole
+       column above, not just the neighbour you inserted next to.
+     One world per section, never two at once.
+     Never put decorative artwork behind a band whose job is to show a
+       photograph — Worn Across Generations and Gallery carry none at all.
+     BURGUNDY APPEARS ONCE, at 3. It is the emotional chapter's ground,
+       not a colour in rotation. The moment it is on two bands it stops
+       signalling anything.
+     Heritage red is never a ground. See the primitive's note above.
+
+   ONE GOTCHA. Inside a world class, use <Button> WITHOUT `inverse`, even
+   on the dark worlds. `inverse` exists to flip a component against the
+   page's default palette — but the world class has already flipped it, so
+   passing both inverts twice and a primary button comes out background-on-
+   background. `variant="primary"` on .world-night is correctly ivory-on-
+   navy; `variant="primary" inverse` is navy-on-navy.
+   ============================================================ */
+
+/* WORLD 01 · THE NIGHT — deep navy, and the deepest ground on the site.
+   The indigo field a miniature is painted on: photography and gold both
+   sit better on a coloured dark than a neutral one, and this particular
+   dark is the one piece of heritage colour the page gets for free.
+   Hero, and the full-bleed editorial frame. */
+.world-night {
+  --color-background: var(--color-brand-navy);
+  --color-surface: #16264a;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 28%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* WORLD 02 · THE WORKSHOP — deep heritage teal, the house's architectural
+   colour. This is where the site talks about how the work is done: the
+   craftsmanship band, and the footer that closes on it.
+
+   `accent` is gold-LEAF, not soft gold. Teal is the tightest of the three
+   deep grounds for gold — the display value lands at 2.89:1 here — and
+   leaf is the value that clears AA at 4.52:1. Swapping it back for a
+   prettier gold puts every eyebrow in this world under the line. */
+.world-workshop {
+  --color-background: var(--color-brand-teal);
+  --color-surface: #0f3d3c;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* WORLD 03 · THE EMBER — deep burgundy, and the ONE band on the site that
+   gets it. It is the emotional register: the chapter where the house talks
+   about what a piece MEANS rather than what it is.
+
+   THE HERITAGE RED LIVES HERE, as pattern over the top rather than as the
+   ground itself. Red on burgundy is the manuscript reading — a red border
+   printed on a dark field — and it is the only place on the site where the
+   two warm colours are allowed to sit together at strength. */
+.world-ember {
+  --color-background: var(--color-brand-burgundy);
+  --color-surface: #4d1d20;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* WORLD 04 · THE LEAF — warm cream, the raised light surface. The archive
+   and the gallery: the bands that hold documents and photographs, where a
+   slightly older paper suits the content better than the canvas ivory.
+
+   It is one clear value step from ivory, which is what lets it sit
+   directly beside an ivory band without the seam disappearing. */
+.world-leaf {
+  --color-background: var(--color-brand-cream);
+  --color-surface: #ddd0ba;
+  --color-text: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 42%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* WORLD 05 · THE COURT — ivory ground, teal structure, gold rules. The
+   world <CourtBrocade> is drawn for; using the artwork outside it puts the
+   wrong ground behind it. */
+.world-court {
+  --color-background: var(--color-brand-ivory);
+  --color-surface: var(--color-brand-cream);
+  --color-text: var(--color-brand-teal);
+  --color-muted: color-mix(in srgb, var(--color-brand-teal) 82%, transparent);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold);
+  --color-border: color-mix(in srgb, var(--color-brand-teal) 28%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* THERE IS NO SIXTH WORLD, and in particular there is no heritage-red one.
+   Red cannot hold type (4.00:1 with ivory, 3.42:1 with charcoal), so a
+   .world-red would be a band that cannot contain a sentence. If a section
+   needs to feel warm, it takes .world-ember and prints red pattern on it.
+
+   Legacy aliases. `.world-jewel` and `.world-tale` were the old teal-night
+   and deep-teal worlds; they map onto their successors so nothing outside
+   the landing page broke when the palette turned over. New code should
+   name the world it means. */
+.world-jewel {
+  --color-background: var(--color-brand-navy);
+  --color-surface: #16264a;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 28%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.world-tale {
+  --color-background: var(--color-brand-teal);
+  --color-surface: #0f3d3c;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.world-earth {
+  --color-background: var(--color-brand-burgundy);
+  --color-surface: #4d1d20;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* ============================================================
+   THE PATTERN SYSTEM
+
+   The Vasundhara monogram — the eight-petal lotus in its jaali net — is
+   the only motif allowed to repeat, and it is drawn once, in
+   src/components/ornament/Emblem.tsx. Everything below controls how it is
+   INKED and how loud it is, never what it looks like.
+
+   THREE FAMILIES, AND ONLY THREE. Each is a colour the pattern may be
+   printed in, and between them they cover every ground on the site:
+
+     .pattern-red     LIGHT HERITAGE RED on ivory, cream and burgundy.
+                      The default family, and the one that replaced the
+                      heavy maroon grounds. It is a printed textile red.
+     .pattern-ivory   WARM IVORY on the deep grounds — navy, teal,
+                      burgundy — where it reads as a woven watermark.
+     .pattern-teal    DEEP TEAL on the light grounds, for the bands that
+                      belong to craftsmanship and architecture.
+
+   Gold is not a fourth family. It is the LINEWORK — the rules, hairlines
+   and tack-stitches that hold the pattern together — and it belongs on
+   every family at once rather than replacing any of them. That is why the
+   emblem's net and points are gold in all three.
+
+   A FOURTH FAMILY IS THE FAILURE MODE, not the extension point. Three
+   inks over five grounds is already enough variety that no two adjacent
+   bands repeat, and each new colour makes the pattern read as decoration
+   rather than as the house's own mark.
+
+   Apply to the pattern WRAPPER, alongside a strength class below.
+   ============================================================ */
+
+.pattern-red {
+  color: var(--color-brand-heritage-red);
+}
+
+.pattern-ivory {
+  color: var(--color-brand-ivory);
+}
+
+.pattern-teal {
+  color: var(--color-brand-teal);
+}
+
+/* The gold linework that rules every family. Used on the hairlines and
+   margin rules that frame a pattern field, not on the pattern itself. */
+.pattern-rule {
+  color: var(--color-brand-gold);
+}
+
+/* ------------------------------------------------------------
+   PATTERN STRENGTH
+
+   A signature loses its meaning the moment it becomes wallpaper. So the
+   pattern is graded rather than applied: it strengthens as the page goes
+   deeper and returns at full strength only to close.
+
+     .emblem-whisper    hero — present, not perceptible as a motif
+     .emblem-quiet      storytelling bands, usually masked to one edge
+     .emblem-present    collection and archive bands
+     .emblem-signature  the footer, where it signs off
+
+   These are tuned for the monogram specifically. Full artwork uses the
+   heritage-art scale instead — see <HeritageBackground>.
+   ------------------------------------------------------------ */
+
+.emblem-whisper {
+  opacity: 0.05;
+}
+
+.emblem-quiet {
+  opacity: 0.08;
+}
+
+.emblem-present {
+  opacity: 0.13;
+}
+
+.emblem-signature {
+  opacity: 0.2;
+}
+
+/* ============================================================
+   THE HERITAGE ART SCALE
+
+   Full artwork — peacocks, palace arcades, flowering trees, floral
+   clusters — is not pattern and does not take the emblem strengths. It is
+   larger, it is asymmetric, and it is placed once rather than tiled, so it
+   needs its own scale with a different ceiling.
+
+   FOUR STRENGTHS, AND THE CHOICE IS ABOUT WHAT IS OVER THE ARTWORK, not
+   about how much you like it:
+
+     .art-buried    0.08   directly behind body copy. The artwork is a
+                           texture you feel, never a shape you read.
+     .art-quiet     0.14   behind a heading or a wide margin. The default.
+     .art-present   0.22   beside content, in a column of its own.
+     .art-exposed   0.34   ISOLATED — nothing over it at all. An empty
+                           margin, a corner, a band edge. This is the only
+                           strength that may read as a picture, and it is
+                           wrong the moment text crosses it.
+
+   THE CEILING IS 0.34 AND IT IS NOT NEGOTIABLE ON TEXT. The artwork must
+   feel DISCOVERED — cropped, faded, half-seen at the edge of a band, the
+   way a mural survives on a wall. Artwork at full strength behind a
+   paragraph is a stock background, which is the exact failure this system
+   exists to avoid.
+   ============================================================ */
+
+.art-buried {
+  opacity: 0.08;
+}
+
+.art-quiet {
+  opacity: 0.14;
+}
+
+.art-present {
+  opacity: 0.22;
+}
+
+.art-exposed {
+  opacity: 0.34;
+}
+
+/* ============================================================
+   TYPOGRAPHY HIERARCHY
+
+   FIVE ROLES. Every piece of type on the site is exactly one of these,
+   and the whole point is that no two of them look alike:
+
+     DISPLAY   the tagline. Once per page, enormous, serif.
+     HEADING   h1 for a page, h2 for a chapter, h3 for a card.
+     EYEBROW   wide-tracked uppercase sans. Names the chapter.
+     BODY      readable sans. Lead is its one larger cousin.
+     META      small, quiet sans. Captions, years, credits, counts.
+
+   THE STEPS BETWEEN THEM ARE DELIBERATE. The earlier scale had h3 running
+   to 2rem against an h2 that started at 2.125rem, so a card title and the
+   chapter heading above it were the same object at a glance and the page
+   read flat. h3 is now capped a full step below where h2 starts: at any
+   viewport width, a chapter heading is unambiguously larger than the card
+   titles under it.
+
+   WEIGHT IS PART OF THE HIERARCHY TOO. Cormorant is a high-contrast face
+   drawn for display sizes; at 400 it holds beautifully above ~2.5rem and
+   goes visibly thin below it. So display and h1/h2 stay at 400 — the
+   elegance IS the light weight — and h3, which lives at card size, steps
+   up to 500 to stay solid. Do not "fix" a thin-looking heading by
+   shrinking it; either raise the weight or give it more room.
+
+   The display sizes run larger than a conventional site's on purpose.
+   Editorial weight comes from one very large line with room around it,
+   not from several medium ones competing. If a heading looks too big in
+   isolation, the fix is almost always more space around it, not less
+   size.
+   ============================================================ */
+
+/* THE TAGLINE VOICE. Once per page, and only for the brand's own words —
+   never for a section heading, however important the section. */
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.022em;
+}
+
+.type-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+}
+
+/* Chapter heading. Starts where h3 stops. */
+.type-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+}
+
+/* Card / sub heading. Capped well below h2's floor, and one weight up so
+   it stays solid at a size Cormorant would otherwise render thin. */
+.type-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.002em;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 768px) {
+  .type-body {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Lead paragraph — the one line under a chapter heading. Sized between
+   body and h3 so a section's opening sentence has a rank of its own. */
+.type-lead {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.68;
+  letter-spacing: 0.002em;
+}
+
+.type-small {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* META — the quietest role. Captions, years, credits, counts: anything
+   that labels a thing rather than saying something about it. It is NOT a
+   smaller body, and it is not an eyebrow: no tracking theatrics, no caps,
+   just small and out of the way. */
+.type-meta {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+/* EYEBROW. At this size the label should read as a rule with letters in
+   it, which is what holds it apart from body copy. */
+.type-label {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------
+   THE TALE VOICE
+
+   The brand titles every passage the same way: a short serif line
+   ("Countless tales") with a smaller second line beneath it ("of truly
+   precious"). These classes are that lockup — use them together, and
+   only for the storytelling chapters.
+   ------------------------------------------------------------ */
+
+.type-tale-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+}
+
+.type-tale-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+}
+
+/* Brochure body copy: serif, not the UI sans. Reserved for passages
+   transcribed from the brand's own printed voice. */
+.type-tale-body {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
