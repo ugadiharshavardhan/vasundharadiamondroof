@@ -36,7 +36,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream)_0%,var(--color-brand-cream)_86%,color-mix(in_srgb,var(--color-brand-cream)_84%,var(--color-brand-oxblood))_100%)] text-text">
+    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream)_0%,var(--color-brand-cream)_calc(100%-56px),color-mix(in_srgb,var(--color-brand-cream)_86%,var(--color-brand-oxblood))_100%)] text-text">
       {/* Art layer 1 — scattered field, whole footer */}
       <ScatterMotif id="footer" strength={0.06} className="text-[var(--color-brand-rose)]" />
 
@@ -56,7 +56,7 @@ export default function Footer() {
           place="bottom"
           strength="quiet"
           scale={{ base: 74, md: 60, lg: 52 }}
-          mask="linear-gradient(to top, black 0%, black 46%, transparent 100%)"
+          mask="linear-gradient(to top, black 0%, black 30%, transparent 100%)"
         />
       </Parallax>
 
@@ -169,7 +169,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-xs text-text md:flex-row md:items-center md:justify-between">
           <span>&copy; {year} Vasundhara Diamond Roofs. All rights reserved.</span>
           <div className="flex gap-6">
             {LEGAL_LINKS.map((link) => (
