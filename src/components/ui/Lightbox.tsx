@@ -39,12 +39,24 @@ export default function Lightbox({
     [index, items.length, onIndex],
   );
 
+  // Once-per-open lifecycle: capture the trigger, lock scroll, move focus in;
+  // on close, unlock and restore focus. Deps are [open] only so that stepping
+  // images (which changes prev/next identity) never re-captures lastFocused.
   useEffect(() => {
     if (!open) return;
     lastFocused.current = document.activeElement as HTMLElement | null;
     setScrollLocked(true);
     dialogRef.current?.focus();
+    return () => {
+      setScrollLocked(false);
+      lastFocused.current?.focus?.();
+    };
+  }, [open]);
 
+  // Keydown listener only. Re-runs when prev/next change (image stepped) —
+  // just detaches and re-attaches the listener, which is harmless.
+  useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowLeft") prev();
@@ -56,12 +68,7 @@ export default function Lightbox({
       }
     };
     window.addEventListener("keydown", onKey);
-
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      setScrollLocked(false);
-      lastFocused.current?.focus?.();
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose, prev, next]);
 
   if (!open) return null;
