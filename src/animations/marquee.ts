@@ -15,12 +15,16 @@ export function marquee(
   { pxPerSecond = 60, direction = -1 as 1 | -1 } = {},
 ): MarqueeControl {
   const onePassPx = () => track.scrollWidth / 2;
-  const tween = gsap.to(track, {
-    xPercent: direction * 50 * -1,
-    duration: onePassPx() / pxPerSecond,
-    ease: "none",
-    repeat: -1,
-  });
+  const tween = gsap.fromTo(
+    track,
+    { xPercent: direction === -1 ? 0 : -50 },
+    {
+      xPercent: direction === -1 ? -50 : 0,
+      duration: onePassPx() / pxPerSecond,
+      ease: "none",
+      repeat: -1,
+    },
+  );
 
   const onResize = () => tween.duration(onePassPx() / pxPerSecond);
   window.addEventListener("resize", onResize);
