@@ -21,20 +21,31 @@ const RATIO_CLASS: Record<Ratio, string> = {
  *
  * `priority` marks the LCP image — set it on the first hero only, never on
  * anything below the fold.
+ *
+ * `treatment="warm"` grades the photograph toward the house's reference
+ * light: a gold glow from the upper right, an oxblood shadow settling into
+ * the lower left, and a hair more contrast and saturation. It is a NORMAL-
+ * blend overlay on purpose — a mix-blend layer breaks against the GSAP
+ * reveals that wrap most Media on the site. Use it on hero and editorial
+ * imagery; leave archive scans and document shots untreated.
  */
 export default function Media({
   asset,
   ratio,
   sizes = "full",
   priority = false,
+  treatment = "none",
   className,
 }: {
   asset: AssetRef;
   ratio: Ratio;
   sizes?: ImageSizePreset;
   priority?: boolean;
+  treatment?: "none" | "warm";
   className?: string;
 }) {
+  const warm = treatment === "warm";
+
   return (
     <div className={cn("relative overflow-hidden", RATIO_CLASS[ratio], className)}>
       {asset.src ? (
@@ -45,7 +56,10 @@ export default function Media({
           priority={priority}
           loading={priority ? undefined : "lazy"}
           sizes={IMAGE_SIZES[sizes]}
-          className="object-cover"
+          className={cn(
+            "object-cover",
+            warm && "[filter:saturate(1.06)_contrast(1.03)_brightness(0.99)]",
+          )}
         />
       ) : (
         <>
@@ -59,6 +73,13 @@ export default function Media({
           <span className="sr-only">{asset.alt}</span>
         </>
       )}
+
+      {warm && asset.src ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_72%_18%,color-mix(in_srgb,var(--color-brand-gold-soft)_16%,transparent),transparent_55%),linear-gradient(202deg,transparent_42%,color-mix(in_srgb,var(--color-brand-oxblood)_30%,transparent))]"
+        />
+      ) : null}
     </div>
   );
 }

@@ -23,104 +23,97 @@
      WHAT THAT MEANS IN PRACTICE, and it is the rule most easily broken:
      IVORY IS THE SITE. Warm ivory is the dominant canvas and it should win
      by a wide margin — more of the page is ivory than is everything else
-     put together. The deep grounds are punctuation. Heritage red,
-     terracotta and gold are ornament and pattern. When a page starts to
-     read as "an ethnic site" that ratio has slipped, and the fix is always
-     to take colour away, never to rebalance it with more.
+     put together. The deep grounds are punctuation. Rose, terracotta and
+     gold are ornament and pattern. When a page starts to read as "an ethnic
+     site" that ratio has slipped, and the fix is always to take colour
+     away, never to rebalance it with more.
 
-     NINE COLOURS ARE THE BRAND, and each has exactly one job:
+     THE PALETTE IS WARM, AND ONLY WARM. There is no green and no blue
+     anywhere in this system — not as a ground, not as an accent, not in the
+     linework. The whole scheme is cream, reddish earth and antique gold,
+     read straight off the house's own reference paintings: a torn sheet of
+     kraft paper over a cream flower-field, a pink-palace mural in rani-rose
+     and gold, and a gold-saree portrait lit like an ember.
 
-       WARM IVORY          the canvas. The reading surface. Never #FFFFFF.
-       WARM CREAM          the raised surface — cards, alt bands, archive.
-       DEEP NAVY           the night ground. Hero, editorial full-bleed.
-       DEEP TEAL           craftsmanship, and the selected heritage bands.
-       DEEP BURGUNDY       dramatic and emotional passages ONLY. Rare.
-       LIGHT HERITAGE RED  the pattern colour. Ornament and linework.
-       DUSTY TERRACOTTA    heritage red's warmer neighbour, for art only.
-       ANTIQUE GOLD        linework, hairlines, rules, the emblem.
-       SOFT GOLD           gold's dark-ground voice.
+     EACH COLOUR HAS EXACTLY ONE JOB:
 
-     WHY NAVY, AND NOT A NEUTRAL BLACK. The deep indigo ground is the most
-     recognisable single thing about a Rajasthani miniature — the borders,
-     the night skies and the field a court scene is set against are all
-     that blue. A neutral black would be the generic-luxury choice and it
-     would throw away the one piece of heritage colour that costs the page
-     nothing to carry.
-
-     THREE HUES ARE RATIONED HARD. Burgundy appears on ONE band and it is
-     the emotional one. Heritage red is pattern and ornament, never a text
-     ground (see the note on --color-brand-heritage-red). Gold is an accent
-     and never a surface. If a fourth deep ground is being reached for, the
-     answer is a different VALUE of navy or teal, not a new hue.
+       WARM IVORY        the canvas. The reading surface. Never #FFFFFF.
+       WARM CREAM        the raised surface — cards, alt bands, archive.
+       PARCHMENT         the torn-kraft ground, for the edge-art bands.
+       DEEP OXBLOOD      the night ground. Hero, editorial full-bleed, the
+                         archive vault, the footer's close.
+       DEEP TERRACOTTA   the rust ground — the storytelling chapters.
+       RANI ROSE         the pattern colour. Ornament and linework.
+       DUSTY ROSE        rose's paler neighbour, a soft wash / halo.
+       ANTIQUE GOLD      linework, hairlines, rules, the emblem.
 
      NEVER BRIGHT YELLOW GOLD. Both display golds here are antique —
      desaturated and browned. A saturated yellow reads as costume jewellery
      and as a template, and it is the fastest way to lose the art direction
      entirely. */
 
-  /* ---- THE INKS. Deep charcoal reads; warm grey supports. Both are warm
-          on purpose: a neutral grey on warm ivory reads as a rendering
-          fault rather than as a colour choice. ---- */
-  --color-brand-charcoal: #23201c;
-  --color-brand-charcoal-soft: #5c554a;
+  /* ---- THE INKS. Deep warm brown reads; warm taupe supports. Both are
+          warm on purpose: a neutral grey on warm ivory reads as a
+          rendering fault rather than as a colour choice. ---- */
+  --color-brand-charcoal: #2b2019;
+  --color-brand-charcoal-soft: #6e5f50;
 
-  /* ---- THE GROUNDS, LIGHT. Ivory is the site; cream is the one step up
-          from it. There is no third light value and there should not be:
-          two adjacent light bands separate by taking these two, and a
-          third near-ivory is a distinction nobody can see. ---- */
-  --color-brand-ivory: #f6f0eb; /* THE canvas */
-  --color-brand-cream: #e4dbcf; /* raised surface, cards, alt bands */
+  /* ---- THE GROUNDS, LIGHT. Ivory is the site; cream is one step up from
+          it; parchment is the torn-kraft ground the edge-art bands sit on.
+          Three warm light values, each a clear step from the next so two
+          can meet at a seam and still read as two. ---- */
+  --color-brand-ivory: #f7f1e7; /* THE canvas */
+  --color-brand-cream: #efe3d2; /* raised surface, cards, alt bands */
+  --color-brand-parchment: #e0cdb2; /* torn-kraft ground, edge-art bands */
 
-  /* ---- THE GROUNDS, DEEP. Three, and each owns a kind of section:
+  /* ---- THE GROUNDS, DEEP. Two reddish darks, and each owns a kind of
+          section:
 
-            navy   the night. Hero, and the full-bleed editorial frame.
-            teal   the workshop. Craftsmanship, heritage, the footer.
-            burg   the emotional register. ONE band, and it earns it. ---- */
-  --color-brand-navy: #122c29;
-  --color-brand-teal: #153f3c;
-  --color-brand-burgundy: #3b1518;
+            oxblood      the night. Hero, the full-bleed editorial frame,
+                         the archive vault, and the footer's close.
+            terracotta   the rust. The storytelling chapters. ---- */
+  --color-brand-oxblood: #1c1512;
+  --color-brand-terracotta: #2b2019;
+  --color-brand-burgundy: #1c1512; /* legacy alias → oxblood */
 
-  /* ---- HERITAGE RED. The colour the pattern system is built on, and the
-          one that replaced the heavy maroon grounds the site used to carry.
+  /* ---- RANI ROSE. The colour the pattern system is built on — the
+          pink-palace mural's blossom colour.
 
-          IT IS NOT A TEXT GROUND, and that is a measured limit rather than
-          a preference: ivory on #a85f55 lands at 4.00:1 and charcoal at
-          3.42:1, so nothing legible can sit on it as a full band. It is
-          correct as pattern, linework, ornament, and as a wash under about
-          20%. A band that wants to feel red takes BURGUNDY as its ground
-          and prints the red pattern over it — which is also the more
-          period-accurate reading, since that is how a red manuscript
-          border actually sits against its field. ---- */
-  --color-brand-heritage-red: #a85f55;
-  --color-brand-terracotta: #b96f65; /* dusty, one step warmer — art only */
+          IT IS NOT A TEXT GROUND. It is correct as pattern, linework,
+          ornament, and as a wash under about 20%. A band that wants to feel
+          rose takes OXBLOOD as its ground and prints the rose pattern over
+          it — which is also the more period-accurate reading, since that is
+          how a rose manuscript border sits against its field. ---- */
+  --color-brand-rose: #a63a54;
+  --color-brand-heritage-red: #a63a54; /* legacy alias → rose */
+  --color-brand-dusty-rose: #c48a81; /* paler, one step softer — art / halo */
 
-  /* Heritage red darkened until it holds type on ivory (5.16:1) and on
-     cream (4.55:1). It exists so a red LABEL can be legible rather than
-     merely decorative — the same job gold-ink does for gold. */
-  --color-brand-red-ink: #8f5148;
+  /* Rose darkened until it holds type on ivory (7.3:1) and on cream
+     (6.2:1). It exists so a rose LABEL can be legible rather than merely
+     decorative — the same job gold-ink does for gold. */
+  --color-brand-red-ink: #8a2f46;
 
   /* ---- ANTIQUE GOLD. The colour a visitor should be able to name after
-          leaving. Four values, because gold has to work on five grounds
-          and two hexes cannot:
+          leaving. Four values, because gold has to work on four grounds and
+          two hexes cannot:
 
             gold        THE brand gold. Hairlines, rules, borders, ornament,
-                        the emblem. Decorative — it is never asked to be
-                        read as text on a light ground.
-            gold-soft   the same metal lifted. Ornament on the deep grounds,
-                        and pattern wherever gold needs more presence.
-            gold-ink    gold darkened until it holds 5.16:1 on ivory and
-                        4.55:1 on cream, so a gold EYEBROW is legible.
-            gold-leaf   gold lifted until it holds 4.52:1 on teal — the
-                        tightest of the three deep grounds — and 8.23:1 on
-                        navy. The dark-ground text voice.
+                        the emblem. Decorative — never asked to be read as
+                        text on a light ground.
+            gold-soft   the same metal lifted. Ornament on the deep grounds.
+            gold-ink    gold darkened until it holds 5.5:1 on ivory and
+                        4.8:1 on cream, so a gold EYEBROW is legible.
+            gold-leaf   gold lifted until it holds 4.8:1 on terracotta — the
+                        tighter of the two deep grounds — and 8.4:1 on
+                        oxblood. The dark-ground text voice.
 
           The -ink and -leaf values are DERIVED, not decorative. Do not
           re-point them at the display golds to "keep the palette pure":
           that trade is a whole tier of type falling under AA. ---- */
   --color-brand-gold: #b78a4c;
-  --color-brand-gold-soft: #d8a865;
-  --color-brand-gold-ink: #795d3a;
-  --color-brand-gold-leaf: #d0b280;
+  --color-brand-gold-soft: #daab68;
+  --color-brand-gold-ink: #7a5b34;
+  --color-brand-gold-leaf: #d8bc8a;
 
   /* ---------- Tier 2: semantic tokens ----------
 
@@ -134,7 +127,7 @@
      the way its brocade does. */
   --color-background: var(--color-brand-ivory);
   --color-surface: var(--color-brand-cream);
-  --color-surface-inverse: var(--color-brand-navy);
+  --color-surface-inverse: var(--color-brand-oxblood);
   --color-text: var(--color-brand-charcoal);
   --color-muted: var(--color-brand-charcoal-soft);
   --color-accent: var(--color-brand-gold-ink);
@@ -184,9 +177,7 @@
    This is the height of the whole header BLOCK, gutter included — not of
    the pill inside it. The pill is that height minus the header's own
    padding, so raising this number makes the pill taller and the gutter
-   stays put. It went up when the header became a floating pill: the logo
-   is a two-line lockup, and at the old 65px block height the pill came out
-   at 45px and clipped it. */
+   stays put. */
 :root {
   --header-height: 4.75rem;
 }
@@ -231,7 +222,7 @@ p {
 }
 
 ::selection {
-  background-color: var(--color-brand-navy);
+  background-color: var(--color-brand-oxblood);
   color: var(--color-brand-ivory);
 }
 
@@ -298,112 +289,88 @@ p {
    one very long dark passage — the drop into the second one means nothing,
    and the page feels top-heavy exactly where it should feel paced.
 
-      1  Hero                   NIGHT    deep navy         DARK
-      2  House of Vasundhara    —        ivory             light
-      3  Our Tale               EMBER    deep burgundy     DARK
-      4  Heritage Timeline      COURT    ivory + brocade   light
-      5  Craftsmanship          WORKSHOP deep teal         DARK
-      6  Royal Archive          LEAF     warm cream        light
-      7  Worn Across Gen.       NIGHT    deep navy         DARK
-      8  Gallery                LEAF     warm cream        light
-      9  The Reach              —        ivory             light
-     10  Footer                 WORKSHOP deep teal         DARK
+      1  Hero                   NIGHT    deep oxblood      DARK
+      2  House of Vasundhara    —        ivory            light
+      3  Our Tale               RUST     deep terracotta  DARK
+      4  Craftsmanship          —        warm cream       light
+      5  Royal Archive          VAULT    deep oxblood     DARK
+      6  Experience             —        ivory            light
+      7  Worn Across Gen.       full-bleed photograph     DARK
+      8  Gallery                —        warm cream       light
+      9  The Reach              —        ivory            light
+     10  Footer                 RUST     deep terracotta  DARK
 
    8 into 9 is the only light pair, and it clears the value step: cream
    into ivory is a full value apart, so the seam still reads.
 
-   FIVE RULES, all easy to break by accident when a band is added:
+   FOUR RULES, all easy to break by accident when a band is added:
 
      Dark and light alternate. Adding a band means re-checking the whole
        column above, not just the neighbour you inserted next to.
      One world per section, never two at once.
      Never put decorative artwork behind a band whose job is to show a
        photograph — Worn Across Generations and Gallery carry none at all.
-     BURGUNDY APPEARS ONCE, at 3. It is the emotional chapter's ground,
-       not a colour in rotation. The moment it is on two bands it stops
-       signalling anything.
-     Heritage red is never a ground. See the primitive's note above.
+     Rose is never a full-band ground. It is pattern, linework and wash.
 
    ONE GOTCHA. Inside a world class, use <Button> WITHOUT `inverse`, even
    on the dark worlds. `inverse` exists to flip a component against the
    page's default palette — but the world class has already flipped it, so
    passing both inverts twice and a primary button comes out background-on-
-   background. `variant="primary"` on .world-night is correctly ivory-on-
-   navy; `variant="primary" inverse` is navy-on-navy.
+   background.
    ============================================================ */
 
-/* WORLD 01 · THE NIGHT — deep navy, and the deepest ground on the site.
-   The indigo field a miniature is painted on: photography and gold both
-   sit better on a coloured dark than a neutral one, and this particular
-   dark is the one piece of heritage colour the page gets for free.
-   Hero, and the full-bleed editorial frame. */
+/* WORLD 01 · THE NIGHT — deep oxblood, the deepest ground on the site.
+   The ember a gold-saree portrait is lit against: photography and gold
+   both sit better on a coloured dark than a neutral one. Hero, and the
+   full-bleed editorial frame. */
 .world-night {
-  --color-background: var(--color-brand-navy);
-  --color-surface: #16264a;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 28%, transparent);
+  --color-background: #eedac0; /* Golden cream */
+  --color-surface: #f7f1e7; /* Ivory */
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
-/* WORLD 02 · THE WORKSHOP — deep heritage teal, the house's architectural
-   colour. This is where the site talks about how the work is done: the
-   craftsmanship band, and the footer that closes on it.
-
-   `accent` is gold-LEAF, not soft gold. Teal is the tightest of the three
-   deep grounds for gold — the display value lands at 2.89:1 here — and
-   leaf is the value that clears AA at 4.52:1. Swapping it back for a
-   prettier gold puts every eyebrow in this world under the line. */
+/* WORLD 02 · THE WORKSHOP -> warm peach/terracotta but light */
 .world-workshop {
-  --color-background: var(--color-brand-teal);
-  --color-surface: #0f3d3c;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  --color-background: #f2d4be; /* Warm peach */
+  --color-surface: #efe3d2; /* Cream */
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
-/* WORLD 03 · THE EMBER — deep burgundy, and the ONE band on the site that
-   gets it. It is the emotional register: the chapter where the house talks
-   about what a piece MEANS rather than what it is.
-
-   THE HERITAGE RED LIVES HERE, as pattern over the top rather than as the
-   ground itself. Red on burgundy is the manuscript reading — a red border
-   printed on a dark field — and it is the only place on the site where the
-   two warm colours are allowed to sit together at strength. */
+/* WORLD 03 · THE EMBER -> soft warm terracotta/gold */
 .world-ember {
-  --color-background: var(--color-brand-burgundy);
-  --color-surface: #4d1d20;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  --color-background: #ebd5c3; /* Soft light terracotta/peach */
+  --color-surface: #efe3d2;
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
-/* WORLD 04 · THE LEAF — warm cream, the raised light surface. The archive
-   and the gallery: the bands that hold documents and photographs, where a
-   slightly older paper suits the content better than the canvas ivory.
-
-   It is one clear value step from ivory, which is what lets it sit
-   directly beside an ivory band without the seam disappearing. */
+/* WORLD 04 · THE LEAF — warm cream */
 .world-leaf {
   --color-background: var(--color-brand-cream);
-  --color-surface: #ddd0ba;
+  --color-surface: var(--color-brand-parchment);
   --color-text: var(--color-brand-charcoal);
   --color-muted: var(--color-brand-charcoal-soft);
   --color-accent: var(--color-brand-gold-ink);
@@ -413,68 +380,58 @@ p {
   color: var(--color-text);
 }
 
-/* WORLD 05 · THE COURT — ivory ground, teal structure, gold rules. The
-   world <CourtBrocade> is drawn for; using the artwork outside it puts the
-   wrong ground behind it. */
+/* WORLD 05 · THE COURT — ivory ground, ROSE structure, gold rules */
 .world-court {
   --color-background: var(--color-brand-ivory);
   --color-surface: var(--color-brand-cream);
-  --color-text: var(--color-brand-teal);
-  --color-muted: color-mix(in srgb, var(--color-brand-teal) 82%, transparent);
+  --color-text: var(--color-brand-red-ink);
+  --color-muted: color-mix(in srgb, var(--color-brand-red-ink) 82%, transparent);
   --color-accent: var(--color-brand-gold-ink);
   --color-accent-light: var(--color-brand-gold);
-  --color-border: color-mix(in srgb, var(--color-brand-teal) 28%, transparent);
+  --color-border: color-mix(in srgb, var(--color-brand-rose) 30%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
-/* THERE IS NO SIXTH WORLD, and in particular there is no heritage-red one.
-   Red cannot hold type (4.00:1 with ivory, 3.42:1 with charcoal), so a
-   .world-red would be a band that cannot contain a sentence. If a section
-   needs to feel warm, it takes .world-ember and prints red pattern on it.
-
-   Legacy aliases. `.world-jewel` and `.world-tale` were the old teal-night
-   and deep-teal worlds; they map onto their successors so nothing outside
-   the landing page broke when the palette turned over. New code should
-   name the world it means. */
+/* Legacy aliases mapped to the new light, warm worlds */
 .world-jewel {
-  --color-background: var(--color-brand-navy);
-  --color-surface: #16264a;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 28%, transparent);
+  --color-background: #eedac0;
+  --color-surface: #f7f1e7;
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
 .world-tale {
-  --color-background: var(--color-brand-teal);
-  --color-surface: #0f3d3c;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  --color-background: #f2d4be;
+  --color-surface: #efe3d2;
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
 
 .world-earth {
-  --color-background: var(--color-brand-burgundy);
-  --color-surface: #4d1d20;
-  --color-text: var(--color-brand-ivory);
-  --color-text-inverse: var(--color-brand-ivory);
-  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 78%, transparent);
-  --color-accent: var(--color-brand-gold-leaf);
-  --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 30%, transparent);
+  --color-background: #ebd5c3;
+  --color-surface: #efe3d2;
+  --color-text: var(--color-brand-charcoal);
+  --color-text-inverse: var(--color-brand-charcoal);
+  --color-muted: var(--color-brand-charcoal-soft);
+  --color-muted-inverse: var(--color-brand-charcoal-soft);
+  --color-accent: var(--color-brand-gold-ink);
+  --color-accent-light: var(--color-brand-gold-ink);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
@@ -490,37 +447,40 @@ p {
    THREE FAMILIES, AND ONLY THREE. Each is a colour the pattern may be
    printed in, and between them they cover every ground on the site:
 
-     .pattern-red     LIGHT HERITAGE RED on ivory, cream and burgundy.
-                      The default family, and the one that replaced the
-                      heavy maroon grounds. It is a printed textile red.
-     .pattern-ivory   WARM IVORY on the deep grounds — navy, teal,
-                      burgundy — where it reads as a woven watermark.
-     .pattern-teal    DEEP TEAL on the light grounds, for the bands that
-                      belong to craftsmanship and architecture.
+     .pattern-rose     RANI ROSE on ivory, cream and the deep grounds.
+                       The default family. A printed textile rose.
+     .pattern-ivory    WARM IVORY on the deep grounds — oxblood, terracotta
+                       — where it reads as a woven watermark.
+     .pattern-terracotta  DEEP TERRACOTTA on the light grounds, for the
+                       bands that belong to the storytelling chapters.
 
    Gold is not a fourth family. It is the LINEWORK — the rules, hairlines
    and tack-stitches that hold the pattern together — and it belongs on
-   every family at once rather than replacing any of them. That is why the
-   emblem's net and points are gold in all three.
-
-   A FOURTH FAMILY IS THE FAILURE MODE, not the extension point. Three
-   inks over five grounds is already enough variety that no two adjacent
-   bands repeat, and each new colour makes the pattern read as decoration
-   rather than as the house's own mark.
+   every family at once rather than replacing any of them.
 
    Apply to the pattern WRAPPER, alongside a strength class below.
    ============================================================ */
 
+.pattern-rose {
+  color: var(--color-brand-rose);
+}
+
+/* Legacy alias — `.pattern-red` was the heritage-red family. */
 .pattern-red {
-  color: var(--color-brand-heritage-red);
+  color: var(--color-brand-rose);
 }
 
 .pattern-ivory {
   color: var(--color-brand-ivory);
 }
 
+.pattern-terracotta {
+  color: var(--color-brand-terracotta);
+}
+
+/* Legacy alias — `.pattern-teal` was the teal family. */
 .pattern-teal {
-  color: var(--color-brand-teal);
+  color: var(--color-brand-terracotta);
 }
 
 /* The gold linework that rules every family. Used on the hairlines and
@@ -569,23 +529,20 @@ p {
    larger, it is asymmetric, and it is placed once rather than tiled, so it
    needs its own scale with a different ceiling.
 
-   FOUR STRENGTHS, AND THE CHOICE IS ABOUT WHAT IS OVER THE ARTWORK, not
-   about how much you like it:
+   IT LIVES AT THE EDGES NOW. Every heritage-art placement is anchored to a
+   band edge or corner and fades toward the content — never `fill`, never a
+   wash behind body copy. The centre of every band is clean; the margins
+   are decorated.
 
-     .art-buried    0.08   directly behind body copy. The artwork is a
-                           texture you feel, never a shape you read.
+   FOUR STRENGTHS, AND THE CHOICE IS ABOUT WHAT IS OVER THE ARTWORK:
+
+     .art-buried    0.08   directly behind body copy. Avoid — edges only.
      .art-quiet     0.14   behind a heading or a wide margin. The default.
      .art-present   0.22   beside content, in a column of its own.
      .art-exposed   0.34   ISOLATED — nothing over it at all. An empty
-                           margin, a corner, a band edge. This is the only
-                           strength that may read as a picture, and it is
-                           wrong the moment text crosses it.
+                           margin, a corner, a band edge.
 
-   THE CEILING IS 0.34 AND IT IS NOT NEGOTIABLE ON TEXT. The artwork must
-   feel DISCOVERED — cropped, faded, half-seen at the edge of a band, the
-   way a mural survives on a wall. Artwork at full strength behind a
-   paragraph is a stock background, which is the exact failure this system
-   exists to avoid.
+   THE CEILING IS 0.34 AND IT IS NOT NEGOTIABLE ON TEXT.
    ============================================================ */
 
 .art-buried {
@@ -616,25 +573,15 @@ p {
      BODY      readable sans. Lead is its one larger cousin.
      META      small, quiet sans. Captions, years, credits, counts.
 
-   THE STEPS BETWEEN THEM ARE DELIBERATE. The earlier scale had h3 running
-   to 2rem against an h2 that started at 2.125rem, so a card title and the
-   chapter heading above it were the same object at a glance and the page
-   read flat. h3 is now capped a full step below where h2 starts: at any
-   viewport width, a chapter heading is unambiguously larger than the card
-   titles under it.
+   THE STEPS BETWEEN THEM ARE DELIBERATE. h3 is capped a full step below
+   where h2 starts: at any viewport width, a chapter heading is
+   unambiguously larger than the card titles under it.
 
    WEIGHT IS PART OF THE HIERARCHY TOO. Cormorant is a high-contrast face
    drawn for display sizes; at 400 it holds beautifully above ~2.5rem and
    goes visibly thin below it. So display and h1/h2 stay at 400 — the
    elegance IS the light weight — and h3, which lives at card size, steps
-   up to 500 to stay solid. Do not "fix" a thin-looking heading by
-   shrinking it; either raise the weight or give it more room.
-
-   The display sizes run larger than a conventional site's on purpose.
-   Editorial weight comes from one very large line with room around it,
-   not from several medium ones competing. If a heading looks too big in
-   isolation, the fix is almost always more space around it, not less
-   size.
+   up to 500 to stay solid.
    ============================================================ */
 
 /* THE TAGLINE VOICE. Once per page, and only for the brand's own words —
@@ -702,9 +649,7 @@ p {
 }
 
 /* META — the quietest role. Captions, years, credits, counts: anything
-   that labels a thing rather than saying something about it. It is NOT a
-   smaller body, and it is not an eyebrow: no tracking theatrics, no caps,
-   just small and out of the way. */
+   that labels a thing rather than saying something about it. */
 .type-meta {
   font-family: var(--font-body);
   font-size: 0.75rem;

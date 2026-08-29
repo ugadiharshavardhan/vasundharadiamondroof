@@ -5,8 +5,6 @@ import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
 import Ornament from "@/components/ornament/Ornament";
-import EmblemField from "@/components/ornament/Emblem";
-import { PaperGrain, TornEdge } from "@/components/ornament/PaperGround";
 import HeritageBackground from "@/components/ornament/HeritageBackground";
 import { TALE_CHAPTERS } from "@/data/landing";
 
@@ -14,7 +12,7 @@ export default function OurTale() {
   return (
     <section
       id="tale"
-      className="world-ember relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="world-workshop relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <HeritageBackground
@@ -24,14 +22,6 @@ export default function OurTale() {
           scale={{ base: 26, md: 34, lg: 40 }}
           fade="top"
           className="text-accent"
-        />
-
-
-        <PaperGrain
-          id="tale"
-          seed={2}
-          tone="light"
-          className="absolute inset-0 opacity-25"
         />
       </div>
 
@@ -54,11 +44,12 @@ export default function OurTale() {
           {TALE_CHAPTERS.map((chapter) => (
             <li key={chapter.numeral}>
               <Link href={chapter.href} className="group flex flex-col gap-5">
-                <div className="overflow-hidden border border-border">
+                <div className="overflow-hidden border border-border transition-colors duration-[var(--duration-fast)] group-hover:border-[var(--color-brand-gold)]">
                   <Media
                     asset={chapter.media}
                     ratio="landscape"
                     sizes="half"
+                    treatment="warm"
                     className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] group-hover:scale-[1.03]"
                   />
                 </div>

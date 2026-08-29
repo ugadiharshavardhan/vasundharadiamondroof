@@ -1,58 +1,76 @@
 import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
-import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
-import { GALLERY_ITEMS } from "@/data/landing";
 
-/**
- * 12 — GALLERY.
- *
- * A masonry column flow, not a grid. The frames deliberately mix portrait,
- * landscape and square, and in a row-based grid that mix is fatal: every row
- * is as tall as its tallest item, so a landscape sitting beside a portrait
- * leaves a void the height of the difference. Three of those voids and the
- * section reads as broken rather than editorial.
- *
- * CSS columns size each column independently and close those gaps for free.
- * The trade is reading order — column-major, not row-major — which is the
- * right trade for a set of captioned images with no sequence to them.
- *
- * `break-inside-avoid` is load-bearing: without it a frame will be sliced in
- * half across a column boundary.
- */
+import driveAssets from "@/data/driveAssets.json";
+import summerAssets from "@/data/summerAssets.json";
+
 export default function Gallery() {
+  const royalItems = driveAssets.map((asset, i) => ({
+    id: `royal-${i}`,
+    caption: asset.alt || "Royal Collection",
+    media: { src: asset.src, alt: asset.alt || "Royal Collection image" },
+    ratio: i % 3 === 0 ? "landscape" : i % 2 === 0 ? "portrait" : "square",
+  })) as any[];
+
+  const summerItems = summerAssets.map((asset, i) => ({
+    id: `summer-${i}`,
+    caption: asset.alt || "Summer Jewellery",
+    media: { src: asset.src, alt: asset.alt || "Summer Jewellery image" },
+    ratio: i % 3 === 0 ? "square" : i % 2 === 0 ? "portrait" : "landscape",
+  })) as any[];
+
   return (
     <section
       id="gallery"
       className="scroll-mt-24 bg-surface py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
       <Container>
-        <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex max-w-2xl flex-col gap-4">
-            <span className="type-label text-accent">Gallery</span>
-            <h2 className="type-h2 text-text">The house, its work, and its people.</h2>
-          </div>
-          <Button href="/stories" variant="link" className="shrink-0">
-            View Gallery
-          </Button>
+        <Reveal className="flex max-w-2xl flex-col gap-4">
+          <span className="type-label text-accent">Royal Collection</span>
+          <h2 className="type-h2 text-text">The heritage pieces of the house.</h2>
         </Reveal>
 
         <RevealGroup
-          className="mt-14 gap-8 md:mt-20 md:columns-2 lg:columns-3"
+          className="mt-14 mb-24 gap-8 md:mt-20 md:columns-2 lg:columns-3"
           stagger={0.09}
         >
-          {GALLERY_ITEMS.map((item) => (
+          {royalItems.map((item) => (
             <figure key={item.id} className="mb-8 flex break-inside-avoid flex-col gap-3">
               <div className="overflow-hidden">
                 <Media
                   asset={item.media}
                   ratio={item.ratio}
                   sizes="gridThree"
+                  treatment="warm"
                   className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] hover:scale-[1.02]"
                 />
               </div>
-              <figcaption className="type-meta text-muted">{item.caption}</figcaption>
+            </figure>
+          ))}
+        </RevealGroup>
+
+        <Reveal className="flex max-w-2xl flex-col gap-4">
+          <span className="type-label text-accent">Summer Jewellery</span>
+          <h2 className="type-h2 text-text">Lighter pieces for the modern wearer.</h2>
+        </Reveal>
+
+        <RevealGroup
+          className="mt-14 gap-8 md:mt-20 md:columns-2 lg:columns-3"
+          stagger={0.09}
+        >
+          {summerItems.map((item) => (
+            <figure key={item.id} className="mb-8 flex break-inside-avoid flex-col gap-3">
+              <div className="overflow-hidden">
+                <Media
+                  asset={item.media}
+                  ratio={item.ratio}
+                  sizes="gridThree"
+                  treatment="warm"
+                  className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] hover:scale-[1.02]"
+                />
+              </div>
             </figure>
           ))}
         </RevealGroup>

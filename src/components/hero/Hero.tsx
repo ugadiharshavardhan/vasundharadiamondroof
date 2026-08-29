@@ -36,7 +36,8 @@ export default function Hero({
   media: AssetRef;
   actions?: ReactNode;
   size?: "full" | "compact";
-  ground?: "night" | "teal";
+  /** "night" is deep oxblood, "rust" is deep terracotta. */
+  ground?: "night" | "rust";
   art?: "none" | "jaali" | "emblem" | "peacock";
 }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,9 +86,9 @@ export default function Hero({
       ref={sectionRef}
       className={cn(
         "relative flex items-end overflow-hidden pt-28 md:pt-36 lg:pt-44",
-        ground === "teal"
-          ? "bg-[var(--color-brand-teal)]"
-          : "bg-[var(--color-brand-navy)]",
+        ground === "rust"
+          ? "bg-[var(--color-brand-terracotta)]"
+          : "bg-[var(--color-brand-oxblood)]",
         size === "full" ? "min-h-[85dvh] md:min-h-[640px]" : "min-h-[55dvh] md:min-h-[460px]",
       )}
     >
@@ -97,6 +98,7 @@ export default function Hero({
           ratio="hero"
           sizes="full"
           priority
+          treatment="warm"
           className={cn(
             "h-full w-full",
             !media.src && "opacity-45",
@@ -129,9 +131,9 @@ export default function Hero({
         aria-hidden="true"
         className={cn(
           "absolute inset-0",
-          ground === "teal"
-            ? "bg-[linear-gradient(to_top,rgba(21,63,60,0.95)_0%,rgba(21,63,60,0.45)_55%,rgba(21,63,60,0.1)_100%)]"
-            : "bg-[linear-gradient(to_top,rgba(18,44,41,0.96)_0%,rgba(18,44,41,0.5)_55%,rgba(18,44,41,0.1)_100%)]",
+          ground === "rust"
+            ? "bg-[linear-gradient(to_top,rgba(124,54,30,0.95)_0%,rgba(124,54,30,0.45)_55%,rgba(124,54,30,0.1)_100%)]"
+            : "bg-[linear-gradient(to_top,rgba(66,23,28,0.96)_0%,rgba(66,23,28,0.5)_55%,rgba(66,23,28,0.1)_100%)]",
         )}
       />
 

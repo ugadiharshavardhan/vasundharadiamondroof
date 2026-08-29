@@ -5,76 +5,31 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "link";
 
 /**
- * Top Crown Ornament matching exact user reference image:
- * Double horizontal lines with 4-stem scrolled emblem crossing them.
+ * The house's one button.
+ *
+ * THREE VARIANTS, AND THEY ARE A HIERARCHY:
+ *
+ *   primary    a filled rectangle — ink on the light grounds, ivory on the
+ *              dark ones. The single most important action in a band.
+ *   secondary  a gold hairline outline that fills on hover. Everything that
+ *              is an action but not THE action.
+ *   link       gold text and an arrow. Inline, weightless, for "read more".
+ *
+ * TOKEN-DRIVEN, SO IT NEEDS NO PER-WORLD VARIANT. `primary` paints
+ * `bg-text / text-background`, so inside `.world-night` it comes out ivory
+ * on oxblood without anyone passing a prop. `inverse` is only for a dark
+ * ground that is NOT a world (the hero's scrim, a photo overlay) — passing
+ * it inside a `.world-*` section inverts twice and the button disappears.
+ *
+ * No crown, no double rule, no flourish. The old button carried a
+ * hand-drawn crown ornament top and bottom; it read as costume rather than
+ * as a control, and the client asked for the professional cut.
  */
-function TopCrownOrnament({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 200 36"
-      preserveAspectRatio="none"
-      className={cn("w-full h-5 block pointer-events-none text-current transition-colors duration-300", className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      vectorEffect="non-scaling-stroke"
-    >
-      {/* Top solid line */}
-      <line x1="0" y1="8" x2="200" y2="8" />
-      {/* Lower broken line */}
-      <line x1="0" y1="18" x2="72" y2="18" />
-      <line x1="128" y1="18" x2="200" y2="18" />
-      
-      <g transform="translate(100, 0)">
-        {/* Crown sprouting from y=18 upwards */}
-        {/* Inner left */}
-        <path d="M -6 18 L -6 8 C -6 2, -14 2, -15 6 C -16 9, -12 11, -10 9" />
-        {/* Inner right */}
-        <path d="M 6 18 L 6 8 C 6 2, 14 2, 15 6 C 16 9, 12 11, 10 9" />
-        {/* Outer left */}
-        <path d="M -18 18 L -18 12 C -18 6, -26 6, -27 10 C -28 13, -24 15, -22 13" />
-        {/* Outer right */}
-        <path d="M 18 18 L 18 12 C 18 6, 26 6, 27 10 C 28 13, 24 15, 22 13" />
-      </g>
-    </svg>
-  );
-}
 
-/**
- * Bottom Crown Ornament matching exact user reference image:
- * Double horizontal lines with 4-stem scrolled emblem crossing them.
- */
-function BottomCrownOrnament({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 200 36"
-      preserveAspectRatio="none"
-      className={cn("w-full h-5 block pointer-events-none text-current transition-colors duration-300", className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      vectorEffect="non-scaling-stroke"
-    >
-      {/* Upper broken line */}
-      <line x1="0" y1="18" x2="72" y2="18" />
-      <line x1="128" y1="18" x2="200" y2="18" />
-      {/* Bottom solid line */}
-      <line x1="0" y1="28" x2="200" y2="28" />
-      
-      <g transform="translate(100, 0)">
-        {/* Crown sprouting from y=18 downwards */}
-        {/* Inner left */}
-        <path d="M -6 18 L -6 28 C -6 34, -14 34, -15 30 C -16 27, -12 25, -10 27" />
-        {/* Inner right */}
-        <path d="M 6 18 L 6 28 C 6 34, 14 34, 15 30 C 16 27, 12 25, 10 27" />
-        {/* Outer left */}
-        <path d="M -18 18 L -18 24 C -18 30, -26 30, -27 26 C -28 23, -24 21, -22 23" />
-        {/* Outer right */}
-        <path d="M 18 18 L 18 24 C 18 30, 26 30, 27 26 C 28 23, 24 21, 22 23" />
-      </g>
-    </svg>
-  );
-}
+const BASE =
+  "group inline-flex items-center justify-center gap-3 whitespace-nowrap " +
+  "type-label text-[13px] md:text-[14px] transition-colors " +
+  "duration-[var(--duration-medium)] ease-[var(--ease-standard)]";
 
 export default function Button({
   href,
@@ -89,60 +44,74 @@ export default function Button({
   inverse?: boolean;
   className?: string;
 }) {
-  const isLink = variant === "link";
-
-  if (isLink) {
+  if (variant === "link") {
     return (
       <Link
         href={href}
         className={cn(
-          "group type-label inline-flex items-center gap-3 transition-colors duration-300 font-medium tracking-wider uppercase text-[var(--color-brand-gold)] hover:text-[var(--color-brand-terracotta)] underline-offset-4 hover:underline",
-          inverse && "text-[var(--color-brand-gold-soft)] hover:text-[var(--color-brand-ivory)]",
+          BASE,
+          "underline-offset-4 hover:underline",
+          inverse
+            ? "text-[var(--color-accent-light)] hover:text-[var(--color-brand-ivory)]"
+            : "text-[var(--color-accent)] hover:text-[var(--color-brand-red-ink)]",
           className,
         )}
       >
         <span>{children}</span>
+        <span
+          aria-hidden="true"
+          className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1"
+        >
+          &rarr;
+        </span>
       </Link>
     );
   }
 
-  const isSecondary = variant === "secondary";
-  const mainColor = isSecondary
-    ? "text-[var(--color-brand-terracotta)]"
-    : inverse
-    ? "text-[var(--color-brand-gold-soft)]"
-    : "text-[var(--color-brand-gold)]";
+  if (variant === "secondary") {
+    return (
+      <Link
+        href={href}
+        className={cn(
+          BASE,
+          "border px-8 py-4",
+          inverse
+            ? "border-[var(--color-border-inverse)] text-[var(--color-brand-ivory)] hover:bg-[var(--color-brand-ivory)] hover:text-[var(--color-brand-oxblood)]"
+            : "border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[var(--color-background)]",
+          className,
+        )}
+      >
+        <span>{children}</span>
+        <span
+          aria-hidden="true"
+          className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1"
+        >
+          &rarr;
+        </span>
+      </Link>
+    );
+  }
 
-  const hoverBgClass = isSecondary
-    ? "group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white"
-    : "group-hover:bg-[var(--color-brand-gold)] group-hover:text-[#ffffff]";
-
+  // primary
   return (
     <Link
       href={href}
       className={cn(
-        "group relative inline-flex flex-col items-center justify-between text-center transition-all duration-300 ease-in-out min-w-[240px]",
-        mainColor,
+        BASE,
+        "border px-8 py-4",
+        inverse
+          ? "border-transparent bg-[var(--color-brand-ivory)] text-[var(--color-brand-oxblood)] hover:bg-[var(--color-brand-gold-leaf)]"
+          : "border-[color-mix(in_srgb,var(--color-brand-gold)_50%,transparent)] bg-[var(--color-text)] text-[var(--color-background)] hover:bg-[var(--color-accent)]",
         className,
       )}
     >
-      {/* Top Double Line & Crown Ornament */}
-      <TopCrownOrnament className="z-10 relative -mb-[1px]" />
-
-      {/* Central Text Box — Rest State: Transparent, Hover State: Solid Gold Fill with White Text */}
-      <div
-        className={cn(
-          "w-full px-8 py-3 bg-transparent transition-colors duration-300 flex items-center justify-center text-center",
-          hoverBgClass,
-        )}
+      <span>{children}</span>
+      <span
+        aria-hidden="true"
+        className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1"
       >
-        <span className="type-label tracking-[0.2em] font-futura uppercase font-medium text-[13px] md:text-[15px] whitespace-nowrap">
-          {children}
-        </span>
-      </div>
-
-      {/* Bottom Double Line & Crown Ornament */}
-      <BottomCrownOrnament className="z-10 relative -mt-[1px]" />
+        &rarr;
+      </span>
     </Link>
   );
 }

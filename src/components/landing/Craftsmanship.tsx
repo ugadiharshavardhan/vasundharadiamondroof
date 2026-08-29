@@ -6,46 +6,40 @@ import RevealGroup from "@/components/motion/RevealGroup";
 import ClipReveal from "@/components/motion/ClipReveal";
 import { SketchNecklace } from "@/components/ornament/SketchMotifs";
 import HeritageBackground from "@/components/ornament/HeritageBackground";
+import TemplePillars from "@/components/ornament/TemplePillars";
 import { CRAFT_PROCESS } from "@/data/landing";
 import { craftAssets } from "@/data/assets";
 
 const NUMERALS = ["I", "II", "III", "IV"];
 
 /**
- * 05 — CRAFTSMANSHIP. The brand keyword is CRAFTSMANSHIP itself.
+ * 04 — CRAFTSMANSHIP. The brand keyword is CRAFTSMANSHIP itself.
  *
- * ON DEEP TEAL, not on paper. This band used to sit on a bench-paper ground
- * with a pencil drawing, which was a truthful idea and a weak one: it made
- * the most premium claim on the site — that a human being stays with a
- * piece the whole way — in the lightest, flattest colour available. The
- * drawing now runs in gold line on deep teal, which is how a jeweller's
- * drawing is actually presented when it is being presented rather than
- * worked on. It is also what the light/dark alternation needs here.
+ * ON WARM CREAM. The jeweller's drawing runs in gold line on the raised
+ * light surface — a plate laid out to be looked at rather than worked on —
+ * and the section is the light beat between Our Tale's rust and the
+ * archive's oxblood.
  *
- * FOUR STAGES, AND NO LONGER FOUR PLATES. Each stage previously carried its
- * own square image, so the right-hand column was a four-card grid sitting
- * next to a four-card grid in the section above it. The stages are now
- * text: a numeral, a title, a line. The section's imagery is instead one
- * large frame under the drawing — a single close study of the work, which
- * is what "craftsmanship" wants to show anyway. One big image beats four
- * small ones every time in a band that is arguing for care.
+ * FOUR STAGES, AND NO LONGER FOUR PLATES. The stages are text: a numeral, a
+ * title, a line. The section's imagery is one large frame under the
+ * drawing — a single close study of the work, which is what "craftsmanship"
+ * wants to show anyway.
  *
  * The bench grid sits behind the drawing only, never behind the
  * photograph — graph paper under a photograph reads as a printing fault.
  *
  * THE FLOWERING TREE RUNS UP THE LEFT EDGE at the lowest strength on the
- * scale. It is the oversized botanical form the art direction asks for:
- * scaled past the height of the band, cropped on three sides, and buried
- * at 8% so it is a texture in the teal rather than an illustration of a
- * tree. Anything louder here would be competing with the jeweller's
- * drawing, which is this band's actual subject.
+ * scale — scaled past the height of the band, cropped on three sides, and
+ * buried so it is a texture in the margin rather than an illustration of a
+ * tree.
  */
 export default function Craftsmanship() {
   return (
     <section
       id="craftsmanship"
-      className="world-workshop relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="world-leaf relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
+      <TemplePillars opacity={0.22} />
       <HeritageBackground
         art="tree"
         place="left"
@@ -94,7 +88,12 @@ export default function Craftsmanship() {
                 the eye lands on the work before it reads about it. */}
             <Reveal>
               <ClipReveal direction="bottom" className="block" innerClassName="block">
-                <Media asset={craftAssets.setting} ratio="landscape" sizes="half" />
+                <Media
+                  asset={craftAssets.setting}
+                  ratio="landscape"
+                  sizes="half"
+                  treatment="warm"
+                />
               </ClipReveal>
               <p className="type-meta mt-4 text-muted">{craftAssets.setting.alt}</p>
             </Reveal>

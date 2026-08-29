@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 // Matches the hero's ground so mobile browser chrome continues the page
 // rather than banding against it.
 export const viewport: Viewport = {
-  themeColor: "#122c29",
+  themeColor: "#42171c",
 };
 
 export default function RootLayout({

@@ -7,10 +7,10 @@ import EmblemField from "@/components/ornament/Emblem";
  * Opening block for pages that lead with type rather than a full-bleed hero.
  *
  * IT IS DARK ON PURPOSE. Every inner page used to open on the same ivory as
- * the six bands beneath it, so the pages had no front door — you arrived
- * already inside the document. Opening on deep heritage teal gives each one
- * the same moment the homepage gets from its hero, and it does it in a
- * quarter of the height.
+ * the bands beneath it, so the pages had no front door — you arrived
+ * already inside the document. Opening on a deep warm ground (terracotta,
+ * via `.world-tale`) gives each one the same moment the homepage gets from
+ * its hero, and it does it in a quarter of the height.
  *
  * IT ALSO CLEARS THE HEADER. The header is `fixed`, so it takes no space
  * in the flow and page content starts at the very top of the viewport

@@ -37,6 +37,7 @@ import { SITE_TAGLINE } from "@/lib/site";
  * apart — see the alternation note in globals.css. Running the canvas
  * ivory here also means the page closes on the colour it is mostly made
  * of, which is the right note for a band whose subject is empty space.
+ * The silhouettes are cut from oxblood, the ground the hero opened on.
  *
  * NO HERITAGE ARTWORK IN THIS BAND, and that is the point of it. After
  * eight chapters of pattern, arcade, tree and bird, the closing statement
@@ -92,12 +93,12 @@ export default function TheReach() {
       id="reach"
       className="relative flex min-h-[92dvh] scroll-mt-24 items-center overflow-hidden bg-[var(--color-brand-ivory)] py-[var(--spacing-section)]"
     >
-      {/* Deep navy, not charcoal: this is the ground the page opened on, so
-          the closing silhouettes are cut from the same dark the hero used.
-          On ivory it reads as a rich near-black with an indigo cast. */}
+      {/* Deep oxblood, not charcoal: this is the ground the page opened on,
+          so the closing silhouettes are cut from the same dark the hero
+          used. On ivory it reads as a rich near-black with a wine cast. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-[var(--color-brand-navy)]"
+        className="pointer-events-none absolute inset-0 text-[var(--color-brand-oxblood)]"
       >
         {/* Each hand is wrapped in its own positioned box and the ANIMATION
             TRANSFORMS THE BOX, never the artwork inside it. Keeping the
@@ -137,7 +138,7 @@ export default function TheReach() {
       >
         {/* The wordmark, letter-spaced wide and set at a size the hands can
             frame rather than one that fills the gap between them. */}
-        <p className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-none tracking-[0.22em] text-[var(--color-brand-navy)] uppercase">
+        <p className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-none tracking-[0.22em] text-[var(--color-brand-oxblood)] uppercase">
           Vasundhara
         </p>
 

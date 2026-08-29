@@ -5,17 +5,10 @@ import { cn } from "@/lib/utils";
 type Surface = "background" | "surface" | "inverse" | "accent";
 
 /**
- * `inverse` is deep navy — the night ground, for a band that closes a page.
- * `accent` is deep heritage teal, for a band that interrupts one. They are
- * the site's two working darks; a band that wants to feel different picks
- * between them rather than reaching for a third hue.
- *
- * There is deliberately no burgundy surface here. Burgundy is the emotional
- * chapter's ground and appears once on the landing page; making it
- * available as a generic band would put it on four pages by next week and
- * it would stop meaning anything. A section that genuinely needs it takes
- * the `.world-ember` class directly and inherits the accessible token set
- * with it.
+ * `inverse` is deep oxblood — the night ground, for a band that closes a
+ * page. `accent` is deep terracotta, for a band that interrupts one. They
+ * are the site's two working darks; a band that wants to feel different
+ * picks between them rather than reaching for a third hue.
  *
  * These set a background but do NOT re-point the palette, so children still
  * need `inverse` on <Button>. That is the opposite of a `.world-*` class —
@@ -25,7 +18,7 @@ const SURFACE_CLASS: Record<Surface, string> = {
   background: "",
   surface: "bg-surface",
   inverse: "on-inverse bg-surface-inverse text-text-inverse",
-  accent: "on-inverse bg-[var(--color-brand-teal)] text-text-inverse",
+  accent: "on-inverse bg-[var(--color-brand-terracotta)] text-text-inverse",
 };
 
 /**

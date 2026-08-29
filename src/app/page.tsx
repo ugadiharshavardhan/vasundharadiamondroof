@@ -1,29 +1,31 @@
-import Hero from "@/components/hero/Hero";
+import HomeHero from "@/components/hero/HomeHero";
 import Button from "@/components/ui/Button";
 import HouseOfVasundhara from "@/components/landing/HouseOfVasundhara";
 import OurTale from "@/components/landing/OurTale";
-import HeritageTimeline from "@/components/landing/HeritageTimeline";
 import Craftsmanship from "@/components/landing/Craftsmanship";
 import RoyalArchive from "@/components/landing/RoyalArchive";
+import Experience from "@/components/landing/Experience";
 import WornAcrossGenerations from "@/components/landing/WornAcrossGenerations";
-import Gallery from "@/components/landing/Gallery";
+import TheReach from "@/components/landing/TheReach";
 import { heroAssets } from "@/data/assets";
+import driveAssets from "@/data/driveAssets.json";
+
+import GalleryTeaser from "@/components/landing/GalleryTeaser";
 
 export default function HomePage() {
   return (
     <>
-      <Hero
+      <HomeHero
         eyebrow="Vasundhara"
         title={"Countless Tales\nof Precious"}
-        media={heroAssets.homePrimary}
-        ground="night"
-        art="peacock"
+        intro="Every piece tells a story of artistry, passed down through generations."
+        media={{ src: driveAssets[0]?.src || "", alt: driveAssets[0]?.alt || "Hero image" }}
         actions={
           <>
-            <Button href="/collections" variant="primary" inverse>
+            <Button href="/collections" variant="primary">
               Explore the Collection
             </Button>
-            <Button href="/about" variant="link" inverse>
+            <Button href="/about" variant="link" className="text-text-inverse">
               Discover Our Story
             </Button>
           </>
@@ -32,11 +34,11 @@ export default function HomePage() {
 
       <HouseOfVasundhara />
       <OurTale />
-      <HeritageTimeline />
       <Craftsmanship />
       <RoyalArchive />
+      <Experience />
       <WornAcrossGenerations />
-      <Gallery />
+      <GalleryTeaser />
     </>
   );
 }

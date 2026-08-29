@@ -27,6 +27,12 @@ export const metadata: Metadata = {
  * separate card grids; see the note in src/app/page.tsx. This is where four
  * collection cards ARE the page rather than a detour from it.
  */
+import collectionAssets from "@/data/collectionAssets.json";
+import Media from "@/components/ui/Media";
+import Container from "@/components/ui/Container";
+import Reveal from "@/components/motion/Reveal";
+import RevealGroup from "@/components/motion/RevealGroup";
+
 export default function CollectionsPage() {
   return (
     <>
@@ -37,6 +43,37 @@ export default function CollectionsPage() {
       />
 
       <SignatureCollections />
+
+      {collectionAssets && collectionAssets.length > 0 && (
+        <section className="bg-surface py-[var(--spacing-section)]">
+          <Container>
+            <Reveal className="mb-10 flex flex-col gap-3 text-center items-center">
+              <span className="type-label text-accent">Exclusive Showcase</span>
+              <h2 className="type-h2 text-text">New Collection Arrivals</h2>
+              <p className="type-body text-muted max-w-lg">
+                Freshly curated commissions and opening ceremony pieces straight from the workshop.
+              </p>
+            </Reveal>
+
+            <RevealGroup className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+              {collectionAssets.map((item, idx) => (
+                <div key={idx} className="overflow-hidden rounded-sm border border-border bg-background p-3 shadow-sm">
+                  <Media
+                    asset={{ src: item.src, alt: item.alt || "Collection image" }}
+                    ratio="portrait"
+                    sizes="gridThree"
+                    treatment="warm"
+                    className="transition-transform duration-500 hover:scale-105"
+                  />
+                  <span className="type-meta mt-3 block text-center text-muted truncate">
+                    {item.alt.replace(/_/g, " ").replace(".jpg", "")}
+                  </span>
+                </div>
+              ))}
+            </RevealGroup>
+          </Container>
+        </section>
+      )}
 
       {COLLECTIONS.map((collection, index) => (
         <FeatureRow

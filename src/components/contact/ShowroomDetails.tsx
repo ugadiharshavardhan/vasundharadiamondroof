@@ -16,7 +16,7 @@ import { SHOWROOM, DIRECTIONS_URL } from "@/data/contact";
  * sat on one ivory ground from the intro down, so /contact was the one
  * route with no chapter rhythm at all.
  *
- * As its own band on teal-night it gets to be the second half of a
+ * As its own band on deep oxblood it gets to be the second half of a
  * sentence: ask us here, or simply come. The photograph runs large, the
  * details are a ruled list beside it, and the page ends on the deepest
  * ground on the site — the same one the landing page closes with.

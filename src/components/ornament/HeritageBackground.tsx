@@ -271,7 +271,7 @@ export default function HeritageBackground({
         ...(maskImage ? { maskImage, WebkitMaskImage: maskImage } : null),
       }}
     >
-      <div className={cn("h-full w-full", flip && "-scale-x-100")}>
+      <div className={cn("relative h-full w-full", flip && "-scale-x-100")}>
         {image ? (
           <Image
             src={image}

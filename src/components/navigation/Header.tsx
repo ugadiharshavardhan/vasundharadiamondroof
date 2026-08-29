@@ -111,8 +111,8 @@ export default function Header() {
           "rounded-full border border-border bg-background px-4 sm:px-6 lg:px-8",
           "transition-shadow duration-[var(--duration-medium)] ease-[var(--ease-standard)]",
           scrolled
-            ? "shadow-[0_16px_40px_-24px_rgba(12,46,45,0.55)]"
-            : "shadow-[0_8px_24px_-20px_rgba(12,46,45,0.35)]",
+            ? "shadow-[0_16px_40px_-24px_rgba(66,23,28,0.55)]"
+            : "shadow-[0_8px_24px_-20px_rgba(66,23,28,0.35)]",
         )}
       >
         <Logo />
@@ -148,20 +148,14 @@ export default function Header() {
 
         {/* WHAT USED TO BE HERE: a search button, a "Visit the House" text
             link and a filled "Jewellery Enquiry" pill. Together with the
-            logo and six nav links they overflowed the pill at 1440 — the
-            Visit link was being clipped by the viewport edge — and they
-            made the busiest corner of the page the one furthest from the
-            content. All three were cut.
+            logo and the nav links they overflowed the pill at 1440 and made
+            the busiest corner of the page the one furthest from the
+            content. All three were cut, and the search overlay they drove
+            was removed with them.
 
             Nothing was lost from the site: Visit and Enquiry both still sit
             at the foot of the mobile panel below, both are in the footer,
-            and the landing page closes on a Visit action of its own.
-
-            SEARCH IS THE EXCEPTION AND IS NOW UNREACHABLE.
-            <SearchOverlay> still exists and still works, but this button
-            was its only trigger. If search should come back, give it a home
-            that is not this row — the footer, or a key binding — rather
-            than putting the crowding back. */}
+            and the landing page closes on a Visit action of its own. */}
         <div className="ml-auto flex items-center lg:hidden">
           <button
             type="button"

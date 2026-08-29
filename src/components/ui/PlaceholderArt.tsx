@@ -24,27 +24,27 @@ import type { PlaceholderTone } from "@/data/assets";
 /**
  * FIVE TONES, AND THEY ARE THE BRAND PALETTE — nothing else.
  *
- *   night        deep navy; the indigo ground, and the hero
- *   teal         deep heritage teal; the structural mid
- *   terracotta   dusty terracotta; storytelling and cultural frames only
+ *   night        deep oxblood; the darkest ground, and the hero
+ *   teal         deep terracotta; the structural mid (name kept, see below)
+ *   terracotta   dusty rose-terracotta; storytelling and cultural frames
  *   sand         soft gold; the one warm-light plate
  *   ivory        warm cream; the light plate
  *
  * THE TONE NAMES ARE A DATA CONTRACT, not a description of the hex. They
  * are set per-asset across src/data/assets.ts, so the names stay put when
- * the palette turns over and only the values here move. `night` is navy
- * now, not a near-black teal; that is deliberate and renaming it would
- * mean touching fifty asset records to change nothing.
+ * the palette turns over and only the values here move. `night` and `teal`
+ * are warm reds now, not blue and green; renaming them would mean touching
+ * fifty asset records to change nothing.
  *
  * Spread these deliberately across a grid. Four `terracotta` plates in one
  * section undoes the whole point of rationing the colour.
  */
 const TONE_FILL: Record<PlaceholderTone, string> = {
-  night: "#101d3a",
-  teal: "#15504f",
-  terracotta: "#b96f65",
-  sand: "#c9a66b",
-  ivory: "#e8ddcb",
+  night: "#eedac0",
+  teal: "#f2d4be",
+  terracotta: "#ebd5c3",
+  sand: "#e8ddcb",
+  ivory: "#f7f1e7",
 };
 
 /** Line colour, chosen for contrast against its own ground. Antique gold on
@@ -52,10 +52,10 @@ const TONE_FILL: Record<PlaceholderTone, string> = {
  *  value on sand and ivory, where the lighter gold would sit too close to
  *  its own ground to read as an accent at all. */
 const TONE_LINE: Record<PlaceholderTone, string> = {
-  night: "#d0b280",
-  teal: "#d0b280",
-  terracotta: "#f3ebdd",
-  sand: "#795d3a",
+  night: "#b08a5a",
+  teal: "#b08a5a",
+  terracotta: "#b08a5a",
+  sand: "#b08a5a",
   ivory: "#b08a5a",
 };
 

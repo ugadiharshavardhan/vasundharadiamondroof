@@ -4,7 +4,8 @@ import Reveal from "@/components/motion/Reveal";
 import { editorialAssets } from "@/data/assets";
 
 /**
- * 07 — WORN ACROSS GENERATIONS. The brand keyword is HERITAGE.
+ * 07 — WORN ACROSS GENERATIONS. The chapter about what a piece MEANS once it
+ * leaves the house — kept, but no longer labelled "Heritage".
  *
  * THE ONE BAND WHERE THE JEWELLERY IS THE WHOLE SECTION. Everything else on
  * this page is a composition: a heading, a grid of somethings, a rule, a
@@ -24,7 +25,7 @@ import { editorialAssets } from "@/data/assets";
  * two-person photograph is in the middle of the frame, so darkening the
  * bottom would put the veil over the hands and faces the shot exists for.
  * Left-to-right keeps the type legible and leaves the centre-right of the
- * image clean.
+ * image clean. It is oxblood, the ground the page opened on.
  */
 export default function WornAcrossGenerations() {
   const media = editorialAssets.generations;
@@ -43,6 +44,7 @@ export default function WornAcrossGenerations() {
             asset={media}
             ratio="hero"
             sizes="full"
+            treatment="warm"
             className={
               "h-full w-full " +
               /* The placeholder plate is inked at textile strength, which is
@@ -56,7 +58,7 @@ export default function WornAcrossGenerations() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,29,58,0.94)_0%,rgba(16,29,58,0.78)_38%,rgba(16,29,58,0.18)_72%,rgba(16,29,58,0.05)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(66,23,28,0.94)_0%,rgba(66,23,28,0.78)_38%,rgba(66,23,28,0.18)_72%,rgba(66,23,28,0.05)_100%)]"
         />
 
         <div className="relative flex h-full items-center">
@@ -64,7 +66,7 @@ export default function WornAcrossGenerations() {
             <Reveal className="flex max-w-xl flex-col gap-6">
               <span className="type-label flex items-center gap-4 text-accent-light">
                 <span aria-hidden="true" className="h-px w-10 bg-current opacity-60" />
-                Heritage
+                A Legacy Worn
               </span>
 
               <h2 className="type-h2 text-text-inverse">

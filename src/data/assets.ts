@@ -80,21 +80,21 @@ export const heroAssets = {
    * path: /hero/home-primary.jpg — homepage hero, 16:10
    */
   homePrimary: asset({
-    src: "/hero/home-primary.jpg",
+    src: "/images/drive/VD 12.03.25_96666 copy.jpg",
     alt: "A Vasundhara diamond necklace resting on raw silk",
     tone: "teal",
     variant: 0,
   }),
   /** path: /hero/wedding.jpg — bridal hero, 16:10 */
   wedding: asset({
-    src: "/hero/wedding.jpg",
+    src: "/images/drive/VD 12.03.25_96696 copy.jpg",
     alt: "A bride wearing a complete Vasundhara bridal set",
     tone: "terracotta",
     variant: 3,
   }),
   /** path: /hero/about.jpg — workshop hero, 16:10 */
   about: asset({
-    src: "/hero/about.jpg",
+    src: "/images/drive/VD 12.03.25_96736 copy.jpg",
     alt: "The Vasundhara workshop floor in morning light",
     tone: "night",
     variant: 1,
@@ -109,35 +109,35 @@ export const heroAssets = {
 export const collectionAssets = {
   /** path: /collections/necklaces.jpg */
   necklaces: asset({
-    src: "/collections/necklaces.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_037.jpg",
     alt: "Diamond necklaces from Vasundhara Diamond Roofs",
     tone: "night",
     variant: 1,
   }),
   /** path: /collections/earrings.jpg */
   earrings: asset({
-    src: "/collections/earrings.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_070.jpg",
     alt: "Diamond earrings and temple-inspired jhumkas",
     tone: "sand",
     variant: 2,
   }),
   /** path: /collections/bangles-bracelets.jpg */
   banglesBracelets: asset({
-    src: "/collections/bangles-bracelets.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_073.jpg",
     alt: "Diamond kadas and tennis bracelets",
     tone: "teal",
     variant: 3,
   }),
   /** path: /collections/rings.jpg */
   rings: asset({
-    src: "/collections/rings.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_105.jpg",
     alt: "Solitaire and stacking diamond rings",
     tone: "sand",
     variant: 0,
   }),
   /** path: /collections/bridal-edit.jpg */
   bridalEdit: asset({
-    src: "/collections/bridal-edit.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_145.jpg",
     alt: "A complete Vasundhara bridal diamond set",
     tone: "night",
     variant: 1,
@@ -147,35 +147,35 @@ export const collectionAssets = {
 
   /** path: /collections/wedding.jpg — wide, 3:2 */
   wedding: asset({
-    src: "/collections/wedding.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_177.jpg",
     alt: "A Vasundhara bridal suite laid out before a wedding",
     tone: "terracotta",
     variant: 2,
   }),
   /** path: /collections/occasion.jpg — portrait, 4:5 */
   occasion: asset({
-    src: "/collections/occasion.jpg",
+    src: "/images/drive/VD 12.03.25_97102 copy.jpg",
     alt: "Diamond pieces for festival and celebration wear",
     tone: "teal",
     variant: 1,
   }),
   /** path: /collections/daily.jpg — wide, 3:2 */
   daily: asset({
-    src: "/collections/daily.jpg",
+    src: "/images/summer/VD 11.03.25_ 1088 copy.jpg",
     alt: "Lightweight diamond pieces made for everyday wear",
     tone: "teal",
     variant: 0,
   }),
   /** path: /collections/baby.jpg — square, 1:1 */
   baby: asset({
-    src: "/collections/baby.jpg",
+    src: "/images/summer/VD 11.03.25_ 1132 copy.jpg",
     alt: "A delicate first-jewellery set for a newborn",
     tone: "sand",
     variant: 3,
   }),
   /** path: /collections/cocktail.jpg — portrait, 4:5 */
   cocktail: asset({
-    src: "/collections/cocktail.jpg",
+    src: "/images/summer/VD 11.03.25_ 1142 copy.jpg",
     alt: "A statement diamond cocktail ring",
     tone: "teal",
     variant: 0,
@@ -190,28 +190,28 @@ export const collectionAssets = {
 export const craftAssets = {
   /** path: /craftsmanship/sourcing.jpg */
   sourcing: asset({
-    src: "/craftsmanship/sourcing.jpg",
+    src: "/images/summer/VD 11.03.25_ 1088 copy.jpg",
     alt: "Loose diamonds being graded by hand",
     tone: "night",
     variant: 0,
   }),
   /** path: /craftsmanship/design.jpg */
   design: asset({
-    src: "/craftsmanship/design.jpg",
+    src: "/images/summer/VD 11.03.25_ 1132 copy.jpg",
     alt: "A jewellery design being sketched at the bench",
     tone: "terracotta",
     variant: 1,
   }),
   /** path: /craftsmanship/setting.jpg */
   setting: asset({
-    src: "/craftsmanship/setting.jpg",
+    src: "/images/summer/VD 11.03.25_ 1142 copy.jpg",
     alt: "A master setter placing a diamond under magnification",
     tone: "sand",
     variant: 2,
   }),
   /** path: /craftsmanship/finishing.jpg */
   finishing: asset({
-    src: "/craftsmanship/finishing.jpg",
+    src: "/images/summer/VD 11.03.25_ 1333 copy.jpg",
     alt: "A finished piece being polished before hallmarking",
     tone: "night",
     variant: 3,
@@ -226,21 +226,21 @@ export const craftAssets = {
 export const weddingAssets = {
   /** path: /wedding/bride.jpg */
   bride: asset({
-    src: "/wedding/bride.jpg",
+    src: "/images/drive/VD 12.03.25_96762 copy.jpg",
     alt: "A bride wearing her complete Vasundhara suite",
     tone: "terracotta",
     variant: 1,
   }),
   /** path: /wedding/groom.jpg */
   groom: asset({
-    src: "/wedding/groom.jpg",
+    src: "/images/drive/VD 12.03.25_96819 copy.jpg",
     alt: "A groom's kada and buttons, laid out before the ceremony",
     tone: "sand",
     variant: 3,
   }),
   /** path: /wedding/engagement.jpg */
   engagement: asset({
-    src: "/wedding/engagement.jpg",
+    src: "/images/drive/VD 12.03.25_96842 copy.jpg",
     alt: "A close, quiet moment at the engagement ring counter",
     tone: "teal",
     variant: 0,
@@ -253,21 +253,21 @@ export const weddingAssets = {
 export const lifestyleAssets = {
   /** path: /lifestyle/showroom.jpg — 1200×1200 square */
   showroom: asset({
-    src: "/lifestyle/showroom.jpg",
+    src: "/images/collections/Vasundara Juwel's opening Ceremony_24 SNAPS_AUG_177.jpg",
     alt: "The Vasundhara Diamond Roofs flagship showroom in Hyderabad",
     tone: "teal",
     variant: 2,
   }),
   /** path: /lifestyle/founder.jpg — 1600×2000 portrait */
   founder: asset({
-    src: "/lifestyle/founder.jpg",
+    src: "/images/drive/VD 12.03.25_96953 copy.jpg",
     alt: "The founder at the original goldsmithing bench",
     tone: "night",
     variant: 1,
   }),
   /** path: /lifestyle/heritage.jpg — 1600×2000 portrait */
   heritage: asset({
-    src: "/lifestyle/heritage.jpg",
+    src: "/images/drive/VD 12.03.25_97059 copy.jpg",
     alt: "Three generations of artisans at work",
     tone: "night",
     variant: 2,
