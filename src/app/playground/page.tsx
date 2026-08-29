@@ -1,0 +1,34 @@
+// src/app/playground/page.tsx
+import type { Metadata } from "next";
+import Parallax from "@/components/motion/Parallax";
+
+export const metadata: Metadata = {
+  title: "Playground",
+  robots: { index: false, follow: false },
+};
+
+/**
+ * TEMPORARY dev harness for the motion library — deleted in Task 24.
+ * Each foundation task adds a labelled block here and verifies it on
+ * /playground before wiring the component into a real page.
+ */
+export default function PlaygroundPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-40">
+      <h1 className="type-h1 mb-24">Motion playground</h1>
+
+      <section className="mb-[120vh]">
+        <h2 className="type-label text-accent mb-6">Parallax</h2>
+        <div className="relative h-64 overflow-hidden border border-border">
+          <Parallax className="absolute inset-0" distance={120} scale={1.2}>
+            <div className="h-full w-full bg-[var(--color-brand-parchment)]" />
+          </Parallax>
+        </div>
+        <p className="type-small text-muted mt-4">
+          Scroll: the parchment block should drift vertically inside its frame,
+          slower than the page.
+        </p>
+      </section>
+    </main>
+  );
+}
