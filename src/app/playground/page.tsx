@@ -4,6 +4,7 @@ import Parallax from "@/components/motion/Parallax";
 import TiltCard from "@/components/motion/TiltCard";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import MagneticButton from "@/components/motion/MagneticButton";
+import Marquee from "@/components/motion/Marquee";
 import Button from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -64,6 +65,21 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Mouse: the button follows the cursor a little, springs back on leave.
           Touch / reduced-motion: no movement.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">Marquee</h2>
+        <Marquee pxPerSecond={50}>
+          {["Rajputana", "Mughal", "Heirloom", "Contemporary", "Temple", "Polki"].map((t) => (
+            <span key={t} className="type-h3 text-text whitespace-nowrap border border-border px-8 py-6">
+              {t}
+            </span>
+          ))}
+        </Marquee>
+        <p className="type-small text-muted mt-4">
+          Auto-scrolls left, seamless loop, slows on hover. Reduced motion: a
+          single row you can scroll by hand.
         </p>
       </section>
     </main>
