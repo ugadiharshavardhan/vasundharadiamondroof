@@ -1,6 +1,7 @@
 // src/app/playground/page.tsx
 import type { Metadata } from "next";
 import Parallax from "@/components/motion/Parallax";
+import TiltCard from "@/components/motion/TiltCard";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -27,6 +28,17 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Scroll: the parchment block should drift vertically inside its frame,
           slower than the page.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">TiltCard</h2>
+        <TiltCard className="border border-border bg-surface p-12">
+          <p className="type-h3 text-text">Hover me</p>
+        </TiltCard>
+        <p className="type-small text-muted mt-4">
+          Mouse: tilts toward the cursor with a gold glare, springs back on
+          leave. Touch / reduced-motion: static, no transform.
         </p>
       </section>
     </main>
