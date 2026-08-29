@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Parallax from "@/components/motion/Parallax";
 import TiltCard from "@/components/motion/TiltCard";
+import SpotlightCard from "@/components/motion/SpotlightCard";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -39,6 +40,17 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Mouse: tilts toward the cursor with a gold glare, springs back on
           leave. Touch / reduced-motion: static, no transform.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">SpotlightCard</h2>
+        <SpotlightCard className="p-12">
+          <p className="type-h3 text-text">Glass + spotlight</p>
+        </SpotlightCard>
+        <p className="type-small text-muted mt-4">
+          Mouse: a soft gold light tracks the cursor over a frosted panel.
+          Touch / reduced-motion: plain frosted panel, no light.
         </p>
       </section>
     </main>
