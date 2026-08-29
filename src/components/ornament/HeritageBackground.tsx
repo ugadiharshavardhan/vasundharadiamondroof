@@ -178,6 +178,8 @@ export default function HeritageBackground({
   blend,
   hideBelow,
   flip = false,
+  antique = false,
+  imagePosition,
   className,
 }: {
   /** A drawing from the vocabulary. Ignored when `image` is set. */
@@ -218,6 +220,11 @@ export default function HeritageBackground({
   hideBelow?: keyof typeof HIDE_BELOW_CLASS;
   /** Mirror horizontally — gives the opposite corner off one drawing. */
   flip?: boolean;
+  /** Warm the image toward the house's antique light + neutralise stray
+   *  blue/green. Only for the two client reference artworks. */
+  antique?: boolean;
+  /** object-position for `image`, e.g. "center 30%". */
+  imagePosition?: string;
   className?: string;
 }) {
   const Art = art ? HERITAGE_ART[art] : null;
@@ -277,11 +284,10 @@ export default function HeritageBackground({
             src={image}
             alt=""
             fill
-            // Artwork, never the LCP element — it must not compete with the
-            // photograph a band is actually there to show.
             loading="lazy"
             sizes={axis === "width" ? "60vw" : "100vw"}
-            className="object-cover"
+            className={cn("object-cover", antique && "filter-antique")}
+            style={imagePosition ? { objectPosition: imagePosition } : undefined}
           />
         ) : Art ? (
           <Art />

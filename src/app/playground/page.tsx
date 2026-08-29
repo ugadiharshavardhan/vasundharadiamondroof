@@ -10,6 +10,7 @@ import CountUp from "@/components/motion/CountUp";
 import Button from "@/components/ui/Button";
 import LightboxDemo from "./LightboxDemo";
 import TempleArch from "@/components/ornament/TempleArch";
+import ScatterMotif from "@/components/ornament/ScatterMotif";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -128,6 +129,22 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Scroll into view: the arch writes itself on, scrubbed to scroll.
           Reduced motion: fully drawn.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">ScatterMotif + antique filter</h2>
+        <div className="relative h-64 overflow-hidden border border-border bg-[var(--color-brand-parchment)] text-[var(--color-brand-rose)]">
+          <ScatterMotif id="pg" strength={0.14} />
+        </div>
+        <img
+          src="/backgrounds/miniature-pink-palace.jpg"
+          alt=""
+          className="filter-antique mt-6 h-48 w-full object-cover"
+        />
+        <p className="type-small text-muted mt-4">
+          Top: a faint scattered motif field, seed-stable. Bottom: the palace
+          mural warmed — the blue peacocks should read brown-gold, not blue.
         </p>
       </section>
     </main>

@@ -562,6 +562,20 @@ p {
   opacity: 0.34;
 }
 
+/* ------------------------------------------------------------
+   ANTIQUE FILTER
+
+   The two client reference artworks (miniature-pink-palace,
+   miniature-parchment-collage) carry blue-green peacocks and green foliage.
+   The palette forbids both. This filter warms the whole image toward the
+   house's antique light and desaturates the strays enough that they read as
+   aged pigment rather than as a colour choice. Only ever on those artworks,
+   only at edge/parallax strength.
+   ------------------------------------------------------------ */
+.filter-antique {
+  filter: sepia(0.42) saturate(0.82) hue-rotate(-12deg) brightness(1.03) contrast(0.97);
+}
+
 /* ============================================================
    TYPOGRAPHY HIERARCHY
 
