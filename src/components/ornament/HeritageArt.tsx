@@ -45,7 +45,7 @@ const round2 = (value: number) => Math.round(value * 100) / 100;
 
 /** Seeded RNG, so a scattered canopy scatters the same way on both sides
  *  of the server/client boundary. Same generator as <CourtBrocade>. */
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -208,7 +208,7 @@ export function Peacock({ className }: { className?: string }) {
    ============================================================ */
 
 /** One multifoil arch outline, springing line to springing line. */
-function cuspedArch(x0: number, x1: number, ySpring: number, rise: number, foils = 9) {
+export function cuspedArch(x0: number, x1: number, ySpring: number, rise: number, foils = 9) {
   const cx = (x0 + x1) / 2;
   const rx = (x1 - x0) / 2;
   const points = Array.from({ length: foils + 1 }, (_, i) => {

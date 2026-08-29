@@ -9,6 +9,7 @@ import TextReveal from "@/components/motion/TextReveal";
 import CountUp from "@/components/motion/CountUp";
 import Button from "@/components/ui/Button";
 import LightboxDemo from "./LightboxDemo";
+import TempleArch from "@/components/ornament/TempleArch";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -116,6 +117,17 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Opens a frosted dialog. Esc / backdrop closes, arrows step, page
           scroll is locked while open, focus returns to the trigger on close.
+        </p>
+      </section>
+
+      <section className="mb-[120vh]">
+        <h2 className="type-label text-accent mb-6">TempleArch</h2>
+        <div className="relative mx-auto h-96 w-80 text-[var(--color-brand-gold)]">
+          <TempleArch />
+        </div>
+        <p className="type-small text-muted mt-4">
+          Scroll into view: the arch writes itself on, scrubbed to scroll.
+          Reduced motion: fully drawn.
         </p>
       </section>
     </main>
