@@ -1,81 +1,100 @@
 import Link from "next/link";
 import Logo from "@/components/navigation/Logo";
+import Button from "@/components/ui/Button";
+import MagneticButton from "@/components/motion/MagneticButton";
+import Reveal from "@/components/motion/Reveal";
+import Parallax from "@/components/motion/Parallax";
+import ScatterMotif from "@/components/ornament/ScatterMotif";
+import HeritageBackground from "@/components/ornament/HeritageBackground";
 import {
   EXPLORE_LINKS,
   VISIT_LINK,
   ENQUIRY_LINK,
 } from "@/components/navigation/nav-links";
 import SocialIcon from "./SocialIcon";
-import EmblemField from "@/components/ornament/Emblem";
 import { SOCIAL_LINKS, LEGAL_LINKS } from "@/data/social";
 import { SHOWROOM, DIRECTIONS_URL } from "@/data/contact";
 import { SITE_TAGLINE } from "@/lib/site";
 
 /**
- * Five groups: the brand, what to explore, how to reach us, where to find
- * us, and the legal line.
+ * THE PAGE CLOSES LIGHT NOW. Warm parchment, ink-on-light — the same cream
+ * the client's business card is printed on. Two art layers, both quiet:
  *
- * THE WORKSHOP WORLD, deep heritage teal. The band above it closes on
- * ivory, so the footer is the page's last drop into dark — and it is teal
- * rather than the hero's navy on purpose: the page opens on the night and
- * closes on the workshop, which is the house talking about itself rather
- * than about its jewellery.
+ *   ScatterMotif   a faint rose field of paisley / sprig / peahen, the way
+ *                  the card scatters them across its ground.
+ *   the collage    ONE aged strip of the miniature-parchment-collage along
+ *                  the base — the lady with the parrot, the peacock swing,
+ *                  the rider — warmed by `.filter-antique`, fading up into
+ *                  the links, drifting slowly on a Parallax. It frames the
+ *                  sign-off; it is not decoration scattered over it.
  *
- * This is also where the emblem finally gets its full voice. It has run at
- * a whisper in the hero, quiet along the introduction's margin and present
- * behind the archive; here it signs the page off at `signature` strength,
- * which is the only place on the site that strength is allowed.
- *
- * The showroom address, phone and hours are read from src/data/contact.ts —
- * the same source the Visit band and /contact use. Nothing about the house's
- * whereabouts is typed twice anywhere in this app.
+ * The address, phone and hours are read from src/data/contact.ts — the same
+ * source /contact and the Experience band use. Nothing about the house's
+ * whereabouts is typed twice.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="world-workshop on-inverse relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-accent"
+    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream),color-mix(in_srgb,var(--color-brand-cream)_86%,var(--color-brand-oxblood)))] text-text">
+      {/* Art layer 1 — scattered field, whole footer */}
+      <ScatterMotif id="footer" strength={0.06} className="text-[var(--color-brand-rose)]" />
+
+      {/* Art layer 2 — the aged collage strip along the base. The Parallax
+          wrapper is `absolute inset-0`; HeritageBackground pins itself to the
+          bottom (`place="bottom"` sizes by HEIGHT as a % of this footer) and
+          the mask keeps it a lower-band strip that fades up into the links. */}
+      <Parallax
+        className="pointer-events-none absolute inset-0"
+        distance={44}
+        scale={1.12}
       >
-        {/* Masked from the top so the emblem builds as the page ends,
-            rather than arriving all at once at the seam above it. */}
-        <EmblemField
-          id="footer"
-          scale={124}
-          strength="signature"
-          className="[mask-image:linear-gradient(to_bottom,transparent_0%,black_45%)]"
+        <HeritageBackground
+          image="/backgrounds/miniature-parchment-collage.jpg"
+          antique
+          imagePosition="center 28%"
+          place="bottom"
+          strength="present"
+          scale={{ base: 74, md: 60, lg: 52 }}
+          mask="linear-gradient(to top, black 0%, black 46%, transparent 100%)"
         />
-      </div>
+      </Parallax>
 
       <div className="relative mx-auto w-full max-w-[var(--container-content)] px-6 py-16 md:px-10 md:py-20 lg:px-16">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* Brand */}
+        {/* Sign-off row */}
+        <div className="flex flex-col gap-8 pb-14 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-5">
+            <Logo />
+            <p className="type-tale-sub max-w-md text-accent">{SITE_TAGLINE}</p>
+          </div>
+          <MagneticButton>
+            <Button href={VISIT_LINK.href} variant="primary">
+              {VISIT_LINK.label}
+            </Button>
+          </MagneticButton>
+        </div>
+
+        <Reveal>
+          <div className="h-px w-full origin-left bg-[var(--color-brand-gold)] opacity-40" />
+        </Reveal>
+
+        {/* Columns */}
+        <div className="grid grid-cols-1 gap-12 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-4">
-            <Logo inverse />
-
-            {/* The tagline signs the page off in the brand's serif, at the
-                size of a statement rather than a strapline. It opened the
-                site as the hero headline; this is the same sentence closing
-                it, which is what makes it a position instead of a caption. */}
-            <p className="type-tale-sub max-w-xs text-accent-light">{SITE_TAGLINE}</p>
-
-            <p className="type-small max-w-xs text-muted-inverse">
-              A house of royal heritage and vintage jewellery. Twenty-five years spent
-              recreating forgotten art, one piece at a time.
+            <p className="type-small max-w-xs text-muted">
+              A house of royal heritage and vintage jewellery. Twenty-five years
+              spent recreating forgotten art, one piece at a time.
             </p>
           </div>
 
-          {/* Explore */}
           <nav aria-label="Explore" className="flex flex-col gap-4 lg:col-span-3">
-            <h2 className="type-label text-accent-light">Explore</h2>
+            <h2 className="type-label text-accent">Explore</h2>
             <ul className="flex flex-col gap-3">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="type-small text-muted-inverse transition-colors hover:text-text-inverse"
+                    className="type-small text-muted transition-colors hover:text-text"
                   >
                     {link.label}
                   </Link>
@@ -84,9 +103,8 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Connect */}
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <h2 className="type-label text-accent-light">Connect</h2>
+            <h2 className="type-label text-accent">Connect</h2>
             <ul className="flex flex-col gap-3">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.label}>
@@ -94,7 +112,7 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="type-small inline-flex items-center gap-2 text-muted-inverse transition-colors hover:text-text-inverse"
+                    className="type-small inline-flex items-center gap-2 text-muted transition-colors hover:text-text"
                   >
                     <SocialIcon label={social.label} />
                     {social.label}
@@ -104,7 +122,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="type-small text-muted-inverse transition-colors hover:text-text-inverse"
+                  className="type-small text-muted transition-colors hover:text-text"
                 >
                   Contact
                 </Link>
@@ -112,10 +130,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Visit */}
+          {/* Visit — echoes the business-card contact block */}
           <div className="flex flex-col gap-4 lg:col-span-3">
-            <h2 className="type-label text-accent-light">Visit</h2>
-            <address className="type-small flex flex-col gap-3 text-muted-inverse not-italic">
+            <h2 className="type-label text-accent">Visit</h2>
+            <address className="type-small flex flex-col gap-3 text-muted not-italic">
               <span>
                 {SHOWROOM.addressLines.map((line) => (
                   <span key={line} className="block">
@@ -123,39 +141,39 @@ export default function Footer() {
                   </span>
                 ))}
               </span>
-              <a href={`tel:${SHOWROOM.phoneHref}`} className="hover:text-text-inverse">
+              <a href={`tel:${SHOWROOM.phoneHref}`} className="hover:text-text">
                 {SHOWROOM.phone}
               </a>
-              <a href={`mailto:${SHOWROOM.email}`} className="hover:text-text-inverse">
+              <a href={`mailto:${SHOWROOM.email}`} className="hover:text-text">
                 {SHOWROOM.email}
               </a>
               <span className="block">{SHOWROOM.hours}</span>
+              <span className="type-label block pt-1 text-accent">
+                Hyderabad &middot; Vijayawada &middot; Visakhapatnam
+              </span>
               <a
                 href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-text-inverse"
+                className="hover:text-text"
               >
                 Get directions
               </a>
             </address>
 
             <div className="mt-1 flex flex-col gap-2">
-              <Link href={VISIT_LINK.href} className="type-label text-text-inverse">
-                {VISIT_LINK.label} &rarr;
-              </Link>
-              <Link href={ENQUIRY_LINK.href} className="type-label text-accent-light">
+              <Link href={ENQUIRY_LINK.href} className="type-label text-accent">
                 {ENQUIRY_LINK.label} &rarr;
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-border-inverse pt-6 text-xs text-muted-inverse md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <span>&copy; {year} Vasundhara Diamond Roofs. All rights reserved.</span>
           <div className="flex gap-6">
             {LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-text-inverse">
+              <Link key={link.href} href={link.href} className="hover:text-text">
                 {link.label}
               </Link>
             ))}
