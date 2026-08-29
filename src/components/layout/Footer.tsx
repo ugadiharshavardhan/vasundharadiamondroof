@@ -36,7 +36,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream),color-mix(in_srgb,var(--color-brand-cream)_86%,var(--color-brand-oxblood)))] text-text">
+    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream)_0%,var(--color-brand-cream)_86%,color-mix(in_srgb,var(--color-brand-cream)_84%,var(--color-brand-oxblood))_100%)] text-text">
       {/* Art layer 1 — scattered field, whole footer */}
       <ScatterMotif id="footer" strength={0.06} className="text-[var(--color-brand-rose)]" />
 
@@ -54,7 +54,7 @@ export default function Footer() {
           antique
           imagePosition="center 28%"
           place="bottom"
-          strength="present"
+          strength="quiet"
           scale={{ base: 74, md: 60, lg: 52 }}
           mask="linear-gradient(to top, black 0%, black 46%, transparent 100%)"
         />
