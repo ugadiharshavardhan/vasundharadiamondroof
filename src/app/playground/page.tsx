@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Parallax from "@/components/motion/Parallax";
 import TiltCard from "@/components/motion/TiltCard";
 import SpotlightCard from "@/components/motion/SpotlightCard";
+import MagneticButton from "@/components/motion/MagneticButton";
+import Button from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -51,6 +53,17 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Mouse: a soft gold light tracks the cursor over a frosted panel.
           Touch / reduced-motion: plain frosted panel, no light.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">MagneticButton</h2>
+        <MagneticButton>
+          <Button href="/playground" variant="secondary">Pull me</Button>
+        </MagneticButton>
+        <p className="type-small text-muted mt-4">
+          Mouse: the button follows the cursor a little, springs back on leave.
+          Touch / reduced-motion: no movement.
         </p>
       </section>
     </main>
