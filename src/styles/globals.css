@@ -291,17 +291,19 @@ p {
 
       1  Hero                   NIGHT    deep oxblood      DARK
       2  House of Vasundhara    —        ivory            light
-      3  Our Tale               RUST     deep terracotta  DARK
+      3  Our Tale               RUST     warm terracotta  light
       4  Craftsmanship          —        warm cream       light
       5  Royal Archive          VAULT    deep oxblood     DARK
-      6  Experience             —        ivory            light
-      7  Worn Across Gen.       full-bleed photograph     DARK
-      8  Gallery                —        warm cream       light
-      9  The Reach              —        ivory            light
-     10  Footer                 RUST     deep terracotta  DARK
+      6  The Court              COURT    deep terracotta  DARK
+      7  Experience             —        ivory            light
+      8  Worn Across Gen.       full-bleed photograph     DARK
+      9  Gallery                —        warm cream       light
+     10  The Reach              —        ivory            light
+     11  Footer                 —        light parchment  light
 
-   8 into 9 is the only light pair, and it clears the value step: cream
-   into ivory is a full value apart, so the seam still reads.
+   5→6 is the one dark pair: a value step (oxblood → terracotta) plus a gold
+   hairline at the seam carry it. If it reads heavy in review, move The Court
+   to sit after Experience instead.
 
    FOUR RULES, all easy to break by accident when a band is added:
 
@@ -319,20 +321,19 @@ p {
    background.
    ============================================================ */
 
-/* WORLD 01 · THE NIGHT — deep oxblood, the deepest ground on the site.
-   The ember a gold-saree portrait is lit against: photography and gold
-   both sit better on a coloured dark than a neutral one. Hero, and the
-   full-bleed editorial frame. */
+/* WORLD 01 · THE NIGHT — deep oxblood, the site's deepest ground.
+   Hero and the full-bleed editorial frame. Photography and antique gold
+   both sit better on a warm dark than on a neutral one. */
 .world-night {
-  --color-background: #eedac0; /* Golden cream */
-  --color-surface: #f7f1e7; /* Ivory */
-  --color-text: var(--color-brand-charcoal);
-  --color-text-inverse: var(--color-brand-charcoal);
-  --color-muted: var(--color-brand-charcoal-soft);
-  --color-muted-inverse: var(--color-brand-charcoal-soft);
-  --color-accent: var(--color-brand-gold-ink);
-  --color-accent-light: var(--color-brand-gold-ink);
-  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
+  --color-background: var(--color-brand-oxblood);
+  --color-surface: #2a201b;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 74%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 74%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 26%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
@@ -352,17 +353,17 @@ p {
   color: var(--color-text);
 }
 
-/* WORLD 03 · THE EMBER -> soft warm terracotta/gold */
+/* WORLD 03 · THE EMBER — deep oxblood, the archive vault. */
 .world-ember {
-  --color-background: #ebd5c3; /* Soft light terracotta/peach */
-  --color-surface: #efe3d2;
-  --color-text: var(--color-brand-charcoal);
-  --color-text-inverse: var(--color-brand-charcoal);
-  --color-muted: var(--color-brand-charcoal-soft);
-  --color-muted-inverse: var(--color-brand-charcoal-soft);
-  --color-accent: var(--color-brand-gold-ink);
-  --color-accent-light: var(--color-brand-gold-ink);
-  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
+  --color-background: var(--color-brand-oxblood);
+  --color-surface: #2a201b;
+  --color-text: var(--color-brand-ivory);
+  --color-text-inverse: var(--color-brand-ivory);
+  --color-muted: color-mix(in srgb, var(--color-brand-ivory) 74%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 74%, transparent);
+  --color-accent: var(--color-brand-gold-leaf);
+  --color-accent-light: var(--color-brand-gold-leaf);
+  --color-border: color-mix(in srgb, var(--color-brand-gold-soft) 26%, transparent);
   background-color: var(--color-background);
   color: var(--color-text);
 }
