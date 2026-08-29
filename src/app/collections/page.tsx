@@ -28,6 +28,7 @@ export const metadata: Metadata = {
  * collection cards ARE the page rather than a detour from it.
  */
 import collectionAssets from "@/data/collectionAssets.json";
+import { img } from "@/data/assets";
 import Media from "@/components/ui/Media";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/motion/Reveal";
@@ -59,7 +60,7 @@ export default function CollectionsPage() {
               {collectionAssets.map((item, idx) => (
                 <div key={idx} className="overflow-hidden rounded-sm border border-border bg-background p-3 shadow-sm">
                   <Media
-                    asset={{ src: item.src, alt: item.alt || "Collection image" }}
+                    asset={img(item.src, item.alt || "Collection image")}
                     ratio="portrait"
                     sizes="gridThree"
                     treatment="warm"

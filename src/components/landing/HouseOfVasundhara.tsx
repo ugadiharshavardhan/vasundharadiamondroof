@@ -7,6 +7,7 @@ import Ornament from "@/components/ornament/Ornament";
 import Jaali from "@/components/ornament/Jaali";
 import EmblemField from "@/components/ornament/Emblem";
 import TemplePillars from "@/components/ornament/TemplePillars";
+import { img } from "@/data/assets";
 import { HOUSE_INTRO } from "@/data/landing";
 
 export default function HouseOfVasundhara() {
@@ -56,7 +57,7 @@ export default function HouseOfVasundhara() {
           <div className="relative lg:col-span-6 lg:col-start-7">
             <ClipReveal direction="bottom" className="block" innerClassName="block">
               <Media
-                asset={{ src: "/images/bg-art.jpg", alt: "Miniature art with parrot, peacock, and horse" }}
+                asset={img("/images/bg-art.jpg", "Miniature art with parrot, peacock, and horse")}
                 ratio="portrait"
                 sizes="half"
                 treatment="warm"

@@ -42,6 +42,18 @@ export type AssetRef = {
 /** Narrow helper so every entry stays type-checked. */
 const asset = (ref: AssetRef): AssetRef => ref;
 
+/**
+ * Wrap a bare public path in a full AssetRef. For real images pulled from a
+ * generated manifest (driveAssets.json etc.) where there is never a
+ * placeholder — tone/variant are inert because `src` is always set.
+ */
+export const img = (src: string, alt: string): AssetRef => ({
+  src,
+  alt,
+  tone: "sand",
+  variant: 0,
+});
+
 /* ------------------------------------------------------------
    LOGO & BRAND  →  /public/brand/
    Supply: SVG preferred (scales cleanly in the header at 1x–3x).
