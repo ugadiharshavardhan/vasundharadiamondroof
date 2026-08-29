@@ -176,14 +176,15 @@ body copy.
 
 ### `src/components/landing/TheCourt.tsx` (new)
 
-- Placed in `src/app/page.tsx` **after `RoyalArchive`, before `Experience`**
-  (DARK archive → DARK Court is a deliberate pair here: the Court is the
-  "why", the Archive is the "proof"; a value step separates them — Court is
-  terracotta, Archive oxblood — and a thin light rule sits at the seam). If the
-  double-dark reads heavy in the visual pass, move `TheCourt` to sit **before
-  `RoyalArchive`** instead. Update the `globals.css` rhythm comment to whatever
-  ships.
-- Ground: deep terracotta (`world` re-point or `Section surface="accent"`).
+- Placed in `src/app/page.tsx` **before `RoyalArchive`** (…Craftsmanship
+  *light* → The Court *dark* → Royal Archive *dark*). Archive stays adjacent to
+  Experience which follows it (*light*), so the only new dark-on-dark seam is
+  Court → Archive: a value step carries it (Court terracotta, Archive oxblood)
+  plus a thin gold rule at the join. If that still reads heavy in the visual
+  pass, fall back to placing `TheCourt` **after `Experience`** (light → dark →
+  Worn/photo). Update the `globals.css` rhythm comment to whatever ships.
+- Ground: `Section surface="accent"` (the existing deep-terracotta primitive) —
+  no new world class.
 - Background: `miniature-pink-palace.jpg` as a `Parallax` layer, masked to the
   right/left edge, warm-duotone, `art-quiet`.
 - Foreground: an animated `TempleArch` (`as="frame"`, `draw`) framing a
@@ -300,9 +301,10 @@ a teaser**: add a clear "Discover the Experience" `Button variant="link"` →
 - Royal / Summer masonry kept, but: **filename captions removed**, each tile
   wrapped in `TiltCard` with a scroll-reveal stagger (existing `RevealGroup`)
   and a light `Parallax`.
-- **Lightbox** on tile click — a glass modal (Origin UI dialog pattern, built
-  house-styled: focus-trap, `Esc`, backdrop click, `prefers-reduced-motion`),
-  showing the image large with prev/next. No new dependency.
+- **Lightbox** on tile click — a glass modal in `src/components/ui/Lightbox.tsx`
+  (Origin UI dialog pattern, built house-styled: focus-trap, `Esc`, backdrop
+  click, `prefers-reduced-motion`), showing the image large with prev/next. No
+  new dependency.
 - Filter toggle: **All / Royal / Summer** (Origin UI segmented-control pattern),
   animated re-layout.
 - Closing `CTABand`.
@@ -311,7 +313,7 @@ a teaser**: add a clear "Discover the Experience" `Button variant="link"` →
 
 **Added:** `motion/Parallax`, `motion/TiltCard`, `motion/SpotlightCard`,
 `motion/MagneticButton`, `motion/Marquee`, `motion/Pinned`,
-`motion/ScrollText`, `motion/CountUp`, `motion/Lightbox`;
+`motion/ScrollText`, `motion/CountUp`; `ui/Lightbox`;
 `animations/parallax.ts`, `animations/marquee.ts`, `animations/pinned.ts`,
 `animations/scrollText.ts`; `ornament/TempleArch`, `ornament/ScatterMotif`;
 `landing/TheCourt`; `app/craftsmanship/page.tsx`, `app/experience/page.tsx`.
