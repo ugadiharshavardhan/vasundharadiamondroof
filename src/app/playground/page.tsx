@@ -6,6 +6,7 @@ import SpotlightCard from "@/components/motion/SpotlightCard";
 import MagneticButton from "@/components/motion/MagneticButton";
 import Marquee from "@/components/motion/Marquee";
 import TextReveal from "@/components/motion/TextReveal";
+import CountUp from "@/components/motion/CountUp";
 import Button from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -95,6 +96,16 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Scroll through: words brighten one after another, tied to scroll
           position. Reduced motion: all words solid immediately.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">CountUp</h2>
+        <p className="type-display text-text">
+          <CountUp to={25} /> <span className="type-h2">years</span>
+        </p>
+        <p className="type-small text-muted mt-4">
+          Ramps 0 → 25 once on scroll-in. Reduced motion: shows 25 immediately.
         </p>
       </section>
     </main>
