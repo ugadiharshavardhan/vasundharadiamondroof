@@ -5,6 +5,7 @@ import TiltCard from "@/components/motion/TiltCard";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import MagneticButton from "@/components/motion/MagneticButton";
 import Marquee from "@/components/motion/Marquee";
+import TextReveal from "@/components/motion/TextReveal";
 import Button from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -80,6 +81,20 @@ export default function PlaygroundPage() {
         <p className="type-small text-muted mt-4">
           Auto-scrolls left, seamless loop, slows on hover. Reduced motion: a
           single row you can scroll by hand.
+        </p>
+      </section>
+
+      <section className="mb-[110vh]">
+        <h2 className="type-label text-accent mb-6">TextReveal mode=&quot;scroll&quot;</h2>
+        <p className="type-h3 text-text">
+          <TextReveal
+            mode="scroll"
+            text={"Where the house\nlearned its hand."}
+          />
+        </p>
+        <p className="type-small text-muted mt-4">
+          Scroll through: words brighten one after another, tied to scroll
+          position. Reduced motion: all words solid immediately.
         </p>
       </section>
     </main>

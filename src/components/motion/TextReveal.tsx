@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { textReveal, settleTextReveal } from "@/animations/textReveal";
+import { scrollText, settleScrollText } from "@/animations/scrollText";
 import {
   registerGsap,
   prefersReducedMotion,
@@ -24,10 +25,12 @@ export default function TextReveal({
   text,
   className,
   delay = 0,
+  mode = "immediate",
 }: {
   text: string;
   className?: string;
   delay?: number;
+  mode?: "immediate" | "scroll";
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const lines = text.split("\n").map((line) => line.trim().split(" "));
@@ -44,8 +47,11 @@ export default function TextReveal({
     const apply = () => {
       cleanup?.();
       if (prefersReducedMotion()) {
-        settleTextReveal(wordEls);
+        if (mode === "scroll") settleScrollText(wordEls);
+        else settleTextReveal(wordEls);
         cleanup = undefined;
+      } else if (mode === "scroll") {
+        cleanup = scrollText(container, wordEls);
       } else {
         cleanup = textReveal(wordEls, { delay });
       }
@@ -58,7 +64,7 @@ export default function TextReveal({
       unsubscribe();
       cleanup?.();
     };
-  }, [text, delay]);
+  }, [text, delay, mode]);
 
   return (
     <span ref={ref} className={className}>
