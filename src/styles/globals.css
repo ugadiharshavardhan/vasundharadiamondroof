@@ -702,3 +702,8 @@ p {
   line-height: 1.7;
   letter-spacing: 0.005em;
 }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

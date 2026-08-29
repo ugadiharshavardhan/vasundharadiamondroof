@@ -8,6 +8,7 @@ import Marquee from "@/components/motion/Marquee";
 import TextReveal from "@/components/motion/TextReveal";
 import CountUp from "@/components/motion/CountUp";
 import Button from "@/components/ui/Button";
+import LightboxDemo from "./LightboxDemo";
 
 export const metadata: Metadata = {
   title: "Playground",
@@ -106,6 +107,15 @@ export default function PlaygroundPage() {
         </p>
         <p className="type-small text-muted mt-4">
           Ramps 0 → 25 once on scroll-in. Reduced motion: shows 25 immediately.
+        </p>
+      </section>
+
+      <section className="mb-40">
+        <h2 className="type-label text-accent mb-6">Lightbox</h2>
+        <LightboxDemo />
+        <p className="type-small text-muted mt-4">
+          Opens a frosted dialog. Esc / backdrop closes, arrows step, page
+          scroll is locked while open, focus returns to the trigger on close.
         </p>
       </section>
     </main>
