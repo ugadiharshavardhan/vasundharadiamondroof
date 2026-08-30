@@ -2,6 +2,7 @@ import Section from "@/components/sections/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Media from "@/components/ui/Media";
 import Reveal from "@/components/motion/Reveal";
+import TiltCard from "@/components/motion/TiltCard";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/data/products";
@@ -17,11 +18,13 @@ export default function ProductShowcase({
   eyebrow,
   title,
   intro,
+  tilt = false,
 }: {
   products: Product[];
   eyebrow?: string;
   title?: string;
   intro?: string;
+  tilt?: boolean;
 }) {
   return (
     <Section spacing="large">
@@ -38,12 +41,18 @@ export default function ProductShowcase({
             <li key={product.id}>
               <Reveal className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center md:gap-10">
                 <div className={cn("md:col-span-7", reverse && "md:order-2")}>
-                  <Media
-                    asset={product.media}
-                    ratio="portrait"
-                    sizes="half"
-                    className="ring-1 ring-border"
-                  />
+                  {tilt ? (
+                    <TiltCard max={5} className="ring-1 ring-border">
+                      <Media asset={product.media} ratio="portrait" sizes="half" />
+                    </TiltCard>
+                  ) : (
+                    <Media
+                      asset={product.media}
+                      ratio="portrait"
+                      sizes="half"
+                      className="ring-1 ring-border"
+                    />
+                  )}
                 </div>
 
                 <div

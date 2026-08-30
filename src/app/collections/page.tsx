@@ -80,6 +80,7 @@ export default function CollectionsPage() {
         eyebrow="Signature Pieces"
         title="A few things we're proud of."
         intro="Not a catalogue — a handful of commissions that show what the workshop can do when it is given room."
+        tilt
       />
       <CTABand />
     </>
