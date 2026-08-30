@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "sync-images": "node scripts/sync-drive-images.js"
+    "sync-images": "node scripts/sync-drive-images.js",
+    "optimize-images": "node scripts/optimize-images.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
@@ -32,6 +33,7 @@
     "eslint-config-next": "16.3.2",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
   }
