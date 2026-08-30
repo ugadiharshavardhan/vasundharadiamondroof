@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import HouseOfVasundhara from "@/components/landing/HouseOfVasundhara";
 import OurTale from "@/components/landing/OurTale";
 import Craftsmanship from "@/components/landing/Craftsmanship";
+import TheCourt from "@/components/landing/TheCourt";
 import RoyalArchive from "@/components/landing/RoyalArchive";
 import Experience from "@/components/landing/Experience";
 import WornAcrossGenerations from "@/components/landing/WornAcrossGenerations";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <HouseOfVasundhara />
       <OurTale />
       <Craftsmanship />
+      <TheCourt />
       <RoyalArchive />
       <Experience />
       <WornAcrossGenerations />
