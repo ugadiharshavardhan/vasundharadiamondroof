@@ -2,6 +2,7 @@ import Section from "./Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Ornament from "@/components/ornament/Ornament";
 import EmblemField from "@/components/ornament/Emblem";
+import TempleArch from "@/components/ornament/TempleArch";
 
 /**
  * Opening block for pages that lead with type rather than a full-bleed hero.
@@ -29,10 +30,12 @@ export default function PageIntro({
   eyebrow,
   title,
   intro,
+  frame = false,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
+  frame?: boolean;
 }) {
   return (
     <Section
@@ -55,6 +58,15 @@ export default function PageIntro({
           className="[mask-image:linear-gradient(to_left,black_0%,transparent_45%)]"
         />
       </div>
+
+      {frame ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 left-1/2 h-[130%] w-[min(680px,92vw)] -translate-x-1/2 text-[var(--color-brand-gold-leaf)] opacity-[0.16] [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_82%)]"
+        >
+          <TempleArch columns={false} />
+        </div>
+      ) : null}
 
       {/* Section already owns the vertical rhythm (`spacing="tight"`); this
           wrapper exists only for the gutters, which Container would
