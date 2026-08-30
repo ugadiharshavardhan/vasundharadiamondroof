@@ -23,6 +23,7 @@ export default function TheCourt() {
       id="court"
       surface="accent"
       className="relative overflow-hidden"
+      contained={false}
     >
       {/* Mural — right edge, slow */}
       <Parallax
