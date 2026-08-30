@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
@@ -49,14 +50,17 @@ export default function Experience() {
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <ClipReveal direction="bottom" className="block" innerClassName="block">
-              <Media
-                asset={VISIT.media}
-                ratio="landscape"
-                sizes="half"
-                treatment="warm"
-              />
-            </ClipReveal>
+            <Link href="/experience" className="group block">
+              <ClipReveal direction="bottom" className="block" innerClassName="block">
+                <Media
+                  asset={VISIT.media}
+                  ratio="landscape"
+                  sizes="half"
+                  treatment="warm"
+                  className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
+                />
+              </ClipReveal>
+            </Link>
           </div>
 
           <div className="lg:col-span-6 lg:pl-4">
@@ -65,6 +69,9 @@ export default function Experience() {
               <h2 className="type-h2 text-text">{VISIT.title}</h2>
               <Ornament className="my-2 w-32" size="sm" />
               <p className="type-lead max-w-md text-muted">{VISIT.body}</p>
+              <Button href="/experience" variant="link" className="mt-2">
+                Discover the experience
+              </Button>
             </Reveal>
 
             <Reveal delay={0.12} className="mt-10">

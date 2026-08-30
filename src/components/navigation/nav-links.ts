@@ -22,7 +22,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/collections", label: "Collections" },
   { href: "/about", label: "Our Story" },
   { href: "/craftsmanship", label: "Craftsmanship" },
-  { href: "/#experience", label: "Experience" },
+  { href: "/experience", label: "Experience" },
   { href: "/gallery", label: "Gallery" },
 ];
 
@@ -43,7 +43,7 @@ export const EXPLORE_LINKS: NavLink[] = [
   { href: "/collections", label: "Collections" },
   { href: "/about", label: "Our Story" },
   { href: "/craftsmanship", label: "Craftsmanship" },
-  { href: "/#experience", label: "Experience" },
+  { href: "/experience", label: "Experience" },
   { href: "/#archive", label: "Archive" },
   { href: "/gallery", label: "Gallery" },
 ];
