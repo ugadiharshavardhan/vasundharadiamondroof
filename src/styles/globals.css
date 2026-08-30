@@ -58,73 +58,29 @@
   --color-brand-charcoal: #2b2019;
   --color-brand-charcoal-soft: #6e5f50;
 
-  /* ---- THE GROUNDS, LIGHT. Ivory is the site; cream is one step up from
-          it; parchment is the torn-kraft ground the edge-art bands sit on.
-          Three warm light values, each a clear step from the next so two
-          can meet at a seam and still read as two. ---- */
-  --color-brand-ivory: #f7f1e7; /* THE canvas */
-  --color-brand-cream: #efe3d2; /* raised surface, cards, alt bands */
-  --color-brand-parchment: #e0cdb2; /* torn-kraft ground, edge-art bands */
+  /* ---- THE GROUNDS, LIGHT. Warm ivory canvas, golden peach cream, and warm sand. ---- */
+  --color-brand-ivory: #faf5ed; /* THE canvas */
+  --color-brand-cream: #f4e8d8; /* raised surface, cards, alt bands */
+  --color-brand-parchment: #ebd8c2; /* warm golden sand ground */
 
-  /* ---- THE GROUNDS, DEEP. Two reddish darks, and each owns a kind of
-          section:
+  /* ---- THE GROUNDS, WARM ROYAL & TERRACOTTA. ---- */
+  --color-brand-oxblood: #3a241b; /* warm deep mahogany */
+  --color-brand-terracotta: #482e22; /* warm deep terracotta */
+  --color-brand-burgundy: #3a241b; /* legacy alias */
 
-            oxblood      the night. Hero, the full-bleed editorial frame,
-                         the archive vault, and the footer's close.
-            terracotta   the rust. The storytelling chapters. ---- */
-  --color-brand-oxblood: #1c1512;
-  --color-brand-terracotta: #2b2019;
-  --color-brand-burgundy: #1c1512; /* legacy alias → oxblood */
-
-  /* ---- RANI ROSE. The colour the pattern system is built on — the
-          pink-palace mural's blossom colour.
-
-          IT IS NOT A TEXT GROUND. It is correct as pattern, linework,
-          ornament, and as a wash under about 20%. A band that wants to feel
-          rose takes OXBLOOD as its ground and prints the rose pattern over
-          it — which is also the more period-accurate reading, since that is
-          how a rose manuscript border sits against its field. ---- */
+  /* ---- RANI ROSE & WARM ACCENTS ---- */
   --color-brand-rose: #a63a54;
-  --color-brand-heritage-red: #a63a54; /* legacy alias → rose */
-  --color-brand-dusty-rose: #c48a81; /* paler, one step softer — art / halo */
-
-  /* Rose darkened until it holds type on ivory (7.3:1) and on cream
-     (6.2:1). It exists so a rose LABEL can be legible rather than merely
-     decorative — the same job gold-ink does for gold. */
+  --color-brand-heritage-red: #a63a54;
+  --color-brand-dusty-rose: #c48a81;
   --color-brand-red-ink: #8a2f46;
 
-  /* ---- ANTIQUE GOLD. The colour a visitor should be able to name after
-          leaving. Four values, because gold has to work on four grounds and
-          two hexes cannot:
-
-            gold        THE brand gold. Hairlines, rules, borders, ornament,
-                        the emblem. Decorative — never asked to be read as
-                        text on a light ground.
-            gold-soft   the same metal lifted. Ornament on the deep grounds.
-            gold-ink    gold darkened until it holds 5.5:1 on ivory and
-                        4.8:1 on cream, so a gold EYEBROW is legible.
-            gold-leaf   gold lifted until it holds 4.8:1 on terracotta — the
-                        tighter of the two deep grounds — and 8.4:1 on
-                        oxblood. The dark-ground text voice.
-
-          The -ink and -leaf values are DERIVED, not decorative. Do not
-          re-point them at the display golds to "keep the palette pure":
-          that trade is a whole tier of type falling under AA. ---- */
+  /* ---- ANTIQUE & ROYAL GOLD ---- */
   --color-brand-gold: #b78a4c;
-  --color-brand-gold-soft: #daab68;
-  --color-brand-gold-ink: #7a5b34;
-  --color-brand-gold-leaf: #d8bc8a;
+  --color-brand-gold-soft: #d8ab68;
+  --color-brand-gold-ink: #855b2a;
+  --color-brand-gold-leaf: #e0c596;
 
-  /* ---------- Tier 2: semantic tokens ----------
-
-     `accent` is the LIGHT-ground voice — antique gold darkened until it
-     holds text. `accent-light` is the DARK-ground voice — gold leaf, which
-     the hero and every .on-inverse block reads. Never re-point
-     `accent-light` at something that only works on paper.
-
-     Borders are gold, not grey. A neutral hairline is the fastest way to
-     make a heritage page look generic; the house rules its panels in gold
-     the way its brocade does. */
+  /* ---------- Tier 2: semantic tokens ---------- */
   --color-background: var(--color-brand-ivory);
   --color-surface: var(--color-brand-cream);
   --color-surface-inverse: var(--color-brand-oxblood);
@@ -132,16 +88,16 @@
   --color-muted: var(--color-brand-charcoal-soft);
   --color-accent: var(--color-brand-gold-ink);
   --color-accent-light: var(--color-brand-gold-leaf);
-  --color-border: color-mix(in srgb, var(--color-brand-gold) 36%, transparent);
+  --color-border: color-mix(in srgb, var(--color-brand-gold) 38%, transparent);
   --color-border-inverse: color-mix(
     in srgb,
-    var(--color-brand-gold-soft) 26%,
+    var(--color-brand-gold-soft) 30%,
     transparent
   );
 
-  /* On-inverse (text sitting on dark surfaces) */
+  /* On-inverse */
   --color-text-inverse: var(--color-brand-ivory);
-  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 76%, transparent);
+  --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
 
   /* ---------- Typography ---------- */
     --font-display: var(--font-baskerville), var(--font-cormorant), Georgia, serif;
@@ -507,59 +463,39 @@ p {
    ------------------------------------------------------------ */
 
 .emblem-whisper {
-  opacity: 0.05;
+  opacity: 0.22;
 }
 
 .emblem-quiet {
-  opacity: 0.08;
+  opacity: 0.32;
 }
 
 .emblem-present {
-  opacity: 0.13;
+  opacity: 0.44;
 }
 
 .emblem-signature {
-  opacity: 0.2;
+  opacity: 0.56;
 }
 
 /* ============================================================
    THE HERITAGE ART SCALE
-
-   Full artwork — peacocks, palace arcades, flowering trees, floral
-   clusters — is not pattern and does not take the emblem strengths. It is
-   larger, it is asymmetric, and it is placed once rather than tiled, so it
-   needs its own scale with a different ceiling.
-
-   IT LIVES AT THE EDGES NOW. Every heritage-art placement is anchored to a
-   band edge or corner and fades toward the content — never `fill`, never a
-   wash behind body copy. The centre of every band is clean; the margins
-   are decorated.
-
-   FOUR STRENGTHS, AND THE CHOICE IS ABOUT WHAT IS OVER THE ARTWORK:
-
-     .art-buried    0.08   directly behind body copy. Avoid — edges only.
-     .art-quiet     0.14   behind a heading or a wide margin. The default.
-     .art-present   0.22   beside content, in a column of its own.
-     .art-exposed   0.34   ISOLATED — nothing over it at all. An empty
-                           margin, a corner, a band edge.
-
-   THE CEILING IS 0.34 AND IT IS NOT NEGOTIABLE ON TEXT.
    ============================================================ */
 
 .art-buried {
-  opacity: 0.08;
+  opacity: 0.18;
 }
 
 .art-quiet {
-  opacity: 0.14;
+  opacity: 0.28;
 }
 
 .art-present {
-  opacity: 0.22;
+  opacity: 0.42;
 }
 
 .art-exposed {
-  opacity: 0.34;
+  opacity: 0.58;
 }
 
 /* ------------------------------------------------------------

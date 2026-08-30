@@ -51,15 +51,22 @@ export default function Experience() {
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <Link href="/experience" className="group block">
-              <ClipReveal direction="bottom" className="block" innerClassName="block">
-                <Media
-                  asset={VISIT.media}
-                  ratio="landscape"
-                  sizes="half"
-                  treatment="warm"
-                  className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
-                />
-              </ClipReveal>
+              <div className="relative rounded-t-[2.5rem] border-2 border-[var(--color-brand-gold)] bg-surface p-2 shadow-xl transition-transform duration-300 group-hover:-translate-y-1">
+                <ClipReveal direction="bottom" className="block" innerClassName="block">
+                  <div className="overflow-hidden rounded-t-[2.2rem]">
+                    <Media
+                      asset={VISIT.media}
+                      ratio="landscape"
+                      sizes="half"
+                      treatment="warm"
+                      className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </ClipReveal>
+                {/* Decorative corner stars */}
+                <div className="absolute top-1/2 -left-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
+                <div className="absolute top-1/2 -right-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
+              </div>
             </Link>
           </div>
 

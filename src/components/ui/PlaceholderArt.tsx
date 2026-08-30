@@ -40,28 +40,25 @@ import type { PlaceholderTone } from "@/data/assets";
  * section undoes the whole point of rationing the colour.
  */
 const TONE_FILL: Record<PlaceholderTone, string> = {
-  night: "#eedac0",
-  teal: "#f2d4be",
-  terracotta: "#ebd5c3",
-  sand: "#e8ddcb",
-  ivory: "#f7f1e7",
+  night: "#f5dfcb",
+  teal: "#f2d6c0",
+  terracotta: "#ebd3be",
+  sand: "#f7e5d3",
+  ivory: "#faf5ed",
 };
 
 /** Line colour, chosen for contrast against its own ground. Antique gold on
- *  every panel — gold leaf on the dark tones, and the darkened `gold-ink`
- *  value on sand and ivory, where the lighter gold would sit too close to
- *  its own ground to read as an accent at all. */
+ *  every panel — rich warm gold-bronze for crisp visibility like Image 2. */
 const TONE_LINE: Record<PlaceholderTone, string> = {
-  night: "#b08a5a",
-  teal: "#b08a5a",
-  terracotta: "#b08a5a",
-  sand: "#b08a5a",
-  ivory: "#b08a5a",
+  night: "#9e6f33",
+  teal: "#9e6f33",
+  terracotta: "#9e6f33",
+  sand: "#9e6f33",
+  ivory: "#9e6f33",
 };
 
 /** The accent that picks out each lotus centre — the same gold as its
- *  panel's line colour; the pattern is one printed colour on one ground,
- *  not a second accent layered over it. */
+ *  panel's line colour. */
 const TONE_BLOOM: Record<PlaceholderTone, string> = TONE_LINE;
 
 export default function PlaceholderArt({
@@ -102,18 +99,16 @@ export default function PlaceholderArt({
           patternUnits="userSpaceOnUse"
           patternTransform={`rotate(${tilt})`}
         >
-          {/* The net — kept thin and faint: a structural connector, not a
-              second motif competing with the lotus it carries. */}
+          {/* The net — clean warm gold linework */}
           <path
             d={`M${half} 0 L${s} ${half} L${half} ${s} L0 ${half} Z`}
             fill="none"
             stroke={line}
-            strokeWidth="0.7"
-            opacity="0.26"
+            strokeWidth="0.8"
+            opacity="0.45"
           />
-          {/* A lotus in every diamond — this is the emblem, printed at
-              full textile strength rather than faded into the net. */}
-          <g transform={`translate(${half} ${half})`} opacity="0.82">
+          {/* A lotus in every diamond — clearly visible eight-petal motif */}
+          <g transform={`translate(${half} ${half})`} opacity="0.9">
             {Array.from({ length: 8 }, (_, i) => (
               <ellipse
                 key={i}
@@ -123,15 +118,15 @@ export default function PlaceholderArt({
                 ry={petal.ry}
                 fill="none"
                 stroke={line}
-                strokeWidth="0.6"
+                strokeWidth="0.8"
                 transform={`rotate(${i * 45})`}
               />
             ))}
             <circle cx="0" cy="0" r={s / 26} fill={bloom} />
           </g>
           {/* Gold points where the net crosses */}
-          <circle cx={half} cy="0" r="1" fill={line} opacity="0.4" />
-          <circle cx="0" cy={half} r="1" fill={line} opacity="0.4" />
+          <circle cx={half} cy="0" r="1.4" fill={line} opacity="0.65" />
+          <circle cx="0" cy={half} r="1.4" fill={line} opacity="0.65" />
         </pattern>
       </defs>
 

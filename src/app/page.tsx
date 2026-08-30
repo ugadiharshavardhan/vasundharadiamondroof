@@ -20,13 +20,13 @@ export default function HomePage() {
         eyebrow="Vasundhara"
         title={"Countless Tales\nof Precious"}
         intro="Every piece tells a story of artistry, passed down through generations."
-        media={img(driveAssets[0]?.src ?? "", driveAssets[0]?.alt ?? "Hero image")}
+        media={img("/images/drive/VD 12.03.25_96762 copy.jpg", "A bride wearing a complete Vasundhara bridal suite with lotus")}
         actions={
           <>
             <Button href="/collections" variant="primary">
               Explore the Collection
             </Button>
-            <Button href="/about" variant="link" className="text-text-inverse">
+            <Button href="/about" variant="link">
               Discover Our Story
             </Button>
           </>

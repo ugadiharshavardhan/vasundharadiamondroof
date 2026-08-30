@@ -69,22 +69,20 @@ export default function EmblemField({
       >
         <defs>
           <pattern id={patternId} width={s} height={s} patternUnits="userSpaceOnUse">
-            {/* The jaali net the emblems are set into — a single thin
-                diamond, kept fainter than the motif it carries so the
-                lotus stays the subject and the net stays the join. */}
+            {/* The jaali net the emblems are set into */}
             <path
               d={`M${half} 0 L${s} ${half} L${half} ${s} L0 ${half} Z`}
               fill="none"
               stroke="currentColor"
-              strokeWidth="0.6"
-              opacity="0.35"
+              strokeWidth="0.8"
+              opacity="0.5"
             />
 
             {/* The emblem, centred in the diamond */}
             <g
               transform={`translate(${half} ${half}) scale(${s / 150})`}
               stroke="currentColor"
-              strokeWidth={1.4 * (150 / s)}
+              strokeWidth={1.6 * (150 / s)}
               fill="none"
             >
               {Array.from({ length: 8 }, (_, i) => (
@@ -97,14 +95,12 @@ export default function EmblemField({
                   transform={`rotate(${i * 45})`}
                 />
               ))}
-              <circle cx="0" cy="0" r="3.4" fill="currentColor" stroke="none" />
+              <circle cx="0" cy="0" r="3.6" fill="currentColor" stroke="none" />
             </g>
 
-            {/* Gold points where the net crosses — the brocade's tack
-                stitches. They are what stops the field reading as a
-                machine-drawn grid. */}
-            <circle cx={half} cy="0" r="1.4" fill="currentColor" opacity="0.55" />
-            <circle cx="0" cy={half} r="1.4" fill="currentColor" opacity="0.55" />
+            {/* Gold points where the net crosses */}
+            <circle cx={half} cy="0" r="1.6" fill="currentColor" opacity="0.75" />
+            <circle cx="0" cy={half} r="1.6" fill="currentColor" opacity="0.75" />
           </pattern>
         </defs>
 

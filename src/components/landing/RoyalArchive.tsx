@@ -6,25 +6,21 @@ import RevealGroup from "@/components/motion/RevealGroup";
 import Ornament from "@/components/ornament/Ornament";
 import Jaali from "@/components/ornament/Jaali";
 import EmblemField from "@/components/ornament/Emblem";
-import TemplePillars from "@/components/ornament/TemplePillars";
 import { ARCHIVE_INTRO, ARCHIVE_ENTRIES } from "@/data/landing";
 
 /**
- * 05 — THE ROYAL ARCHIVE, on deep oxblood: the documents are mounted as
- * gold-hairline plates on a wine ground, so the band reads as a vault
- * rather than as another light card grid. Artwork is kept to the emblem and
- * a jaali screen cropped hard into the two margins.
+ * 05 — THE ROYAL ARCHIVE, on warm workshop cream: the documents are mounted as
+ * gold-hairline plates on a warm ground, so the band reads as an archival vault.
  */
 export default function RoyalArchive() {
   return (
     <section
       id="archive"
-      className="world-ember relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="world-workshop relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
-      <TemplePillars opacity={0.25} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-[var(--color-brand-gold-soft)]"
+        className="pointer-events-none absolute inset-0 text-accent"
       >
         <EmblemField
           id="archive"
@@ -32,7 +28,7 @@ export default function RoyalArchive() {
           strength="quiet"
           className="[mask-image:linear-gradient(to_right,transparent_0%,transparent_55%,black_100%)]"
         />
-        <div className="absolute inset-y-0 right-0 w-1/3 [mask-image:linear-gradient(to_left,black,transparent)] opacity-[0.12]">
+        <div className="absolute inset-y-0 right-0 w-1/3 [mask-image:linear-gradient(to_left,black,transparent)] opacity-[0.18]">
           <Jaali id="archive" scale={72} />
         </div>
       </div>

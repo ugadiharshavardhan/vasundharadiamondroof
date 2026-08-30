@@ -6,7 +6,6 @@ import ClipReveal from "@/components/motion/ClipReveal";
 import Ornament from "@/components/ornament/Ornament";
 import Jaali from "@/components/ornament/Jaali";
 import EmblemField from "@/components/ornament/Emblem";
-import TemplePillars from "@/components/ornament/TemplePillars";
 import { img } from "@/data/assets";
 import { HOUSE_INTRO } from "@/data/landing";
 
@@ -16,7 +15,6 @@ export default function HouseOfVasundhara() {
       id="house"
       className="relative scroll-mt-24 overflow-hidden bg-background py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
-      <TemplePillars opacity={0.25} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 text-[var(--color-brand-gold)]"
@@ -57,7 +55,7 @@ export default function HouseOfVasundhara() {
           <div className="relative lg:col-span-6 lg:col-start-7">
             <ClipReveal direction="bottom" className="block" innerClassName="block">
               <Media
-                asset={img("/images/bg-art.jpg", "Miniature art with parrot, peacock, and horse")}
+                asset={img("/images/drive/VD 12.03.25_96666 copy.jpg", "The House of Vasundhara Royal Heritage Jewellery")}
                 ratio="portrait"
                 sizes="half"
                 treatment="warm"
@@ -68,9 +66,9 @@ export default function HouseOfVasundhara() {
               delay={0.2}
               className="mt-6 w-2/3 md:absolute md:-bottom-10 md:-left-10 md:mt-0 md:w-[46%] lg:-left-16"
             >
-              <div className="border border-[var(--color-brand-gold)] bg-background p-2 shadow-[0_18px_48px_-24px_rgba(66,23,28,0.45)]">
+              <div className="border border-[var(--color-brand-gold)] bg-background p-2 shadow-[0_18px_48px_-24px_rgba(160,115,61,0.35)]">
                 <Media
-                  asset={HOUSE_INTRO.archivalMedia}
+                  asset={img("/images/drive/VD 12.03.25_96953 copy.jpg", "Artisan at the bench from the family archive")}
                   ratio="portrait"
                   sizes="gridFour"
                 />

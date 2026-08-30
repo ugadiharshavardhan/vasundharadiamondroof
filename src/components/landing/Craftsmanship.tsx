@@ -7,7 +7,6 @@ import RevealGroup from "@/components/motion/RevealGroup";
 import ClipReveal from "@/components/motion/ClipReveal";
 import { SketchNecklace } from "@/components/ornament/SketchMotifs";
 import HeritageBackground from "@/components/ornament/HeritageBackground";
-import TemplePillars from "@/components/ornament/TemplePillars";
 import { CRAFT_PROCESS } from "@/data/landing";
 import { craftAssets } from "@/data/assets";
 
@@ -40,7 +39,6 @@ export default function Craftsmanship() {
       id="craftsmanship"
       className="world-leaf relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
-      <TemplePillars opacity={0.22} />
       <HeritageBackground
         art="tree"
         place="left"

@@ -3,9 +3,7 @@ import Logo from "@/components/navigation/Logo";
 import Button from "@/components/ui/Button";
 import MagneticButton from "@/components/motion/MagneticButton";
 import Reveal from "@/components/motion/Reveal";
-import Parallax from "@/components/motion/Parallax";
-import ScatterMotif from "@/components/ornament/ScatterMotif";
-import HeritageBackground from "@/components/ornament/HeritageBackground";
+import FooterRoyalMural from "@/components/ornament/FooterRoyalMural";
 import {
   EXPLORE_LINKS,
   VISIT_LINK,
@@ -16,51 +14,21 @@ import { SOCIAL_LINKS, LEGAL_LINKS } from "@/data/social";
 import { SHOWROOM, DIRECTIONS_URL } from "@/data/contact";
 import { SITE_TAGLINE } from "@/lib/site";
 
-/**
- * THE PAGE CLOSES LIGHT NOW. Warm parchment, ink-on-light — the same cream
- * the client's business card is printed on. Two art layers, both quiet:
- *
- *   ScatterMotif   a faint rose field of paisley / sprig / peahen, the way
- *                  the card scatters them across its ground.
- *   the collage    ONE aged strip of the miniature-parchment-collage along
- *                  the base — the lady with the parrot, the peacock swing,
- *                  the rider — warmed by `.filter-antique`, fading up into
- *                  the links, drifting slowly on a Parallax. It frames the
- *                  sign-off; it is not decoration scattered over it.
- *
- * The address, phone and hours are read from src/data/contact.ts — the same
- * source /contact and the Experience band use. Nothing about the house's
- * whereabouts is typed twice.
- */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(to_bottom,var(--color-brand-cream)_0%,var(--color-brand-cream)_calc(100%-56px),color-mix(in_srgb,var(--color-brand-cream)_86%,var(--color-brand-oxblood))_100%)] text-text">
-      {/* Art layer 1 — scattered field, whole footer */}
-      <ScatterMotif id="footer" strength={0.06} className="text-[var(--color-brand-rose)]" />
-
-      {/* Art layer 2 — the aged collage strip along the base. The Parallax
-          wrapper is `absolute inset-0`; HeritageBackground pins itself to the
-          bottom (`place="bottom"` sizes by HEIGHT as a % of this footer) and
-          the mask keeps it a lower-band strip that fades up into the links. */}
-      <Parallax
-        className="pointer-events-none absolute inset-0"
-        distance={44}
-        scale={1.12}
-      >
-        <HeritageBackground
-          image="/backgrounds/miniature-parchment-collage.jpg"
-          antique
-          imagePosition="center 28%"
-          place="bottom"
-          strength="quiet"
-          scale={{ base: 74, md: 60, lg: 52 }}
-          mask="linear-gradient(to top, black 0%, black 30%, transparent 100%)"
+    <footer className="relative overflow-hidden border-t border-border bg-[#faf4e6] text-text">
+      {/* Direct Background: Royal Palace & Peacock Garden Mural with Transparency */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-35">
+        <FooterRoyalMural />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(250,244,230,0.65)_0%,rgba(250,244,230,0.35)_50%,rgba(250,244,230,0.85)_100%)]"
         />
-      </Parallax>
+      </div>
 
-      <div className="relative mx-auto w-full max-w-[var(--container-content)] px-6 py-16 md:px-10 md:py-20 lg:px-16">
+      <div className="relative z-10 mx-auto w-full max-w-[var(--container-content)] px-6 py-16 md:px-10 md:py-20 lg:px-16">
         {/* Sign-off row */}
         <div className="flex flex-col gap-8 pb-14 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-5">
@@ -89,13 +57,10 @@ export default function Footer() {
 
           <nav aria-label="Explore" className="flex flex-col gap-4 lg:col-span-3">
             <h2 className="type-label text-accent">Explore</h2>
-            <ul className="flex flex-col gap-3">
+            <ul className="type-small flex flex-col gap-3 text-muted">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="type-small text-muted transition-colors hover:text-text"
-                  >
+                  <Link href={link.href} className="hover:text-text">
                     {link.label}
                   </Link>
                 </li>
@@ -104,33 +69,24 @@ export default function Footer() {
           </nav>
 
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <h2 className="type-label text-accent">Connect</h2>
-            <ul className="flex flex-col gap-3">
-              {SOCIAL_LINKS.map((social) => (
-                <li key={social.label}>
+            <h2 className="type-label text-accent">Follow</h2>
+            <ul className="type-small flex flex-col gap-3 text-muted">
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.label}>
                   <a
-                    href={social.href}
+                    href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="type-small inline-flex items-center gap-2 text-muted transition-colors hover:text-text"
+                    className="flex items-center gap-2 hover:text-text"
                   >
-                    <SocialIcon label={social.label} />
-                    {social.label}
+                    <SocialIcon label={link.label} />
+                    <span>{link.label}</span>
                   </a>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/contact"
-                  className="type-small text-muted transition-colors hover:text-text"
-                >
-                  Contact
-                </Link>
-              </li>
             </ul>
           </div>
 
-          {/* Visit — echoes the business-card contact block */}
           <div className="flex flex-col gap-4 lg:col-span-3">
             <h2 className="type-label text-accent">Visit</h2>
             <address className="type-small flex flex-col gap-3 text-muted not-italic">

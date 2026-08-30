@@ -322,14 +322,14 @@ export const brandAssetIndex = {
 export const houseAssets = {
   /** path: /house/heritage.jpg - the house today, 4:5 */
   heritage: asset({
-    src: "/house/heritage.jpg",
-    alt: "The Vasundhara house in Hyderabad, photographed today",
+    src: "/images/drive/VD 12.03.25_96666 copy.jpg",
+    alt: "The House of Vasundhara Royal Heritage Jewellery",
     tone: "night",
     variant: 1,
   }),
   /** path: /house/archival.jpg - an early photograph of the house, 4:5 */
   archival: asset({
-    src: "/house/archival.jpg",
+    src: "/images/drive/VD 12.03.25_96953 copy.jpg",
     alt: "An early photograph from the Vasundhara family archive",
     tone: "sand",
     variant: 2,
@@ -381,28 +381,28 @@ export const heritageCollectionAssets = {
 export const archiveAssets = {
   /** path: /archive/sketchbook.jpg - a page from the design ledger, 4:5 */
   sketchbook: asset({
-    src: "/archive/sketchbook.jpg",
-    alt: "A page of original design sketches from the house ledger",
+    src: "/images/drive/VD 12.03.25_97126 copy.jpg",
+    alt: "Original sketches and design studies",
     tone: "teal",
     variant: 0,
   }),
   /** path: /archive/portrait.jpg - an early studio portrait, 4:5 */
   portrait: asset({
-    src: "/archive/portrait.jpg",
-    alt: "An early studio portrait of a patron wearing a Vasundhara suite",
+    src: "/images/drive/VD 12.03.25_96762 copy.jpg",
+    alt: "Royal bridal patron wearing a Vasundhara suite with lotus",
     tone: "night",
     variant: 2,
   }),
   /** path: /archive/ledger.jpg - a handwritten commission record, 3:2 */
   ledger: asset({
-    src: "/archive/ledger.jpg",
+    src: "/images/drive/VD 12.03.25_97222 copy.jpg",
     alt: "A handwritten commission record from the house ledger",
     tone: "sand",
     variant: 3,
   }),
   /** path: /archive/heirloom-piece.jpg - an early piece, re-shot, 1:1 */
   heirloomPiece: asset({
-    src: "/archive/heirloom-piece.jpg",
+    src: "/images/drive/VD 12.03.25_97147 copy.jpg",
     alt: "An early Vasundhara neckpiece, re-photographed for the archive",
     tone: "night",
     variant: 2,
@@ -465,7 +465,7 @@ export const masterpieceAssets = {
 export const editorialAssets = {
   /** path: /editorial/generations.jpg - the full-bleed heritage frame */
   generations: asset({
-    src: "/editorial/generations.jpg",
+    src: "/images/drive/VD 12.03.25_96696 copy.jpg",
     alt: "A grandmother fastening her own neckpiece on her granddaughter",
     tone: "terracotta",
     variant: 2,

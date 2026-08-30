@@ -6,6 +6,7 @@ import {
   houseAssets,
   lifestyleAssets,
   masterpieceAssets,
+  img,
   type AssetRef,
 } from "./assets";
 
@@ -16,8 +17,8 @@ export const HOUSE_INTRO = {
     "A house whose pieces are worn at weddings, handed down, and worn again.",
     "We recreate forgotten art — the motifs, proportions and hand-skills of India's courts — making them wearable for generations.",
   ],
-  heritageMedia: houseAssets.heritage,
-  archivalMedia: houseAssets.archival,
+  heritageMedia: img("/images/drive/VD 12.03.25_96666 copy.jpg", "The House of Vasundhara"),
+  archivalMedia: img("/images/drive/VD 12.03.25_96953 copy.jpg", "From the family archive"),
   archivalCaption: "From the family archive",
   cta: { label: "Our Story", href: "/about" },
 } as const;
@@ -81,7 +82,7 @@ export const TALE_CHAPTERS: TaleChapter[] = [
     title: "Our Tale",
     subtitle: "Who we are",
     excerpt: "Curated to draw out your eternal magnificence.",
-    media: archiveAssets.portrait,
+    media: img("/images/drive/VD 12.03.25_96736 copy.jpg", "Our Tale - Who we are"),
     href: "/about",
   },
   {
@@ -97,7 +98,7 @@ export const TALE_CHAPTERS: TaleChapter[] = [
     title: "Our Journey",
     subtitle: "How we came to be",
     excerpt: "A whole new world came about, borne from the spirited dream of our founder.",
-    media: houseAssets.archival,
+    media: img("/images/drive/VD 12.03.25_97059 copy.jpg", "Our Journey - How we came to be"),
     href: "/about#journey",
   },
   {
@@ -165,28 +166,28 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
     label: "Design ledger",
     title: "The drawings",
     note: "Original sketches, redrawn by hand each time.",
-    media: archiveAssets.sketchbook,
+    media: img("/images/drive/VD 12.03.25_97126 copy.jpg", "Original sketches and design studies"),
   },
   {
     id: "portrait",
     label: "Studio portrait",
     title: "The wearers",
     note: "Patrons photographed in their commissions.",
-    media: archiveAssets.portrait,
+    media: img("/images/drive/VD 12.03.25_96762 copy.jpg", "Royal bridal patron wearing a Vasundhara suite with lotus"),
   },
   {
     id: "ledger",
     label: "Commission record",
     title: "The accounts",
     note: "Handwritten records of what was made and for whom.",
-    media: archiveAssets.ledger,
+    media: img("/images/drive/VD 12.03.25_97222 copy.jpg", "Handwritten commission records"),
   },
   {
     id: "heirloom-piece",
     label: "Early work",
     title: "The pieces",
     note: "The house's own earliest work, kept and re-photographed.",
-    media: archiveAssets.heirloomPiece,
+    media: img("/images/drive/VD 12.03.25_97147 copy.jpg", "Early archival diamond necklace"),
   },
 ];
 
