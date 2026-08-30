@@ -28,11 +28,12 @@ export const metadata: Metadata = {
  * collection cards ARE the page rather than a detour from it.
  */
 import collectionAssets from "@/data/collectionAssets.json";
-import { img } from "@/data/assets";
 import Media from "@/components/ui/Media";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/motion/Reveal";
-import RevealGroup from "@/components/motion/RevealGroup";
+import Marquee from "@/components/motion/Marquee";
+import TiltCard from "@/components/motion/TiltCard";
+import { img } from "@/data/assets";
 
 export default function CollectionsPage() {
   return (
@@ -41,40 +42,37 @@ export default function CollectionsPage() {
         eyebrow="The Collections"
         title="Diamonds for every chapter."
         intro="Organized by the life the jewellery is for, not the counter it sits in. Select a category to see how it's built."
+        frame
       />
 
       <SignatureCollections />
 
-      {collectionAssets && collectionAssets.length > 0 && (
-        <section className="bg-surface py-[var(--spacing-section)]">
+      {collectionAssets.length > 0 ? (
+        <section className="scroll-mt-24 overflow-hidden bg-background py-[var(--spacing-section)]">
           <Container>
-            <Reveal className="mb-10 flex flex-col gap-3 text-center items-center">
-              <span className="type-label text-accent">Exclusive Showcase</span>
-              <h2 className="type-h2 text-text">New Collection Arrivals</h2>
-              <p className="type-body text-muted max-w-lg">
-                Freshly curated commissions and opening ceremony pieces straight from the workshop.
+            <Reveal className="mb-12 flex flex-col gap-3">
+              <span className="type-label text-accent">From the Workshop</span>
+              <h2 className="type-h2 text-text">New arrivals</h2>
+              <p className="type-lead max-w-lg text-muted">
+                Commissions and opening-ceremony pieces, straight off the bench.
               </p>
             </Reveal>
-
-            <RevealGroup className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-              {collectionAssets.map((item, idx) => (
-                <div key={idx} className="overflow-hidden rounded-sm border border-border bg-background p-3 shadow-sm">
-                  <Media
-                    asset={img(item.src, item.alt || "Collection image")}
-                    ratio="portrait"
-                    sizes="gridThree"
-                    treatment="warm"
-                    className="transition-transform duration-500 hover:scale-105"
-                  />
-                  <span className="type-meta mt-3 block text-center text-muted truncate">
-                    {item.alt.replace(/_/g, " ").replace(".jpg", "")}
-                  </span>
-                </div>
-              ))}
-            </RevealGroup>
           </Container>
+
+          <Marquee pxPerSecond={44} className="[--edge:56px] [mask-image:linear-gradient(to_right,transparent,black_var(--edge),black_calc(100%-var(--edge)),transparent)]">
+            {collectionAssets.map((item, idx) => (
+              <TiltCard key={idx} max={7} className="w-[68vw] shrink-0 sm:w-[38vw] lg:w-[24vw]">
+                <Media
+                  asset={img(item.src, "New arrival")}
+                  ratio="portrait"
+                  sizes="gridThree"
+                  treatment="warm"
+                />
+              </TiltCard>
+            ))}
+          </Marquee>
         </section>
-      )}
+      ) : null}
 
       {COLLECTIONS.map((collection, index) => (
         <FeatureRow

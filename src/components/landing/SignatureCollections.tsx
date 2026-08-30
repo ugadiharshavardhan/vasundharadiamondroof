@@ -3,6 +3,8 @@ import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
+import TiltCard from "@/components/motion/TiltCard";
+import Parallax from "@/components/motion/Parallax";
 import { SIGNATURE_COLLECTIONS } from "@/data/landing";
 
 /** Chapter numerals. Four collections, four chapters — see the note below. */
@@ -70,14 +72,17 @@ export default function SignatureCollections() {
               className={index % 2 === 1 ? "lg:mt-24" : undefined}
             >
               <Link href={collection.href} className="group flex flex-col gap-6">
-                <div className="overflow-hidden">
-                  <Media
-                    asset={collection.media}
-                    ratio="portrait"
-                    sizes="half"
-                    className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] group-hover:scale-[1.03]"
-                  />
-                </div>
+                <TiltCard className="overflow-hidden" max={6}>
+                  <Parallax distance={40} scale={1.08}>
+                    <Media
+                      asset={collection.media}
+                      ratio="portrait"
+                      sizes="half"
+                      treatment="warm"
+                      className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-standard)] group-hover:scale-[1.03]"
+                    />
+                  </Parallax>
+                </TiltCard>
 
                 <div className="flex flex-col gap-3">
                   <span className="type-label flex items-center gap-3 text-accent">
