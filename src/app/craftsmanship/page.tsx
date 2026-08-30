@@ -32,30 +32,28 @@ export default function CraftsmanshipPage() {
 
       {/* The drawing that draws itself. Warm cream, bench grid behind it. */}
       <Section className="world-leaf relative overflow-hidden">
-        <Container>
-          <div className="mx-auto grid max-w-4xl gap-14 lg:grid-cols-2 lg:items-center">
-            <Reveal className="flex flex-col gap-6">
-              <span className="type-label text-accent">Sketch &rarr; Stone &rarr; Bench &rarr; Jewel</span>
-              <h2 className="type-h2 text-text">It starts on paper.</h2>
-              <p className="type-lead max-w-md text-muted">
-                A forgotten motif is redrawn by hand before a single stone is
-                chosen — the proportions settled in pencil, at wearing size.
-              </p>
-            </Reveal>
+        <div className="mx-auto grid max-w-4xl gap-14 lg:grid-cols-2 lg:items-center">
+          <Reveal className="flex flex-col gap-6">
+            <span className="type-label text-accent">Sketch &rarr; Stone &rarr; Bench &rarr; Jewel</span>
+            <h2 className="type-h2 text-text">It starts on paper.</h2>
+            <p className="type-lead max-w-md text-muted">
+              A forgotten motif is redrawn by hand before a single stone is
+              chosen — the proportions settled in pencil, at wearing size.
+            </p>
+          </Reveal>
 
-            <Reveal delay={0.12}>
-              <div className="relative border border-border p-6 md:p-10">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] [background-size:26px_26px] text-accent opacity-[0.08]"
-                />
-                <div className="relative aspect-[4/5] text-accent opacity-80">
-                  <SketchNecklace />
-                </div>
+          <Reveal delay={0.12}>
+            <div className="relative border border-border p-6 md:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] [background-size:26px_26px] text-accent opacity-[0.08]"
+              />
+              <div className="relative aspect-[4/5] text-accent opacity-80">
+                <SketchNecklace />
               </div>
-            </Reveal>
-          </div>
-        </Container>
+            </div>
+          </Reveal>
+        </div>
       </Section>
 
       {/* Four stages as sticky-media / scrolling-copy panels. */}
@@ -71,7 +69,7 @@ export default function CraftsmanshipPage() {
                 >
                   <div
                     className={cn(
-                      "md:sticky md:top-[calc(var(--header-height)+3rem)] md:h-[70vh] md:self-start md:overflow-hidden md:motion-reduce:static",
+                      "overflow-hidden md:sticky md:top-[calc(var(--header-height)+3rem)] md:h-[70vh] md:self-start md:motion-reduce:static",
                       reverse && "md:order-2",
                     )}
                   >
@@ -108,16 +106,14 @@ export default function CraftsmanshipPage() {
 
       {/* One process photo, large, editorial. */}
       <Section className="overflow-hidden" surface="surface">
-        <Container>
-          <Reveal>
-            <ClipReveal direction="bottom" className="block" innerClassName="block">
-              <Parallax distance={60} scale={1.1}>
-                <Media asset={craftAssets.setting} ratio="wide" sizes="full" treatment="warm" />
-              </Parallax>
-            </ClipReveal>
-            <p className="type-meta mt-4 text-muted">{craftAssets.setting.alt}</p>
-          </Reveal>
-        </Container>
+        <Reveal>
+          <ClipReveal direction="bottom" className="block" innerClassName="block">
+            <Parallax distance={60} scale={1.1}>
+              <Media asset={craftAssets.setting} ratio="wide" sizes="full" treatment="warm" />
+            </Parallax>
+          </ClipReveal>
+          <p className="type-meta mt-4 text-muted">{craftAssets.setting.alt}</p>
+        </Reveal>
       </Section>
 
       <CTABand title="See the work in the hand — visit the showroom or book a viewing." />
