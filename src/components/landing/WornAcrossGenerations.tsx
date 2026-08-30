@@ -78,7 +78,7 @@ export default function WornAcrossGenerations() {
                 somebody else, and told about.
               </p>
 
-              <Button href="/about#craft" variant="link" inverse className="mt-2">
+              <Button href="/craftsmanship" variant="link" inverse className="mt-2">
                 Discover the craftsmanship
               </Button>
             </Reveal>

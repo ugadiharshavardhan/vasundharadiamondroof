@@ -3,11 +3,11 @@ export type NavLink = { href: string; label: string };
 /**
  * PRIMARY NAVIGATION.
  *
- * Note the mix of routes and hash targets. Craftsmanship, Experience and
- * Gallery exist today only as bands on the landing page, so they point at
- * those bands rather than at pages that would 404. When the deeper page is
- * built, change the href here and nothing else needs to move: every section
- * already carries the matching `id`.
+ * Craftsmanship and Experience now have dedicated pages (`/craftsmanship`,
+ * `/experience`), joining Collections, Our Story and Gallery. The only hash
+ * target left is "Archive" in EXPLORE_LINKS, still a band on the landing
+ * page and pointing at that band's `id`; the day it gets its own page the
+ * href changes here and nothing else needs to move.
  *
  * "Heritage" and "Stories" were removed in the warm-house redesign. The
  * Heritage Timeline band is gone from the landing page and the /stories
@@ -21,7 +21,7 @@ export type NavLink = { href: string; label: string };
 export const NAV_LINKS: NavLink[] = [
   { href: "/collections", label: "Collections" },
   { href: "/about", label: "Our Story" },
-  { href: "/#craftsmanship", label: "Craftsmanship" },
+  { href: "/craftsmanship", label: "Craftsmanship" },
   { href: "/#experience", label: "Experience" },
   { href: "/gallery", label: "Gallery" },
 ];
@@ -42,7 +42,7 @@ export const ENQUIRY_LINK: NavLink = { href: "/contact", label: "Jewellery Enqui
 export const EXPLORE_LINKS: NavLink[] = [
   { href: "/collections", label: "Collections" },
   { href: "/about", label: "Our Story" },
-  { href: "/#craftsmanship", label: "Craftsmanship" },
+  { href: "/craftsmanship", label: "Craftsmanship" },
   { href: "/#experience", label: "Experience" },
   { href: "/#archive", label: "Archive" },
   { href: "/gallery", label: "Gallery" },

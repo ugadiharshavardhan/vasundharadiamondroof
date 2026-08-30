@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
@@ -61,6 +62,12 @@ export default function Craftsmanship() {
               </p>
             </Reveal>
 
+            <Reveal delay={0.1} className="mt-6">
+              <Button href="/craftsmanship" variant="link">
+                Inside the workshop
+              </Button>
+            </Reveal>
+
             <Reveal delay={0.15} className="mt-14">
               <div className="relative border border-border p-6 md:p-10">
                 {/* Bench grid. Behind the drawing, never over it. */}
@@ -87,14 +94,17 @@ export default function Craftsmanship() {
             {/* THE ONE IMAGE. Large, landscape, and above the stage list so
                 the eye lands on the work before it reads about it. */}
             <Reveal>
-              <ClipReveal direction="bottom" className="block" innerClassName="block">
-                <Media
-                  asset={craftAssets.setting}
-                  ratio="landscape"
-                  sizes="half"
-                  treatment="warm"
-                />
-              </ClipReveal>
+              <Link href="/craftsmanship" className="group block">
+                <ClipReveal direction="bottom" className="block" innerClassName="block">
+                  <Media
+                    asset={craftAssets.setting}
+                    ratio="landscape"
+                    sizes="half"
+                    treatment="warm"
+                    className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
+                  />
+                </ClipReveal>
+              </Link>
               <p className="type-meta mt-4 text-muted">{craftAssets.setting.alt}</p>
             </Reveal>
 
@@ -123,8 +133,8 @@ export default function Craftsmanship() {
             </RevealGroup>
 
             <Reveal delay={0.1} className="mt-12">
-              <Button href="/about#craft" variant="secondary">
-                Discover Our Craftsmanship
+              <Button href="/craftsmanship" variant="secondary">
+                View the full process
               </Button>
             </Reveal>
           </div>
