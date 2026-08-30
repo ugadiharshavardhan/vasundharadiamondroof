@@ -64,7 +64,7 @@ export default function OccasionPanels() {
                     {collection.description}
                   </p>
                   <div className="pt-2">
-                    <Button href={collectionHref(collection)} variant="secondary">
+                    <Button href={collection.href ? collectionHref(collection) : "/contact"} variant="secondary">
                       {collection.href ? `Visit ${collection.name}` : `Enquire about ${collection.name}`}
                     </Button>
                   </div>
