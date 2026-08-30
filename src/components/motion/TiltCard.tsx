@@ -48,14 +48,14 @@ export default function TiltCard({
       if (glare && glareRef.current) {
         glareRef.current.style.setProperty("--gx", `${px * 100}%`);
         glareRef.current.style.setProperty("--gy", `${py * 100}%`);
-        gsap.to(glareRef.current, { opacity: 1, duration: 0.3, ease: "power2.out" });
+        gsap.to(glareRef.current, { opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
       }
     };
     const onLeave = () => {
       rotX(0);
       rotY(0);
       scl(1);
-      if (glareRef.current) gsap.to(glareRef.current, { opacity: 0, duration: 0.5 });
+      if (glareRef.current) gsap.to(glareRef.current, { opacity: 0, duration: 0.5, overwrite: "auto" });
     };
 
     let bound = false;
@@ -71,6 +71,8 @@ export default function TiltCard({
       bound = false;
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf(el);
+      if (glareRef.current) gsap.killTweensOf(glareRef.current);
       gsap.set(el, { clearProps: "transform,perspective" });
       if (glareRef.current) gsap.set(glareRef.current, { opacity: 0 });
     };

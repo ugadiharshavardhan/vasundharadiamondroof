@@ -78,8 +78,9 @@ export default function CountUp({
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {from}
+      {to}
       {suffix}
     </span>
   );
 }
+

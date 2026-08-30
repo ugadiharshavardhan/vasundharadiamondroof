@@ -2,6 +2,8 @@ import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
+import TiltCard from "@/components/motion/TiltCard";
+import Parallax from "@/components/motion/Parallax";
 import { img } from "@/data/assets";
 import driveAssets from "@/data/driveAssets.json";
 
@@ -26,15 +28,16 @@ export default function GalleryTeaser() {
           {previewImages.length > 0 && (
             <div className="mt-12 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
               {previewImages.map((preview, idx) => (
-                <div key={idx} className="overflow-hidden rounded-sm border border-border">
-                  <Media
-                    asset={img(preview.src, preview.alt || "Gallery preview")}
-                    ratio="portrait"
-                    sizes="gridThree"
-                    treatment="warm"
-                    className="transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
+                <TiltCard key={idx} max={6} className="overflow-hidden border border-border">
+                  <Parallax distance={30} scale={1.06}>
+                    <Media
+                      asset={img(preview.src, preview.alt || "Gallery preview")}
+                      ratio="portrait"
+                      sizes="gridThree"
+                      treatment="warm"
+                    />
+                  </Parallax>
+                </TiltCard>
               ))}
             </div>
           )}

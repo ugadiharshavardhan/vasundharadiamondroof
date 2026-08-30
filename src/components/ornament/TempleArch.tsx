@@ -88,7 +88,7 @@ export default function TempleArch({
       unsubscribe();
       context?.revert();
     };
-  }, [draw]);
+  }, [draw, columns]);
 
   return (
     <svg

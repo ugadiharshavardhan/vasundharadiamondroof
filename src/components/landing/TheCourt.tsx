@@ -46,6 +46,7 @@ export default function TheCourt() {
       <Parallax
         className="pointer-events-none absolute inset-y-0 left-0 w-[36%] md:w-[26%]"
         distance={120}
+        scale={1.14}
       >
         <HeritageBackground
           art="peacock"
