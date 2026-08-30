@@ -4,11 +4,16 @@ import FeatureRow from "@/components/sections/FeatureRow";
 import Timeline from "@/components/sections/Timeline";
 import ValueGrid from "@/components/sections/ValueGrid";
 import Section from "@/components/sections/Section";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Quote from "@/components/sections/Quote";
 import CTABand from "@/components/sections/CTABand";
-import { lifestyleAssets } from "@/data/assets";
-import { PROCESS_STEPS, VALUES, CERTIFICATIONS } from "@/data/house";
+import Container from "@/components/ui/Container";
+import Media from "@/components/ui/Media";
+import Reveal from "@/components/motion/Reveal";
+import Parallax from "@/components/motion/Parallax";
+import ClipReveal from "@/components/motion/ClipReveal";
+import CountUp from "@/components/motion/CountUp";
+import { lifestyleAssets, craftAssets } from "@/data/assets";
+import { VALUES, CERTIFICATIONS } from "@/data/house";
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,7 +28,24 @@ export default function AboutPage() {
         eyebrow="Twenty-Five Years"
         title="A craft passed down, not manufactured."
         intro="Twenty-five years ago, a whole new world came about — one that offered the promise of beauty and glittering tales."
+        frame
       />
+
+      <Section className="overflow-hidden" spacing="tight">
+        <Reveal>
+          <ClipReveal direction="bottom" className="block" innerClassName="block">
+            <Parallax distance={80} scale={1.12}>
+              <Media
+                asset={lifestyleAssets.founder}
+                ratio="wide"
+                sizes="full"
+                treatment="warm"
+              />
+            </Parallax>
+          </ClipReveal>
+          <p className="type-meta mt-4 text-muted">{lifestyleAssets.founder.alt}</p>
+        </Reveal>
+      </Section>
 
       <FeatureRow
         eyebrow="The Founder"
@@ -34,31 +56,25 @@ export default function AboutPage() {
         reverse
       />
 
+      <Container>
+        <Reveal className="mx-auto max-w-3xl">
+          <h2 className="type-h2 text-text">
+            <CountUp to={25} /> years, in five chapters.
+          </h2>
+        </Reveal>
+      </Container>
+
       <Timeline />
-      <ValueGrid items={VALUES} />
+      <ValueGrid items={VALUES} variant="spotlight" />
 
-      {/* Craftsmanship, folded in from the former standalone route. */}
-      <Section id="craft">
-        <div className="mb-14">
-          <SectionHeading
-            eyebrow="Craftsmanship"
-            title="Four stages, none of them automated."
-            intro="From the first sketch to the final polish, a Vasundhara piece passes through the same hands the entire way."
-          />
-        </div>
-      </Section>
-
-      {PROCESS_STEPS.map((step, index) => (
-        <FeatureRow
-          key={step.step}
-          eyebrow={`${step.step} — ${step.title}`}
-          title={step.summary}
-          description={step.detail}
-          media={step.media}
-          reverse={index % 2 === 1}
-          divider={index !== 0}
-        />
-      ))}
+      <FeatureRow
+        eyebrow="Craftsmanship"
+        title="Four stages, none of them automated."
+        description="From the first sketch to the final polish, a Vasundhara piece passes through the same hands the entire way. See how a jewel comes to life."
+        media={craftAssets.setting}
+        cta={{ href: "/craftsmanship", label: "Inside the workshop" }}
+        divider
+      />
 
       <ValueGrid items={CERTIFICATIONS} />
 
