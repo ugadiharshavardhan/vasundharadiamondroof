@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/sections/PageIntro";
 import SignatureCollections from "@/components/landing/SignatureCollections";
-import FeatureRow from "@/components/sections/FeatureRow";
+import OccasionPanels from "@/components/landing/OccasionPanels";
 import ProductShowcase from "@/components/products/ProductShowcase";
 import CTABand from "@/components/sections/CTABand";
-import { COLLECTIONS, collectionHref } from "@/data/collections";
 import { SIGNATURE_PIECES } from "@/data/products";
 
 export const metadata: Metadata = {
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
  * TWO WAYS IN, AND THEY ARE NOT THE SAME LIST.
  *
  * Signature Collections is the heritage cut — four houses answering to four
- * courts. COLLECTIONS below is the practical cut — wedding, occasion,
+ * courts. OccasionPanels below is the practical cut — wedding, occasion,
  * daily, baby, cocktail — organised by the life the jewellery is for. A
  * visitor arrives with one of those two questions in mind, and the page
  * answers the romantic one first because that is the one the hero's
@@ -74,23 +73,7 @@ export default function CollectionsPage() {
         </section>
       ) : null}
 
-      {COLLECTIONS.map((collection, index) => (
-        <FeatureRow
-          key={collection.slug}
-          id={collection.slug}
-          eyebrow={collection.name}
-          title={collection.tagline}
-          description={collection.description}
-          media={collection.media}
-          reverse={index % 2 === 1}
-          divider={index !== 0}
-          cta={
-            collection.href
-              ? { href: collectionHref(collection), label: `Visit ${collection.name}` }
-              : { href: "/contact", label: "Enquire About This Collection" }
-          }
-        />
-      ))}
+      <OccasionPanels />
 
       <ProductShowcase
         products={SIGNATURE_PIECES}
