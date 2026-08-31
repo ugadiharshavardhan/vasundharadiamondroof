@@ -6,47 +6,20 @@ import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
 import ClipReveal from "@/components/motion/ClipReveal";
 import { SketchNecklace } from "@/components/ornament/SketchMotifs";
-import HeritageBackground from "@/components/ornament/HeritageBackground";
+import WhiteReliefArt from "@/components/ornament/WhiteReliefArt";
 import { CRAFT_PROCESS } from "@/data/landing";
 import { craftAssets } from "@/data/assets";
 
 const NUMERALS = ["I", "II", "III", "IV"];
 
-/**
- * 04 — CRAFTSMANSHIP. The brand keyword is CRAFTSMANSHIP itself.
- *
- * ON WARM CREAM. The jeweller's drawing runs in gold line on the raised
- * light surface — a plate laid out to be looked at rather than worked on —
- * and the section is the light beat between Our Tale's rust and the
- * archive's oxblood.
- *
- * FOUR STAGES, AND NO LONGER FOUR PLATES. The stages are text: a numeral, a
- * title, a line. The section's imagery is one large frame under the
- * drawing — a single close study of the work, which is what "craftsmanship"
- * wants to show anyway.
- *
- * The bench grid sits behind the drawing only, never behind the
- * photograph — graph paper under a photograph reads as a printing fault.
- *
- * THE FLOWERING TREE RUNS UP THE LEFT EDGE at the lowest strength on the
- * scale — scaled past the height of the band, cropped on three sides, and
- * buried so it is a texture in the margin rather than an illustration of a
- * tree.
- */
 export default function Craftsmanship() {
   return (
     <section
       id="craftsmanship"
-      className="world-leaf relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="world-leaf relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)] bg-surface"
     >
-      <HeritageBackground
-        art="tree"
-        place="left"
-        strength="buried"
-        scale={{ base: 62, md: 40, lg: 34 }}
-        fade="right"
-        className="text-accent"
-      />
+      {/* 3D Embossed White Bas-Relief Art */}
+      <WhiteReliefArt variant="tree-pair" opacity={0.55} />
 
       <Container className="relative">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">

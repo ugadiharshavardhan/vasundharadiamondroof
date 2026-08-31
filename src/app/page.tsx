@@ -20,6 +20,7 @@ export default function HomePage() {
         eyebrow="Vasundhara"
         title={"Countless Tales\nof Precious"}
         intro="Every piece tells a story of artistry, passed down through generations."
+        videoSrc="/videos/1st.mp4"
         media={img("/images/drive/VD 12.03.25_96762 copy.jpg", "A bride wearing a complete Vasundhara bridal suite with lotus")}
         actions={
           <>

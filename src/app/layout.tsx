@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope, Baskervville, Montserrat } from "next/font
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import ButterflyCursor from "@/components/motion/ButterflyCursor";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -65,6 +66,9 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+
+        {/* Global Interactive Flying Butterfly Cursor */}
+        <ButterflyCursor />
 
         {/*
           SmoothScroll is a client boundary, but `children` are passed through

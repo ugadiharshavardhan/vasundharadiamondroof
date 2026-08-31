@@ -4,24 +4,13 @@ import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import ClipReveal from "@/components/motion/ClipReveal";
+import TiltCard from "@/components/motion/TiltCard";
 import Ornament from "@/components/ornament/Ornament";
-import EmblemField from "@/components/ornament/Emblem";
 import { VISIT } from "@/data/landing";
 import { SHOWROOM, DIRECTIONS_URL } from "@/data/contact";
 
 /**
  * 06 — THE EXPERIENCE.
- *
- * The showroom and the private-viewing room, told as an editorial band
- * rather than as a contact card: the photograph runs large on the left, the
- * invitation and three ruled details sit on the right, and the two actions
- * close it. Address, hours and phone are read from src/data/contact.ts —
- * the same source /contact and the footer use, so the house's whereabouts
- * are never typed twice.
- *
- * Ivory ground, and the artwork is one emblem watermark cropped into the
- * right margin. This band's job is to make a photograph and an invitation
- * land; anything more behind it only costs them contrast.
  */
 export default function Experience() {
   const details: { label: string; lines: readonly string[] }[] = [
@@ -33,41 +22,36 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-24 overflow-hidden bg-background py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="relative scroll-mt-24 overflow-hidden bg-[radial-gradient(ellipse_at_bottom_right,#fffbf4_0%,#fbf4e8_50%,#f4e5cf_100%)] py-16 sm:py-24 md:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-[var(--color-brand-gold)]"
-      >
-        <EmblemField
-          id="experience"
-          scale={132}
-          strength="quiet"
-          className="[mask-image:linear-gradient(to_left,black_0%,transparent_52%)]"
-        />
-      </div>
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(216,165,70,0.08)_0%,transparent_60%)]"
+      />
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <Link href="/experience" className="group block">
-              <div className="relative rounded-t-[2.5rem] border-2 border-[var(--color-brand-gold)] bg-surface p-2 shadow-xl transition-transform duration-300 group-hover:-translate-y-1">
-                <ClipReveal direction="bottom" className="block" innerClassName="block">
-                  <div className="overflow-hidden rounded-t-[2.2rem]">
-                    <Media
-                      asset={VISIT.media}
-                      ratio="landscape"
-                      sizes="half"
-                      treatment="warm"
-                      className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </ClipReveal>
-                {/* Decorative corner stars */}
-                <div className="absolute top-1/2 -left-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
-                <div className="absolute top-1/2 -right-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
-              </div>
-            </Link>
+            <TiltCard max={5} scale={1.02} className="overflow-hidden">
+              <Link href="/experience" className="group block">
+                <div className="relative rounded-t-[2.5rem] border-2 border-[var(--color-brand-gold)] bg-surface p-2 shadow-2xl transition-transform duration-300">
+                  <ClipReveal direction="bottom" className="block" innerClassName="block">
+                    <div className="overflow-hidden rounded-t-[2.2rem]">
+                      <Media
+                        asset={VISIT.media}
+                        ratio="landscape"
+                        sizes="half"
+                        treatment="warm"
+                        className="transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    </div>
+                  </ClipReveal>
+                  {/* Decorative corner stars */}
+                  <div className="absolute top-1/2 -left-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
+                  <div className="absolute top-1/2 -right-2 h-3.5 w-3.5 -translate-y-1/2 rotate-45 border border-[var(--color-brand-gold)] bg-background" />
+                </div>
+              </Link>
+            </TiltCard>
           </div>
 
           <div className="lg:col-span-6 lg:pl-4">

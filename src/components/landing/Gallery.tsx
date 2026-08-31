@@ -1,5 +1,5 @@
 import Container from "@/components/ui/Container";
-import GalleryGrid from "./GalleryGrid";
+import InfiniteCanvasGallery from "@/components/gallery/InfiniteCanvasGallery";
 import driveAssets from "@/data/driveAssets.json";
 import summerAssets from "@/data/summerAssets.json";
 
@@ -18,9 +18,10 @@ export default function Gallery() {
       id="gallery"
       className="scroll-mt-24 bg-surface py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
-      <Container>
-        <GalleryGrid royal={royal} summer={summer} />
+      <Container className="max-w-[1440px] px-4 md:px-8">
+        <InfiniteCanvasGallery royal={royal} summer={summer} />
       </Container>
     </section>
   );
 }
+

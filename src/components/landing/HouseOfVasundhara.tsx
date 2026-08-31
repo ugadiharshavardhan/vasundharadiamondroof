@@ -4,8 +4,7 @@ import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import ClipReveal from "@/components/motion/ClipReveal";
 import Ornament from "@/components/ornament/Ornament";
-import Jaali from "@/components/ornament/Jaali";
-import EmblemField from "@/components/ornament/Emblem";
+import WhiteReliefArt from "@/components/ornament/WhiteReliefArt";
 import { img } from "@/data/assets";
 import { HOUSE_INTRO } from "@/data/landing";
 
@@ -15,20 +14,14 @@ export default function HouseOfVasundhara() {
       id="house"
       className="relative scroll-mt-24 overflow-hidden bg-background py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
     >
+      {/* 3D Embossed White Botanical Bas-Relief Art */}
+      <WhiteReliefArt variant="tree-right" opacity={0.65} />
+
+      {/* Soft Ambient Gold Vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-[var(--color-brand-gold)]"
-      >
-        <EmblemField
-          id="house"
-          scale={132}
-          strength="quiet"
-          className="[mask-image:linear-gradient(to_right,transparent_0%,transparent_58%,black_100%)]"
-        />
-        <div className="absolute inset-y-0 right-0 w-1/3 [mask-image:linear-gradient(to_left,black,transparent)] opacity-[0.12]">
-          <Jaali id="house" scale={72} />
-        </div>
-      </div>
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(216,165,70,0.06)_0%,transparent_65%)]"
+      />
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">

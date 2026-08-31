@@ -3,35 +3,25 @@ import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
+import TiltCard from "@/components/motion/TiltCard";
 import Ornament from "@/components/ornament/Ornament";
-import Jaali from "@/components/ornament/Jaali";
-import EmblemField from "@/components/ornament/Emblem";
+import WhiteReliefArt from "@/components/ornament/WhiteReliefArt";
 import { ARCHIVE_INTRO, ARCHIVE_ENTRIES } from "@/data/landing";
 
-/**
- * 05 — THE ROYAL ARCHIVE, on warm workshop cream: the documents are mounted as
- * gold-hairline plates on a warm ground, so the band reads as an archival vault.
- */
 export default function RoyalArchive() {
   return (
     <section
       id="archive"
-      className="world-workshop relative scroll-mt-24 overflow-hidden py-[var(--spacing-section)] md:py-[var(--spacing-section-lg)]"
+      className="relative scroll-mt-24 overflow-hidden py-16 sm:py-24 md:py-32 bg-[radial-gradient(ellipse_at_top_left,#fefaf2_0%,#fbf2e3_50%,#f4e3cd_100%)] text-[var(--color-brand-charcoal)]"
     >
+      {/* 3D Embossed White Bas-Relief Botanical Art */}
+      <WhiteReliefArt variant="tree-right" opacity={0.6} />
+
+      {/* Subtle Luminous Radial Center Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-accent"
-      >
-        <EmblemField
-          id="archive"
-          scale={132}
-          strength="quiet"
-          className="[mask-image:linear-gradient(to_right,transparent_0%,transparent_55%,black_100%)]"
-        />
-        <div className="absolute inset-y-0 right-0 w-1/3 [mask-image:linear-gradient(to_left,black,transparent)] opacity-[0.18]">
-          <Jaali id="archive" scale={72} />
-        </div>
-      </div>
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7)_0%,transparent_70%)]"
+      />
 
       <Container className="relative">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
@@ -55,17 +45,31 @@ export default function RoyalArchive() {
             stagger={0.1}
           >
             {ARCHIVE_ENTRIES.map((entry, index) => (
-              <li key={entry.id} className={index % 2 === 1 ? "sm:mt-14" : undefined}>
-                <figure className="flex flex-col gap-4">
-                  <div className="border border-border p-2">
-                    <Media asset={entry.media} ratio="portrait" sizes="gridFour" />
-                  </div>
-                  <figcaption className="flex flex-col gap-2">
-                    <span className="type-label text-accent">{entry.label}</span>
-                    <h3 className="type-h3 text-text">{entry.title}</h3>
-                    <p className="type-meta text-muted">{entry.note}</p>
-                  </figcaption>
-                </figure>
+              <li key={entry.id} className={index % 2 === 1 ? "sm:mt-12" : undefined}>
+                <TiltCard max={6} scale={1.02} className="h-full">
+                  <figure className="flex flex-col gap-4 rounded-2xl border border-[rgba(216,165,70,0.35)] bg-[rgba(255,253,250,0.9)] p-4 shadow-md transition-all duration-300 hover:border-[var(--color-brand-gold)] hover:shadow-xl">
+                    <div className="overflow-hidden rounded-xl border border-[rgba(216,165,70,0.2)]">
+                      <Media
+                        asset={entry.media}
+                        ratio="portrait"
+                        sizes="gridFour"
+                        treatment="warm"
+                        className="transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                    <figcaption className="flex flex-col gap-2 p-2">
+                      <span className="type-label text-accent uppercase tracking-wider text-xs font-medium">
+                        {entry.label}
+                      </span>
+                      <h3 className="font-serif text-xl text-text font-normal">
+                        {entry.title}
+                      </h3>
+                      <p className="type-meta text-muted text-xs leading-relaxed">
+                        {entry.note}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </TiltCard>
               </li>
             ))}
           </RevealGroup>

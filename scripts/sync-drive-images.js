@@ -49,7 +49,6 @@ async function syncDriveImages() {
       const publicPath = `/images/drive/${file.name}`;
       
       console.log(`⬇️ Downloading ${file.name}...`);
-      
       const dest = fs.createWriteStream(filePath);
       
       const res = await drive.files.get(
