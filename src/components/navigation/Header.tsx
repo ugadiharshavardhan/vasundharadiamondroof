@@ -104,25 +104,18 @@ export default function Header() {
   const isCurrent = (href: string) => !href.includes("#") && pathname === href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] px-3 py-2.5 sm:px-5 md:px-6 md:py-3">
-      <div
-        className={cn(
-          "relative mx-auto flex h-full w-full max-w-[var(--container-content)] items-center gap-6",
-          "rounded-full border border-border bg-background px-4 sm:px-6 lg:px-8",
-          "transition-shadow duration-[var(--duration-medium)] ease-[var(--ease-standard)]",
-          scrolled
-            ? "shadow-[0_16px_40px_-24px_rgba(66,23,28,0.55)]"
-            : "shadow-[0_8px_24px_-20px_rgba(66,23,28,0.35)]",
-        )}
-      >
-        <Logo />
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 h-[var(--header-height)] w-full transition-all duration-300 ease-[var(--ease-standard)]",
+        scrolled || menuOpen
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-[0_4px_24px_-12px_rgba(43,32,25,0.18)]"
+          : "bg-transparent border-b border-transparent shadow-none",
+      )}
+    >
+      <div className="relative mx-auto flex h-full w-full max-w-[var(--container-content)] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Logo inverse={!scrolled && !menuOpen} />
 
-        {/* CENTRED ON THE PILL, NOT ON WHAT IS LEFT OVER. In the flow, the
-            nav can only centre itself in the space beside the logo, so it
-            sits half a logo-width right of true centre — and it would shift
-            again the day the logo or the actions change width. Taking it out
-            of the flow and centring it on the pill makes its position
-            independent of both. */}
+        {/* Centred navigation links */}
         <nav
           aria-label="Primary"
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-9"
@@ -135,9 +128,12 @@ export default function Header() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "font-nav text-sm tracking-wide whitespace-nowrap transition-colors",
-                  "duration-[var(--duration-fast)] hover:text-accent",
-                  active ? "text-accent" : "text-text",
+                  "font-nav text-sm tracking-wide whitespace-nowrap transition-colors duration-[var(--duration-fast)]",
+                  active
+                    ? "text-accent font-medium"
+                    : scrolled || menuOpen
+                      ? "text-text hover:text-accent"
+                      : "text-white/90 hover:text-[var(--color-brand-gold-leaf)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]",
                 )}
               >
                 {link.label}
@@ -146,16 +142,6 @@ export default function Header() {
           })}
         </nav>
 
-        {/* WHAT USED TO BE HERE: a search button, a "Visit the House" text
-            link and a filled "Jewellery Enquiry" pill. Together with the
-            logo and the nav links they overflowed the pill at 1440 and made
-            the busiest corner of the page the one furthest from the
-            content. All three were cut, and the search overlay they drove
-            was removed with them.
-
-            Nothing was lost from the site: Visit and Enquiry both still sit
-            at the foot of the mobile panel below, both are in the footer,
-            and the landing page closes on a Visit action of its own. */}
         <div className="ml-auto flex items-center lg:hidden">
           <button
             type="button"
@@ -163,23 +149,26 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden cursor-pointer"
           >
             <span
               className={cn(
-                "h-px w-6 bg-text transition-transform duration-[var(--duration-medium)]",
+                "h-px w-6 transition-transform duration-[var(--duration-medium)]",
+                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen && "translate-y-[3px] rotate-45",
               )}
             />
             <span
               className={cn(
-                "h-px w-6 bg-text transition-opacity duration-[var(--duration-medium)]",
+                "h-px w-6 transition-opacity duration-[var(--duration-medium)]",
+                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen ? "opacity-0" : "opacity-100",
               )}
             />
             <span
               className={cn(
-                "h-px w-6 bg-text transition-transform duration-[var(--duration-medium)]",
+                "h-px w-6 transition-transform duration-[var(--duration-medium)]",
+                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen && "-translate-y-[3px] -rotate-45",
               )}
             />

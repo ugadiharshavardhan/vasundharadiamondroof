@@ -2,8 +2,7 @@ import HomeHero from "@/components/hero/HomeHero";
 import Button from "@/components/ui/Button";
 import RoyalGalleryParallax from "@/components/landing/RoyalGalleryParallax";
 import OurTale from "@/components/landing/OurTale";
-import Craftsmanship from "@/components/landing/Craftsmanship";
-import TheCourt from "@/components/landing/TheCourt";
+import CraftsmanshipVideoScroll from "@/components/landing/CraftsmanshipVideoScroll";
 import RoyalArchive from "@/components/landing/RoyalArchive";
 import Experience from "@/components/landing/Experience";
 import WornAcrossGenerations from "@/components/landing/WornAcrossGenerations";
@@ -36,8 +35,7 @@ export default function HomePage() {
 
       <RoyalGalleryParallax />
       <OurTale />
-      <Craftsmanship />
-      <TheCourt />
+      <CraftsmanshipVideoScroll />
       <RoyalArchive />
       <Experience />
       <WornAcrossGenerations />
