@@ -1,6 +1,6 @@
 import HomeHero from "@/components/hero/HomeHero";
 import Button from "@/components/ui/Button";
-import HouseOfVasundhara from "@/components/landing/HouseOfVasundhara";
+import RoyalGalleryParallax from "@/components/landing/RoyalGalleryParallax";
 import OurTale from "@/components/landing/OurTale";
 import Craftsmanship from "@/components/landing/Craftsmanship";
 import TheCourt from "@/components/landing/TheCourt";
@@ -34,7 +34,7 @@ export default function HomePage() {
         }
       />
 
-      <HouseOfVasundhara />
+      <RoyalGalleryParallax />
       <OurTale />
       <Craftsmanship />
       <TheCourt />
@@ -45,3 +45,4 @@ export default function HomePage() {
     </>
   );
 }
+

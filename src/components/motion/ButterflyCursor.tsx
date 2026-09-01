@@ -44,9 +44,8 @@ export default function ButterflyCursor({ className }: { className?: string }) {
     // Only run on fine pointer (desktop mouse) and when not reduced motion
     if (!hasFinePointer() || prefersReducedMotion()) return;
 
-    setIsVisible(true);
-
     const onMouseMove = (e: MouseEvent) => {
+      setIsVisible(true);
       targetRef.current = { x: e.clientX, y: e.clientY };
 
       // Spawn trail particles when moving

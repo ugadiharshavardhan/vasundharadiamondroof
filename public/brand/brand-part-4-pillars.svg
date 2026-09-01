@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- Background: Deep Olive Green -->
+  <rect width="100%" height="100%" fill="#5B6D55" />
+  
+  <!-- Right edge subtle architectural bands -->
+  <polygon points="720,150 780,200 800,200 800,150" fill="#4B5B46" opacity="0.6" />
+  <polygon points="720,320 800,380 800,320" fill="#4B5B46" opacity="0.6" />
+  <polygon points="720,500 800,560 800,500" fill="#4B5B46" opacity="0.6" />
+
+  <!-- White Frame Box -->
+  <rect x="180" y="300" width="440" height="400" fill="none" stroke="#FFFFFF" stroke-width="3" />
+
+  <!-- Section Header -->
+  <text x="400" y="240" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-size="24" font-weight="600" letter-spacing="10" fill="#FFFFFF">
+    PILLARS OF BRAND VALUES
+  </text>
+
+  <!-- Icon: 4 Vertical Columns -->
+  <g transform="translate(370, 350)" fill="#FFFFFF">
+    <rect x="0" y="22" width="10" height="35" />
+    <rect x="18" y="10" width="10" height="47" />
+    <rect x="36" y="0" width="10" height="57" />
+    <rect x="54" y="0" width="10" height="57" />
+  </g>
+
+  <!-- Attributes List -->
+  <text x="400" y="480" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-size="22" font-weight="500" letter-spacing="8" fill="#FFFFFF">
+    LUXURY
+  </text>
+  <text x="400" y="535" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-size="22" font-weight="500" letter-spacing="8" fill="#FFFFFF">
+    LEGACY
+  </text>
+  <text x="400" y="590" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-size="22" font-weight="500" letter-spacing="8" fill="#FFFFFF">
+    TRUST
+  </text>
+  <text x="400" y="645" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-size="22" font-weight="500" letter-spacing="8" fill="#FFFFFF">
+    EXPERTISE
+  </text>
+</svg>

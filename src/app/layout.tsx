@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope, Baskervville, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Baskervville, Montserrat, Anton, Bebas_Neue } from "next/font/google";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
@@ -34,6 +34,20 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -61,7 +75,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable} ${baskervville.variable} ${montserrat.variable}`}>
+    <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable} ${baskervville.variable} ${montserrat.variable} ${anton.variable} ${bebas.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="skip-link">
           Skip to content
