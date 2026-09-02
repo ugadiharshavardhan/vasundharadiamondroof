@@ -99,15 +99,19 @@
   --color-text-inverse: var(--color-brand-ivory);
   --color-muted-inverse: color-mix(in srgb, var(--color-brand-ivory) 80%, transparent);
 
-  /* ---------- Typography ---------- */
-    --font-display: var(--font-baskerville), var(--font-cormorant), Georgia, serif;
-    --font-heading: var(--font-baskerville), var(--font-cormorant), Georgia, serif;
-    --font-body: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
-    --font-nav: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
-    --font-label: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
-    --font-sans: var(--font-futura), var(--font-manrope), system-ui, sans-serif;
-    --font-anton: var(--font-anton), Impact, "Arial Black", sans-serif;
-    --font-bebas: var(--font-bebas), "Anton", Impact, sans-serif;
+  /* ---------- Typography ----------
+     Helvetica across the whole site — Swiss-minimal, editorial. "Helvetica
+     Neue" / "Helvetica" where licensed (macOS, many systems), Arial as the
+     universal metric-compatible fallback. */
+    --font-helvetica: "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-display: var(--font-helvetica);
+    --font-heading: var(--font-helvetica);
+    --font-body: var(--font-helvetica);
+    --font-nav: var(--font-helvetica);
+    --font-label: var(--font-helvetica);
+    --font-sans: var(--font-helvetica);
+    --font-anton: var(--font-helvetica);
+    --font-bebas: var(--font-helvetica);
 
   /* ---------- Spacing scale ----------
      Wider than before. Luxury on this site comes from space and hierarchy,

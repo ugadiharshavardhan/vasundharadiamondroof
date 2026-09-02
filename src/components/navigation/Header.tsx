@@ -103,17 +103,21 @@ export default function Header() {
    *  pathname alone would mark four items current at once on the homepage. */
   const isCurrent = (href: string) => !href.includes("#") && pathname === href;
 
+  // The homepage hero ground is warm ivory now, so the pill holds its solid
+  // (dark-text) styling there from the top rather than floating transparent.
+  const solid = scrolled || menuOpen || pathname === "/";
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-[var(--header-height)] w-full transition-all duration-300 ease-[var(--ease-standard)]",
-        scrolled || menuOpen
+        "site-chrome-header fixed inset-x-0 top-0 z-50 h-[var(--header-height)] w-full transition-all duration-300 ease-[var(--ease-standard)]",
+        solid
           ? "bg-background/95 backdrop-blur-md border-b border-border shadow-[0_4px_24px_-12px_rgba(43,32,25,0.18)]"
           : "bg-transparent border-b border-transparent shadow-none",
       )}
     >
       <div className="relative mx-auto flex h-full w-full max-w-[var(--container-content)] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Logo inverse={!scrolled && !menuOpen} />
+        <Logo inverse={!solid} />
 
         {/* Centred navigation links */}
         <nav
@@ -131,7 +135,7 @@ export default function Header() {
                   "font-nav text-sm tracking-wide whitespace-nowrap transition-colors duration-[var(--duration-fast)]",
                   active
                     ? "text-accent font-medium"
-                    : scrolled || menuOpen
+                    : solid
                       ? "text-text hover:text-accent"
                       : "text-white/90 hover:text-[var(--color-brand-gold-leaf)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]",
                 )}
@@ -154,21 +158,21 @@ export default function Header() {
             <span
               className={cn(
                 "h-px w-6 transition-transform duration-[var(--duration-medium)]",
-                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
+                solid ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen && "translate-y-[3px] rotate-45",
               )}
             />
             <span
               className={cn(
                 "h-px w-6 transition-opacity duration-[var(--duration-medium)]",
-                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
+                solid ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen ? "opacity-0" : "opacity-100",
               )}
             />
             <span
               className={cn(
                 "h-px w-6 transition-transform duration-[var(--duration-medium)]",
-                scrolled || menuOpen ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
+                solid ? "bg-text" : "bg-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]",
                 menuOpen && "-translate-y-[3px] -rotate-45",
               )}
             />

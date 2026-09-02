@@ -1,5 +1,5 @@
 import Lenis from "lenis";
-import { gsap, ScrollTrigger, registerGsap } from "./utils";
+import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "./utils";
 
 /**
  * Single shared Lenis instance. Held at module scope so that UI which needs to
@@ -50,6 +50,36 @@ export function bridgeNativeScroll(): () => void {
 /** Re-evaluates every ScrollTrigger against the current scroll position. */
 export function refreshScrollTriggers(): void {
   ScrollTrigger.refresh();
+}
+
+/**
+ * Glides the page back to the very top for a "back to top" control.
+ *
+ * Deliberately shorter and snappier than a normal Lenis scroll (0.8s vs the
+ * instance's own 1.15s) so the button feels responsive rather than like a
+ * long ride. `lock: true` ignores wheel/touch input mid-flight so the glide
+ * can't be half-cancelled into a jitter.
+ *
+ * Drives the shared Lenis instance when it's running; otherwise falls back
+ * to the platform's own smooth scroll, and to an instant jump under
+ * prefers-reduced-motion.
+ */
+export function scrollToTop(): void {
+  if (instance) {
+    instance.scrollTo(0, {
+      duration: 0.8,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lock: true,
+    });
+    return;
+  }
+
+  if (typeof window === "undefined") return;
+
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
 }
 
 /**

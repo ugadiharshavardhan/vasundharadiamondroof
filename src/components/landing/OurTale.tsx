@@ -1,30 +1,27 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Media from "@/components/ui/Media";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
-import TiltCard from "@/components/motion/TiltCard";
 import Ornament from "@/components/ornament/Ornament";
 import WhiteReliefArt from "@/components/ornament/WhiteReliefArt";
+import ScrollStack, { ScrollStackItem } from "@/components/motion/ScrollStack";
 import { cn } from "@/lib/utils";
 import { TALE_CHAPTERS } from "@/data/landing";
 
 /**
  * 03 — OUR TALE: A TALE IN FOUR CHAPTERS.
  * 
- * An Awwwards-worthy 3D luxury storytelling experience.
- * Features an interactive chapter timeline explorer, 3D tilt cards with
- * realistic light glare, Roman numeral illuminated badges, and deep
- * storytelling narratives — without any repetitive wallpaper background.
+ * Features the open-source <ScrollStack /> component from React Bits.
+ * Each chapter card features an alternating layout:
+ * - Card 1 (I): Image on Left, Content on Right
+ * - Card 2 (II): Content on Left, Image on Right
+ * - Card 3 (III): Image on Left, Content on Right
+ * - Card 4 (IV): Content on Left, Image on Right
  */
 export default function OurTale() {
-  const [activeChapterIndex, setActiveChapterIndex] = useState(0);
-  const activeChapter = TALE_CHAPTERS[activeChapterIndex];
-
   return (
     <section
       id="tale"
@@ -60,136 +57,147 @@ export default function OurTale() {
         </div>
 
         {/* ========================================================================= */}
-        {/* INTERACTIVE CHAPTER NAVIGATION TABS                                       */}
+        {/* SCROLL STACK CARDS WITH ALTERNATING LAYOUTS (PAGE SCROLL DRIVEN)           */}
         {/* ========================================================================= */}
-        <div className="mt-12 sm:mt-16 flex justify-center px-2">
-          <nav
-            aria-label="Story Chapters"
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-full border border-[rgba(216,165,70,0.35)] bg-[rgba(255,252,247,0.85)] p-1.5 sm:p-2 shadow-[0_10px_30px_-10px_rgba(180,130,50,0.15)] backdrop-blur-md"
-          >
-            {TALE_CHAPTERS.map((chapter, idx) => {
-              const isActive = activeChapterIndex === idx;
-              return (
-                <button
-                  key={chapter.numeral}
-                  type="button"
-                  onClick={() => setActiveChapterIndex(idx)}
-                  className={cn(
-                    "relative flex items-center gap-2 rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium tracking-wide transition-all duration-300",
-                    isActive
-                      ? "text-[#4A3828] font-semibold"
-                      : "text-muted hover:text-text hover:bg-[rgba(216,165,70,0.06)]"
-                  )}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeChapterPill"
-                      className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#FFF5E1_0%,#F3DFC1_100%)] border border-[var(--color-brand-gold)] shadow-[0_4px_14px_rgba(180,130,50,0.18)]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10 font-serif text-sm sm:text-base text-accent font-semibold">
-                    {chapter.numeral}.
-                  </span>
-                  <span className="relative z-10 whitespace-nowrap">
-                    {chapter.title}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* FEATURED 3D INTERACTIVE CHAPTER STAGE                                     */}
-        {/* ========================================================================= */}
-        <div className="mt-10 sm:mt-14">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeChapter.numeral}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="relative mx-auto max-w-5xl rounded-[2rem] sm:rounded-[3rem] border border-[rgba(216,165,70,0.4)] bg-[rgba(255,253,250,0.92)] p-6 sm:p-10 md:p-14 shadow-[0_24px_70px_-20px_rgba(180,130,50,0.22)] backdrop-blur-lg"
+        <div className="mt-12 sm:mt-16">
+          <div className="relative mx-auto max-w-5xl">
+            <ScrollStack
+              itemDistance={120}
+              itemScale={0.035}
+              itemStackDistance={32}
+              stackPosition="18%"
+              scaleEndPosition="10%"
+              baseScale={0.88}
+              blurAmount={0.5}
+              useWindowScroll={true}
             >
-              {/* Corner Golden Filigree Ornaments */}
-              <div className="pointer-events-none absolute top-4 left-4 h-6 w-6 text-[var(--color-brand-gold)] opacity-70">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M2 22 C2 10 10 2 22 2" />
-                  <circle cx="22" cy="2" r="2" fill="currentColor" />
-                </svg>
-              </div>
-              <div className="pointer-events-none absolute top-4 right-4 h-6 w-6 -scale-x-100 text-[var(--color-brand-gold)] opacity-70">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M2 22 C2 10 10 2 22 2" />
-                  <circle cx="22" cy="2" r="2" fill="currentColor" />
-                </svg>
-              </div>
+              {TALE_CHAPTERS.map((chapter, idx) => {
+                const isEven = idx % 2 === 0;
 
-              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
-                {/* Left: 3D Tilt Photography Showcase */}
-                <div className="lg:col-span-6">
-                  <TiltCard max={7} scale={1.02} className="overflow-hidden rounded-2xl shadow-xl">
-                    <div className="relative overflow-hidden rounded-2xl border-2 border-[var(--color-brand-gold)] bg-surface p-1.5 shadow-md">
-                      <Media
-                        asset={activeChapter.media}
-                        ratio="landscape"
-                        sizes="half"
-                        treatment="warm"
-                        className="transition-transform duration-700 ease-out hover:scale-105"
-                      />
-                      {/* Chapter Badge Overlay on Image */}
-                      <div className="absolute top-4 left-4 rounded-full bg-[rgba(26,20,16,0.75)] px-3.5 py-1 text-xs font-serif tracking-widest text-[#F5D78A] backdrop-blur-md border border-[rgba(216,165,70,0.4)]">
-                        CHAPTER {activeChapter.numeral}
-                      </div>
+                return (
+                  <ScrollStackItem
+                    key={chapter.numeral}
+                    itemClassName="!my-6 !p-6 sm:!p-8 md:!p-10 !rounded-[2rem] sm:!rounded-[2.5rem] border-2 border-[rgba(216,165,70,0.45)] bg-[linear-gradient(135deg,#FFFDF9_0%,#FAF3E6_50%,#F5EAD4_100%)] shadow-[0_22px_60px_-15px_rgba(180,130,50,0.22)] backdrop-blur-xl min-h-[22rem] md:min-h-[25rem]"
+                  >
+                    {/* Golden Corner Filigree Ornaments */}
+                    <div className="pointer-events-none absolute top-4 left-4 h-6 w-6 text-[var(--color-brand-gold)] opacity-70">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M2 22 C2 10 10 2 22 2" />
+                        <circle cx="22" cy="2" r="2" fill="currentColor" />
+                      </svg>
                     </div>
-                  </TiltCard>
-                </div>
+                    <div className="pointer-events-none absolute top-4 right-4 h-6 w-6 -scale-x-100 text-[var(--color-brand-gold)] opacity-70">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M2 22 C2 10 10 2 22 2" />
+                        <circle cx="22" cy="2" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 -scale-y-100 text-[var(--color-brand-gold)] opacity-70">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M2 22 C2 10 10 2 22 2" />
+                        <circle cx="22" cy="2" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 -scale-100 text-[var(--color-brand-gold)] opacity-70">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M2 22 C2 10 10 2 22 2" />
+                        <circle cx="22" cy="2" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
 
-                {/* Right: Narrative Story Content */}
-                <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,#D8A546_0%,#B37E28_100%)] font-serif text-base font-bold text-white shadow-md">
-                      {activeChapter.numeral}
-                    </span>
-                    <span className="type-label text-accent uppercase tracking-[0.2em] font-semibold text-xs">
-                      {activeChapter.subtitle}
-                    </span>
-                  </div>
+                    {/* Alternating Card Grid:
+                        - Even (0, 2): Media Left, Content Right
+                        - Odd (1, 3): Content Left, Media Right
+                    */}
+                    <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-12 md:gap-10 lg:gap-12 h-full">
+                      
+                      {/* Media Column */}
+                      <div
+                        className={cn(
+                          "w-full md:col-span-6",
+                          isEven ? "md:order-1" : "md:order-2"
+                        )}
+                      >
+                        <div className="group relative overflow-hidden rounded-2xl border-2 border-[var(--color-brand-gold)] bg-surface p-1.5 shadow-md">
+                          <div className="relative overflow-hidden rounded-xl">
+                            <Media
+                              asset={chapter.media}
+                              ratio="landscape"
+                              sizes="half"
+                              treatment="warm"
+                              className="transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-text font-normal">
-                    {activeChapter.title}
-                  </h3>
+                          {/* Chapter Badge Overlay on Image */}
+                          <div className="absolute top-4 left-4 rounded-full bg-[rgba(26,20,16,0.8)] px-3.5 py-1 text-xs font-serif tracking-widest text-[#F5D78A] backdrop-blur-md border border-[rgba(216,165,70,0.45)] shadow-sm">
+                            CHAPTER {chapter.numeral}
+                          </div>
 
-                  <p className="type-lead text-muted font-sans text-base sm:text-lg leading-relaxed">
-                    &ldquo;{activeChapter.excerpt}&rdquo;
-                  </p>
+                          {/* Part badge bottom right */}
+                          <div className="absolute bottom-3 right-3 rounded-full bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent backdrop-blur-sm border border-[rgba(216,165,70,0.3)]">
+                            Part {idx + 1} of 4
+                          </div>
+                        </div>
+                      </div>
 
-                  <p className="type-body text-muted text-sm sm:text-base leading-relaxed">
-                    Step inside the inner ateliers of Vasundhara, where royal heritage
-                    craftsmanship merges with contemporary high-jewellery mastery.
-                  </p>
+                      {/* Content Column */}
+                      <div
+                        className={cn(
+                          "flex flex-col gap-3 sm:gap-4 md:col-span-6",
+                          isEven ? "md:order-2" : "md:order-1"
+                        )}
+                      >
+                        {/* Numeral Pill + Eyebrow */}
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,#D8A546_0%,#B37E28_100%)] font-serif text-sm sm:text-base font-bold text-white shadow-md">
+                            {chapter.numeral}
+                          </span>
+                          <span className="type-label text-accent uppercase tracking-[0.2em] font-semibold text-xs">
+                            {chapter.subtitle}
+                          </span>
+                        </div>
 
-                  <div className="mt-4 flex items-center gap-4">
-                    <Button href={activeChapter.href} variant="primary" className="shadow-md">
-                      Read Chapter {activeChapter.numeral} &rarr;
-                    </Button>
-                    <Link
-                      href="/about"
-                      className="font-serif text-sm italic text-accent hover:underline hover:text-text transition-colors"
-                    >
-                      View the complete archive
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                        {/* Title */}
+                        <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-text font-normal">
+                          {chapter.title}
+                        </h3>
+
+                        {/* Excerpt Quote */}
+                        <p className="type-lead text-muted font-sans text-sm sm:text-base md:text-lg leading-relaxed italic border-l-2 border-[var(--color-brand-gold)] pl-3">
+                          &ldquo;{chapter.excerpt}&rdquo;
+                        </p>
+
+                        {/* Narrative Story Details */}
+                        <p className="type-body text-muted text-xs sm:text-sm leading-relaxed">
+                          Step inside the inner ateliers of Vasundhara, where royal heritage
+                          craftsmanship merges with contemporary high-jewellery mastery.
+                        </p>
+
+                        {/* CTA Actions */}
+                        <div className="mt-2 flex flex-wrap items-center gap-4 pt-1">
+                          <Button href={chapter.href} variant="primary" className="shadow-md text-xs sm:text-sm py-2 px-5">
+                            Read Chapter {chapter.numeral} &rarr;
+                          </Button>
+                          <Link
+                            href="/about"
+                            className="font-serif text-xs sm:text-sm italic text-accent hover:underline hover:text-text transition-colors"
+                          >
+                            Explore archive &rarr;
+                          </Link>
+                        </div>
+                      </div>
+
+                    </div>
+                  </ScrollStackItem>
+                );
+              })}
+            </ScrollStack>
+          </div>
         </div>
 
         {/* ========================================================================= */}
-        {/* 4-CHAPTER CHRONICLE GRID (Visual overview of all 4 chapters)             */}
+        {/* 4-CHAPTER CHRONICLE OVERVIEW (ALL FOUR CHAPTERS AT A GLANCE)              */}
         {/* ========================================================================= */}
         <div className="mt-16 sm:mt-24">
           <div className="mb-8 text-center">
@@ -197,55 +205,53 @@ export default function OurTale() {
               The Complete Chronicle
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl text-text font-normal mt-2">
-              Explore all four chapters
+              All four chapters at a glance
             </h3>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TALE_CHAPTERS.map((chapter, index) => (
-              <TiltCard key={chapter.numeral} max={6} scale={1.02} className="h-full">
-                <Link
-                  href={chapter.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[rgba(216,165,70,0.3)] bg-[rgba(255,253,250,0.85)] p-4 sm:p-5 shadow-md transition-all duration-300 hover:border-[var(--color-brand-gold)] hover:shadow-xl backdrop-blur-sm"
-                >
-                  <div className="flex flex-col gap-4">
-                    {/* Media with smooth hover zoom */}
-                    <div className="relative overflow-hidden rounded-xl border border-[rgba(216,165,70,0.25)] bg-surface">
-                      <Media
-                        asset={chapter.media}
-                        ratio="landscape"
-                        sizes="gridFour"
-                        treatment="warm"
-                        className="transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[rgba(26,20,16,0.8)] font-serif text-xs font-bold text-[#F5D78A] border border-[rgba(216,165,70,0.4)]">
-                        {chapter.numeral}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-1.5">
-                      <span className="type-label text-accent text-xs">
-                        {chapter.subtitle}
-                      </span>
-                      <h4 className="font-serif text-lg font-medium text-text group-hover:text-[var(--color-brand-gold)] transition-colors">
-                        {chapter.title}
-                      </h4>
-                      <p className="type-body line-clamp-2 text-xs text-muted leading-relaxed">
-                        {chapter.excerpt}
-                      </p>
+              <Link
+                key={chapter.numeral}
+                href={chapter.href}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-[rgba(216,165,70,0.3)] bg-[rgba(255,253,250,0.85)] p-4 sm:p-5 shadow-md transition-all duration-300 hover:border-[var(--color-brand-gold)] hover:shadow-xl hover:-translate-y-1 backdrop-blur-sm"
+              >
+                <div className="flex flex-col gap-4">
+                  <div className="relative overflow-hidden rounded-xl border border-[rgba(216,165,70,0.25)] bg-surface">
+                    <Media
+                      asset={chapter.media}
+                      ratio="landscape"
+                      sizes="gridFour"
+                      treatment="warm"
+                      className="transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[rgba(26,20,16,0.8)] font-serif text-xs font-bold text-[#F5D78A] border border-[rgba(216,165,70,0.4)]">
+                      {chapter.numeral}
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[rgba(216,165,70,0.2)] flex items-center justify-between">
-                    <span className="type-label text-xs text-accent font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">
-                      Discover &rarr;
+                  <div className="flex flex-col gap-1.5">
+                    <span className="type-label text-accent text-xs">
+                      {chapter.subtitle}
                     </span>
-                    <span className="text-xs text-muted font-serif italic">
-                      Part {index + 1} of 4
-                    </span>
+                    <h4 className="font-serif text-lg font-medium text-text group-hover:text-[var(--color-brand-gold)] transition-colors">
+                      {chapter.title}
+                    </h4>
+                    <p className="type-body line-clamp-2 text-xs text-muted leading-relaxed">
+                      {chapter.excerpt}
+                    </p>
                   </div>
-                </Link>
-              </TiltCard>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[rgba(216,165,70,0.2)] flex items-center justify-between">
+                  <span className="type-label text-xs text-accent font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">
+                    Discover &rarr;
+                  </span>
+                  <span className="text-xs text-muted font-serif italic">
+                    Part {index + 1} of 4
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
 

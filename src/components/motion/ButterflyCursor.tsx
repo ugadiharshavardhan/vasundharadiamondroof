@@ -57,14 +57,16 @@ export default function ButterflyCursor({ className }: { className?: string }) {
 
       if (dist > 8 && now - lastParticleTimeRef.current > 45) {
         lastParticleTimeRef.current = now;
-        particleIdRef.current += 1;
+        const id = (particleIdRef.current += 1);
         const colors = ["#F5D78A", "#FFD166", "#E05780", "#FFE5EC"];
-        const color = colors[particleIdRef.current % colors.length];
+        const color = colors[id % colors.length];
 
         setParticles((prev) => [
-          ...prev.slice(-14),
+          // Drop any stale entry with this id before appending — guarantees
+          // unique React keys even if an update updater runs twice (StrictMode).
+          ...prev.slice(-14).filter((p) => p.id !== id),
           {
-            id: particleIdRef.current,
+            id,
             x: e.clientX + (Math.random() * 8 - 4),
             y: e.clientY + 12 + (Math.random() * 8 - 4),
             size: Math.random() * 3.5 + 2,

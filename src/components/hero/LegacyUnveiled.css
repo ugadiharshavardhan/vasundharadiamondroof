@@ -1,0 +1,728 @@
+/* ============================================================
+   THE LEGACY UNVEILED — hero section (route: /landing)
+
+   Owns the things that are hard to express as utilities: the wine
+   chamber ground, the edge vignette, the two architectural panels,
+   the scroll cue, and — most importantly — the anti-flash state.
+
+   ANTI-FLASH. The section renders with `data-anim="pending"`. While
+   pending, this file holds the composition in its Phase-1 start
+   position (chamber dark, panels closed, words hidden, frame
+   undrawn) using CSS only, so the correct first frame is painted
+   before any JS runs. The client component builds the GSAP timeline
+   in a layout effect and flips the attribute to "ready", at which
+   point GSAP's own inline styles take over. `<noscript>` and the
+   reduced-motion block below both resolve straight to the finished
+   composition.
+   ============================================================ */
+
+.lu-experience {
+  position: relative;
+}
+
+/* ============================================================
+   THE PINNED HANDOFF STAGE
+
+   One 100svh box, pinned by a single ScrollTrigger. Three absolute
+   layers stacked inside it: the ONE R3F ring (top), the presentation
+   layer, the hero layer. The ring travels between them; when the pin
+   releases the whole stage scrolls away as a unit.
+
+   THE COLOUR TOKENS live here so both layers inherit them. Royal dark
+   burgundy — deep and warm, never a bright costume red.
+   ============================================================ */
+.lu-handoff {
+  --lu-ground: #f9f5ea;
+  --lu-black: #1c1511;
+  --lu-wine-deep: #241a15;
+  --lu-wine: #3d2c22;
+  --lu-wine-lift: #543e30;
+  --lu-ivory: #241a15;
+  --lu-ivory-dim: rgba(36, 26, 21, 0.78);
+  --lu-gold: #9b6b28;
+  --lu-gold-soft: #855b2a;
+
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--lu-ground);
+  color: var(--lu-ivory);
+}
+
+/* The hero atmosphere lives on this layer with the pure heritage cream background */
+.lu-hero-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #f9f5ea;
+}
+
+.lu-hero-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 35% 45%, rgba(216, 165, 70, 0.12) 0%, rgba(249, 245, 234, 0.5) 60%, transparent 100%),
+              linear-gradient(180deg, rgba(249, 245, 234, 0.2) 0%, rgba(249, 245, 234, 0) 50%, rgba(249, 245, 234, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* The R3F layer — absolute inside the pinned stage, above both content
+   layers so the ring reads as travelling *in front of* the transition and
+   settling *onto* the pedestal. Never a pointer target. */
+.lu-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Once the stage has scrolled past, stop compositing the canvas. */
+.lu-canvas[data-active="false"] {
+  visibility: hidden;
+}
+
+.lu-canvas__host {
+  position: absolute;
+  inset: 0;
+}
+
+/* Background artwork removed — the hero is now a clean warm-ivory ground.
+   (`.lu-vignette`, `.lu-frame`, `.lu-panel*`, `.lu-overlay`, `.lu-hero__socket`
+   and their entrance beats are gone; the ring and the type carry it.) */
+
+/* Headline lines: a block clip with a block child that rises into view. */
+.lu-line {
+  display: block;
+  overflow: hidden;
+}
+
+.lu-line>span {
+  display: block;
+}
+
+/* ============================================================
+   THE PRESENTATION LAYER — where the ring is handed off.
+
+   Absolute inside the pinned stage, over the hero layer, below the ring.
+   Its ivory ground fades in (GSAP `autoAlpha`) as the ring arrives, so the
+   burgundy chamber gives way to the collection room without a hard cut.
+   Same type language, gold detailing and crimson accent as the hero — the
+   next chapter of the same site.
+   ============================================================ */
+
+.lu-next-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(4rem, 12svh, 9rem);
+  background: var(--lu-ground, #f4e9db);
+  color: var(--color-brand-charcoal, #2b2019);
+  overflow: hidden;
+}
+
+.lu-next__inner {
+  width: 100%;
+  max-width: var(--container-content, 1440px);
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+/* Desktop: content left, the display box right — the eye follows the ring's
+   diagonal from the hero's left into the box on the right. */
+@media (min-width: 900px) {
+  .lu-next__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    text-align: left;
+  }
+}
+
+.lu-next__copy {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .lu-next__copy {
+    margin-inline: 0;
+    justify-self: end;
+  }
+}
+
+.lu-next__eyebrow {
+  font-family: var(--font-label, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-ink, #855b2a);
+}
+
+.lu-next__title {
+  margin-top: 0.85rem;
+  font-family: var(--font-display, sans-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+}
+
+.lu-next__body {
+  margin-top: 1.1rem;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--color-brand-charcoal, #2b2019) 74%, transparent);
+}
+
+.lu-next__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  font-family: var(--font-label, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-ink, #855b2a);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-brand-gold, #b78a4c) 34%, transparent);
+  padding-bottom: 0.35rem;
+  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lu-next__link span {
+  transition: transform 0.3s ease;
+}
+
+.lu-next__link:hover {
+  letter-spacing: 0.3em;
+}
+
+.lu-next__link:hover span {
+  transform: translateX(0.28rem);
+}
+
+/* ---------- The 3D display box ---------- */
+
+.lu-next__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  perspective: 1200px;
+}
+
+/* Soft contact shadow under the box. */
+.lu-next__stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 62%;
+  height: 40px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 36, 27, 0.22), transparent 78%);
+  filter: blur(4px);
+  z-index: 0;
+}
+
+/* ---------- Photorealistic Royal Velvet Ring Box ---------- */
+
+.lu-ring-box {
+  position: relative;
+  width: min(78vw, 320px);
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Open Tilted Lid */
+.lu-ring-box__lid {
+  position: absolute;
+  inset: 0;
+  top: -42%;
+  height: 55%;
+  transform-origin: bottom center;
+  transform: rotateX(-58deg) translateZ(14px);
+  transform-style: preserve-3d;
+  z-index: 2;
+  border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(145deg, #1f0d14 0%, #2a121b 50%, #16080e 100%);
+  border: 1.5px solid color-mix(in srgb, var(--color-brand-gold, #b78a4c) 65%, transparent);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.lu-ring-box__lid-inner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #faf5ee 0%, #f3e6d3 60%, #e6d3ba 100%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-gold, #b78a4c) 40%, transparent);
+  box-shadow: inset 0 2px 8px rgba(58, 36, 27, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lu-ring-box__satin-cushion {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.8) 0%, rgba(240, 225, 205, 0.4) 60%, transparent 100%);
+}
+
+.lu-ring-box__gold-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.9;
+}
+
+.lu-ring-box__hinge {
+  position: absolute;
+  bottom: -4px;
+  width: 14px;
+  height: 8px;
+  background: linear-gradient(#f0d290, #b78a4c);
+  border-radius: 2px;
+  border: 1px solid #7d5724;
+}
+.lu-ring-box__hinge--left { left: 18%; }
+.lu-ring-box__hinge--right { right: 18%; }
+
+/* Main Box Base */
+.lu-ring-box__base {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(24deg);
+  transform-style: preserve-3d;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #240e16 0%, #16080e 65%, #0d0407 100%);
+  border: 2px solid color-mix(in srgb, var(--color-brand-gold, #b78a4c) 75%, transparent);
+  box-shadow:
+    0 30px 70px -15px rgba(26, 10, 16, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.lu-ring-box__velvet-chamber {
+  position: absolute;
+  inset: 12px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 50%, #2f121d 0%, #180910 70%, #0e0408 100%);
+  box-shadow:
+    inset 0 6px 20px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-brand-gold, #b78a4c) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Plush Velvet Cushion Rolls */
+.lu-ring-box__velvet-roll {
+  width: 90%;
+  height: 38%;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.lu-ring-box__velvet-roll--back {
+  background: linear-gradient(180deg, #3d1726 0%, #270e18 60%, #15070d 100%);
+  margin-bottom: -4px;
+}
+
+.lu-ring-box__velvet-roll--front {
+  background: linear-gradient(180deg, #15070d 0%, #2b101b 40%, #3a1524 100%);
+  margin-top: -4px;
+}
+
+/* Central Deep Slot where Ring Rests */
+.lu-ring-box__slot-crease {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  background: #050103;
+  box-shadow:
+    inset 0 2px 4px #000,
+    0 0 8px rgba(0, 0, 0, 0.8);
+  border: 0.5px solid color-mix(in srgb, var(--color-brand-gold, #b78a4c) 20%, transparent);
+}
+
+.lu-ring-box__clasp {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 28px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(#f5d78a, #b78a4c);
+  border-radius: 0 0 6px 6px;
+  border: 1px solid #7d5724;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* clean, un-transformed anchor the ring hands off onto — the centre of the
+   box's recessed interior. Kept out of the 3D transform so
+   getBoundingClientRect stays exact. */
+.lu-next__target {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The shadow the ring casts once it has settled into the recess — revealed by
+   the scroll timeline in the last stretch. Grounds the ring inside the box. */
+.lu-ring-contact {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 44%;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(48, 30, 22, 0.34), transparent 76%);
+  filter: blur(6px);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.jewellery-target__socket {
+  position: absolute;
+  inset: 6%;
+  opacity: 0.14;
+  color: var(--color-brand-gold-ink, #855b2a);
+}
+
+/* corners no longer used on the 3D box */
+.jewellery-target__corner {
+  display: none;
+}
+
+/* ============================================================
+   PENDING STATE — the Phase-1 start frame, CSS only.
+   ============================================================ */
+
+.lu-handoff[data-anim="pending"] .lu-fade {
+  opacity: 0;
+}
+
+.lu-handoff[data-anim="pending"] .lu-rise {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.lu-handoff[data-anim="pending"] .lu-line>span {
+  transform: translateY(115%);
+}
+
+/* ============================================================
+   RESOLVE IMMEDIATELY — no JS, or reduced motion.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lu-handoff[data-anim="pending"] .lu-fade,
+  .lu-handoff[data-anim="pending"] .lu-rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lu-handoff[data-anim="pending"] .lu-line>span {
+    transform: none;
+  }
+
+  /* No pin, no travel: the stage grows to hold both layers stacked, the ring
+     rests in the hero, and the presentation flows below it. */
+  .lu-handoff {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .lu-hero-layer {
+    position: relative;
+    min-height: 100svh;
+  }
+
+  .lu-canvas {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 100svh;
+  }
+
+  .lu-next-layer {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* No-JS: same resolution as reduced motion for the layer stacking. */
+.lu-handoff[data-anim="pending"] .lu-next-layer {
+  position: static;
+}
+
+/* The site's floating pill stays visible over the hero — it just holds its
+   solid (dark-text) styling there, since the hero ground is now warm ivory,
+   not a dark chamber. (Handled in Header.tsx via the pathname check.) */
+
+/* ============================================================
+   MICROINTERACTIONS — restrained, and only where they help.
+   ============================================================ */
+
+/* ---------- Custom cursor (desktop, fine pointer) ---------- */
+
+.lu-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--lu-gold-soft) 76%, transparent);
+  background: color-mix(in srgb, var(--lu-ivory) 10%, transparent);
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.35s ease;
+}
+
+.lu-cursor.is-visible {
+  opacity: 1;
+}
+
+.lu-cursor.is-expanded {
+  width: 32px;
+  height: 32px;
+  border-color: color-mix(in srgb, var(--lu-ivory) 52%, transparent);
+  background: color-mix(in srgb, var(--lu-gold-soft) 9%, transparent);
+}
+
+/* Hide the OS cursor only over the hero experience. */
+.lu-cursor-on .lu-handoff,
+.lu-cursor-on .lu-handoff * {
+  cursor: none;
+}
+
+@media (pointer: coarse),
+(prefers-reduced-motion: reduce) {
+  .lu-cursor {
+    display: none;
+  }
+
+  .lu-cursor-on .lu-handoff,
+  .lu-cursor-on .lu-handoff * {
+    cursor: auto;
+  }
+}
+
+/* ---------- Nav link underline reveal ---------- */
+
+.lu-underline {
+  position: relative;
+}
+
+.lu-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.28rem;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lu-underline:hover::after,
+.lu-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- CTA: letter-spacing + line wipe + arrow ---------- */
+
+.lu-cta {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--lu-gold) 30%, transparent);
+  transition:
+    letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.lu-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--lu-gold-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lu-cta:hover,
+.lu-cta:focus-visible {
+  letter-spacing: 0.34em;
+}
+
+.lu-cta:hover::after,
+.lu-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   THE STORY BEHIND / THE CRAFT — the section the hero opens into.
+   Uses the site's own tokens (it sits outside .lu-hero).
+   ============================================================ */
+
+.lu-story {
+  position: relative;
+  background: var(--color-brand-ivory, #faf5ed);
+  color: var(--color-brand-charcoal, #2b2019);
+  padding-block: clamp(4.5rem, 12vh, 9rem);
+  overflow: hidden;
+}
+
+.lu-story__inner {
+  margin-inline: auto;
+  max-width: var(--container-content, 1440px);
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.lu-story__grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 900px) {
+  .lu-story__grid {
+    grid-template-columns: 0.82fr 1.18fr;
+    align-items: center;
+  }
+}
+
+.lu-story__eyebrow {
+  font-family: var(--font-label, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-ink, #855b2a);
+}
+
+.lu-story__title {
+  margin-top: 0.6rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.014em;
+}
+
+.lu-story__body {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--color-brand-charcoal, #2b2019) 82%, transparent);
+}
+
+.lu-story__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-label, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-ink, #855b2a);
+}
+
+.lu-story__link span {
+  transition: transform 0.3s ease;
+}
+
+.lu-story__link:hover span {
+  transform: translateX(0.25rem);
+}
+
+.lu-story__figs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.lu-story__fig {
+  margin: 0;
+}
+
+.lu-story__fig--tall {
+  grid-column: 1 / 5;
+}
+
+.lu-story__fig--wide {
+  grid-column: 3 / 7;
+  margin-top: clamp(-3.5rem, -8vw, -2rem);
+}
+
+.lu-story__cap {
+  margin-top: 0.75rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--color-brand-charcoal, #2b2019) 55%, transparent);
+}
+
+@media (max-width: 560px) {
+  .lu-story__figs {
+    gap: 0.9rem;
+  }
+
+  .lu-story__fig--tall {
+    grid-column: 1 / 6;
+  }
+
+  .lu-story__fig--wide {
+    grid-column: 2 / 7;
+    margin-top: -2rem;
+  }
+}

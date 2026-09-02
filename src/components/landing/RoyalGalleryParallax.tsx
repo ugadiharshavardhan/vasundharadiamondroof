@@ -39,7 +39,7 @@ export default function RoyalGalleryParallax() {
     <section
       id="living-archive"
       aria-label="Vasundhara Visual Chronicle"
-      className="relative scroll-mt-24 overflow-hidden border-t border-[rgba(216,165,70,0.25)]"
+      className="relative scroll-mt-24 overflow-hidden bg-[#f9f5ea] border-t border-[rgba(216,165,70,0.25)]"
     >
       {/* 3D Embossed White Botanical Bas-Relief Accents */}
       <WhiteReliefArt variant="tree-left" opacity={0.35} />

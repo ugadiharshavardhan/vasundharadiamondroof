@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope, Baskervville, Montserrat, Anton, Bebas_Neue } from "next/font/google";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import ButterflyCursor from "@/components/motion/ButterflyCursor";
+import ScrollToTop from "@/components/motion/ScrollToTop";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -81,19 +83,29 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        {/* Global Interactive Flying Butterfly Cursor */}
-        <ButterflyCursor />
+        {/* Global flying-butterfly cursor — suppressed on /landing, which
+            runs its own minimal cursor for the cinematic sequence. */}
+        <SiteChrome>
+          <ButterflyCursor />
+        </SiteChrome>
 
         {/*
           SmoothScroll is a client boundary, but `children` are passed through
           as props — so Header, Footer and every page below stay server-rendered.
         */}
         <SmoothScroll>
-          <Header />
+          <SiteChrome>
+            <Header />
+          </SiteChrome>
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <SiteChrome>
+            <Footer />
+          </SiteChrome>
+          <SiteChrome>
+            <ScrollToTop />
+          </SiteChrome>
         </SmoothScroll>
       </body>
     </html>
