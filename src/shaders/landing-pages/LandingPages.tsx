@@ -32,26 +32,35 @@ import {
   TIDECREST_TYPOGRAPHY,
   VOLTA_ATELIER_TYPOGRAPHY,
 } from "./pageRecipes";
-const innerGreenSource = "";
-const buildTidecrestDocument: any = () => "";
-const buildMeridianDocument: any = () => "";
-const buildAsciiFieldDocument: any = () => "";
-const buildBetawiseGlobeDocument: any = () => "";
-const axonisArborSource = "";
-const axonisVortexSource = "";
-const axonisTideSource = "";
-const axonisDuneSource = "";
-const NOCTURNE_TITLES: any = {};
-const NOCTURNE_VARIANTS: any = [];
-const buildNocturneDocument: any = () => "";
-type NocturneVariant = string;
-const buildSandboxedPageDocument: any = () => "";
-const MAPLE_AUTUMN_STYLE = "";
-const SAKURA_SUNSET_STYLE = "";
-const SEQUOIA_MIST_STYLE = "";
-const applyMapleAutumnVariant: any = () => "";
-const applySakuraSunsetVariant: any = () => "";
-const applySequoiaMistVariant: any = () => "";
+import innerGreenSource from "../sylva-living-world/sources/inner-green-3d.html?raw";
+/* Only the seam is imported here: the packaged Tidecrest document and its
+   rewrites sit behind a module the public build guard stubs. */
+import { buildTidecrestDocument } from "../tidecrest-hero/tidecrestDocument.js";
+/* Same seam for Meridian's three sibling bodies. */
+import { buildMeridianDocument } from "../meridian-landing-page/meridianDocument.js";
+/* Same seam for the ASCII field's three generated sibling scenes. */
+import { buildAsciiFieldDocument } from "../ascii-field/asciiFieldDocuments.js";
+/* And for the Betawise globe's four other worlds. */
+import { buildBetawiseGlobeDocument } from "../betawise-globe/betawiseGlobeDocument.js";
+import axonisArborSource from "../axonis-field/axonis-arbor.html?raw";
+import axonisVortexSource from "../axonis-field/axonis-vortex.html?raw";
+import axonisTideSource from "../axonis-field/axonis-tide.html?raw";
+import axonisDuneSource from "../axonis-field/axonis-dune.html?raw";
+import {
+  NOCTURNE_TITLES,
+  NOCTURNE_VARIANTS,
+  buildNocturneDocument,
+  type NocturneVariant,
+} from "../nocturne-hero/NocturneScene";
+import { buildSandboxedPageDocument } from "./sandboxedPageDocument";
+import {
+  MAPLE_AUTUMN_STYLE,
+  SAKURA_SUNSET_STYLE,
+  SEQUOIA_MIST_STYLE,
+  applyMapleAutumnVariant,
+  applySakuraSunsetVariant,
+  applySequoiaMistVariant,
+} from "../sylva-living-world/SylvaLivingWorldScene";
 
 export function KageLandingPage(props: LandingPageProps & PageTypographyProps) {
   const [type, frame] = splitTypographyProps(props);

@@ -11,6 +11,19 @@ const nextConfig = {
     // Pin the workspace root. Without this Next walks up and picks up a stray
     // package-lock.json from the parent directory, warning on every build.
     root: projectRoot,
+    rules: {
+      "*.html": {
+        loaders: ["raw-loader"],
+        as: "*.js",
+      },
+    },
+  },
+  webpack: (config) => {
+    config.module.rules.push({
+      test: /\.html$/,
+      type: "asset/source",
+    });
+    return config;
   },
 
   images: {

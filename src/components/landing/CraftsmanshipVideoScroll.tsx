@@ -57,7 +57,9 @@ export default function CraftsmanshipVideoScroll() {
   const currentProgressRef = useRef<number>(0);
   const activeStageRef = useRef<number>(0);
 
-  // 1. Preload all frames into browser cache and immediately draw frame 1
+  // 1. Draw frame 1 as the poster immediately, then preload the remaining
+  //    119 frames once the browser is idle — creating 120 Image() objects on
+  //    mount otherwise competes with the hero's assets during first paint.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -66,27 +68,35 @@ export default function CraftsmanshipVideoScroll() {
     canvas.height = 720;
     const ctx = canvas.getContext("2d", { alpha: false });
 
-    const images: HTMLImageElement[] = [];
-
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const pad = String(i).padStart(3, "0");
+    const images: HTMLImageElement[] = new Array(TOTAL_FRAMES);
+    const loadFrame = (i: number) => {
+      const pad = String(i + 1).padStart(3, "0");
       const img = new Image();
       img.src = `/videos/stairs-frames/frame_${pad}.webp`;
+      images[i] = img;
+      return img;
+    };
 
-      if (i === 1) {
-        img.onload = () => {
-          if (ctx && currentRenderedIndexRef.current === -1) {
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            currentRenderedIndexRef.current = 0;
-          }
-        };
+    const first = loadFrame(0);
+    first.onload = () => {
+      if (ctx && currentRenderedIndexRef.current === -1) {
+        ctx.drawImage(first, 0, 0, canvas.width, canvas.height);
+        currentRenderedIndexRef.current = 0;
       }
-      images.push(img);
-    }
-
+    };
     imagesRef.current = images;
 
+    const ric =
+      window.requestIdleCallback ??
+      ((cb: () => void) => window.setTimeout(cb, 200));
+    const cic =
+      window.cancelIdleCallback ?? ((id: number) => window.clearTimeout(id));
+    const handle = ric(() => {
+      for (let i = 1; i < TOTAL_FRAMES; i++) loadFrame(i);
+    }) as number;
+
     return () => {
+      cic(handle);
       imagesRef.current = [];
     };
   }, []);
@@ -127,7 +137,8 @@ export default function CraftsmanshipVideoScroll() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lerpFactor = prefersReducedMotion ? 1.0 : 0.14;
 
-    let rafId: number;
+    let rafId = 0;
+    let running = false;
 
     const tick = () => {
       const scrollY = scrollYRef.current;
@@ -196,13 +207,31 @@ export default function CraftsmanshipVideoScroll() {
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (running) rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    // Only spin the rAF loop while the 300vh section is near the viewport.
+    // Off-screen it's just wasted frames on a long homepage.
+    const start = () => {
+      if (running) return;
+      running = true;
+      rafId = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(section);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stop();
+      io.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateDimensions);

@@ -1,15 +1,10 @@
+/* Not a scroll container — the page itself scrolls. ScrollStack.tsx pins the
+   cards against the shared Lenis / ScrollTrigger; this is just a positioning
+   context for the run of cards. */
 .scroll-stack-scroller {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: visible;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  will-change: scroll-position;
+  overflow: visible;
 }
 
 .scroll-stack-inner {

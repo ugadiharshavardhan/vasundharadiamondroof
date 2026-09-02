@@ -68,8 +68,6 @@ export default function OurTale() {
               stackPosition="18%"
               scaleEndPosition="10%"
               baseScale={0.88}
-              blurAmount={0.5}
-              useWindowScroll={true}
             >
               {TALE_CHAPTERS.map((chapter, idx) => {
                 const isEven = idx % 2 === 0;
@@ -77,7 +75,7 @@ export default function OurTale() {
                 return (
                   <ScrollStackItem
                     key={chapter.numeral}
-                    itemClassName="!my-6 !p-6 sm:!p-8 md:!p-10 !rounded-[2rem] sm:!rounded-[2.5rem] border-2 border-[rgba(216,165,70,0.45)] bg-[linear-gradient(135deg,#FFFDF9_0%,#FAF3E6_50%,#F5EAD4_100%)] shadow-[0_22px_60px_-15px_rgba(180,130,50,0.22)] backdrop-blur-xl min-h-[22rem] md:min-h-[25rem]"
+                    itemClassName="!my-6 !p-6 sm:!p-8 md:!p-10 !rounded-[2rem] sm:!rounded-[2.5rem] border-2 border-[rgba(216,165,70,0.45)] bg-[linear-gradient(135deg,#FFFDF9_0%,#FAF3E6_50%,#F5EAD4_100%)] shadow-[0_22px_60px_-15px_rgba(180,130,50,0.22)] min-h-[22rem] md:min-h-[25rem]"
                   >
                     {/* Golden Corner Filigree Ornaments */}
                     <div className="pointer-events-none absolute top-4 left-4 h-6 w-6 text-[var(--color-brand-gold)] opacity-70">
@@ -130,12 +128,12 @@ export default function OurTale() {
                           </div>
 
                           {/* Chapter Badge Overlay on Image */}
-                          <div className="absolute top-4 left-4 rounded-full bg-[rgba(26,20,16,0.8)] px-3.5 py-1 text-xs font-serif tracking-widest text-[#F5D78A] backdrop-blur-md border border-[rgba(216,165,70,0.45)] shadow-sm">
+                          <div className="absolute top-4 left-4 rounded-full bg-[rgba(26,20,16,0.92)] px-3.5 py-1 text-xs font-serif tracking-widest text-[#F5D78A] border border-[rgba(216,165,70,0.45)] shadow-sm">
                             CHAPTER {chapter.numeral}
                           </div>
 
                           {/* Part badge bottom right */}
-                          <div className="absolute bottom-3 right-3 rounded-full bg-[rgba(255,255,255,0.88)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent backdrop-blur-sm border border-[rgba(216,165,70,0.3)]">
+                          <div className="absolute bottom-3 right-3 rounded-full bg-[rgba(255,255,255,0.96)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent border border-[rgba(216,165,70,0.3)]">
                             Part {idx + 1} of 4
                           </div>
                         </div>

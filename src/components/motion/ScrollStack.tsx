@@ -4,10 +4,13 @@ import {
   useLayoutEffect,
   useEffect,
   useRef,
-  useCallback,
   type ReactNode,
 } from "react";
-import Lenis from "lenis";
+import {
+  ScrollTrigger,
+  registerGsap,
+  prefersReducedMotion,
+} from "@/animations/utils";
 import "./ScrollStack.css";
 
 const useIsoLayoutEffect =
@@ -25,9 +28,7 @@ export const ScrollStackItem = ({
   className = "",
 }: ScrollStackItemProps) => (
   <div className="scroll-stack-card-wrapper">
-    <div
-      className={`scroll-stack-card ${itemClassName} ${className}`.trim()}
-    >
+    <div className={`scroll-stack-card ${itemClassName} ${className}`.trim()}>
       {children}
     </div>
   </div>
@@ -36,19 +37,41 @@ export const ScrollStackItem = ({
 export interface ScrollStackProps {
   children: ReactNode;
   className?: string;
+  /** Vertical gap between cards, in px — becomes the scroll travel between
+   *  one card locking and the next. */
   itemDistance?: number;
+  /** How much larger each successive card is than the one beneath it. */
   itemScale?: number;
+  /** Visible "peek" of each locked card below the one on top of it, in px. */
   itemStackDistance?: number;
+  /** Where the stack locks, as a % of viewport height from the top. */
   stackPosition?: string;
+  /** Where a card finishes scaling down, as a % of viewport height. */
   scaleEndPosition?: string;
+  /** Scale of the bottom-most card once the stack is complete. */
   baseScale?: number;
-  scaleDuration?: number;
-  rotationAmount?: number;
-  blurAmount?: number;
-  useWindowScroll?: boolean;
   onStackComplete?: () => void;
 }
 
+/**
+ * Pinned "stacking cards" scroll effect.
+ *
+ * WHY THIS IS GSAP AND NOT A HAND-ROLLED SCROLL LOOP. The previous version
+ * measured each card every frame with getBoundingClientRect(), which reports
+ * the position *including the transform it had just written to that card* —
+ * so the pin formula `translateY = scrollTop - cardTop + C` fed its own
+ * output back in and oscillated (tYₙ = K − tYₙ₋₁ never converges). The cards
+ * jittered instead of locking.
+ *
+ * The fix: measure layout positions ONCE (with transforms cleared), cache
+ * them, and recompute transforms from the cached offsets + the live scroll
+ * position — never from the DOM mid-animation. A single ScrollTrigger rides
+ * the site's shared Lenis (see animations/scroll.ts); this component adds no
+ * scroll listener, no second Lenis and no rAF loop of its own.
+ *
+ * Transform-only writes (translate3d + scale), so it composites and never
+ * triggers layout on a scroll frame.
+ */
 const ScrollStack = ({
   children,
   className = "",
@@ -58,295 +81,143 @@ const ScrollStack = ({
   stackPosition = "20%",
   scaleEndPosition = "10%",
   baseScale = 0.85,
-  scaleDuration = 0.5,
-  rotationAmount = 0,
-  blurAmount = 0,
-  useWindowScroll = false,
   onStackComplete,
 }: ScrollStackProps) => {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const stackCompletedRef = useRef(false);
-  const animationFrameRef = useRef<number | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-  const cardsRef = useRef<HTMLElement[]>([]);
-  const lastTransformsRef = useRef<
-    Map<
-      number,
-      { translateY: number; scale: number; rotation: number; blur: number }
-    >
-  >(new Map());
-  const isUpdatingRef = useRef(false);
-
-  const calculateProgress = useCallback(
-    (scrollTop: number, start: number, end: number) => {
-      if (scrollTop < start) return 0;
-      if (scrollTop > end) return 1;
-      return (scrollTop - start) / (end - start);
-    },
-    []
-  );
-
-  const parsePercentage = useCallback(
-    (value: string | number, containerHeight: number) => {
-      if (typeof value === "string" && value.includes("%")) {
-        return (parseFloat(value) / 100) * containerHeight;
-      }
-      return typeof value === "number" ? value : parseFloat(value);
-    },
-    []
-  );
-
-  const getScrollData = useCallback(() => {
-    if (useWindowScroll) {
-      return {
-        scrollTop: window.scrollY,
-        containerHeight: window.innerHeight,
-        scrollContainer: document.documentElement,
-      };
-    } else {
-      const scroller = scrollerRef.current;
-      return {
-        scrollTop: scroller ? scroller.scrollTop : 0,
-        containerHeight: scroller ? scroller.clientHeight : window.innerHeight,
-        scrollContainer: scroller || document.documentElement,
-      };
-    }
-  }, [useWindowScroll]);
-
-  const getElementOffset = useCallback(
-    (element: HTMLElement) => {
-      if (useWindowScroll) {
-        const rect = element.getBoundingClientRect();
-        return rect.top + window.scrollY;
-      } else {
-        return element.offsetTop;
-      }
-    },
-    [useWindowScroll]
-  );
-
-  const updateCardTransforms = useCallback(() => {
-    if (!cardsRef.current.length || isUpdatingRef.current) return;
-
-    isUpdatingRef.current = true;
-
-    const { scrollTop, containerHeight } = getScrollData();
-    const stackPositionPx = parsePercentage(stackPosition, containerHeight);
-    const scaleEndPositionPx = parsePercentage(
-      scaleEndPosition,
-      containerHeight
-    );
-
-    const endElement = (
-      useWindowScroll
-        ? document.querySelector(".scroll-stack-end")
-        : scrollerRef.current?.querySelector(".scroll-stack-end")
-    ) as HTMLElement | null;
-
-    const endElementTop = endElement ? getElementOffset(endElement) : 0;
-
-    cardsRef.current.forEach((card, i) => {
-      if (!card) return;
-
-      const cardTop = getElementOffset(card);
-      const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
-      const triggerEnd = cardTop - scaleEndPositionPx;
-      const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
-      const pinEnd = endElementTop - containerHeight / 2;
-
-      const scaleProgress = calculateProgress(
-        scrollTop,
-        triggerStart,
-        triggerEnd
-      );
-      const targetScale = baseScale + i * itemScale;
-      const scale = 1 - scaleProgress * (1 - targetScale);
-      const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0;
-
-      let blur = 0;
-      if (blurAmount) {
-        let topCardIndex = 0;
-        for (let j = 0; j < cardsRef.current.length; j++) {
-          const jCard = cardsRef.current[j];
-          if (jCard) {
-            const jCardTop = getElementOffset(jCard);
-            const jTriggerStart =
-              jCardTop - stackPositionPx - itemStackDistance * j;
-            if (scrollTop >= jTriggerStart) {
-              topCardIndex = j;
-            }
-          }
-        }
-
-        if (i < topCardIndex) {
-          const depthInStack = topCardIndex - i;
-          blur = Math.max(0, depthInStack * blurAmount);
-        }
-      }
-
-      let translateY = 0;
-      const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
-
-      if (isPinned) {
-        translateY =
-          scrollTop - cardTop + stackPositionPx + itemStackDistance * i;
-      } else if (scrollTop > pinEnd) {
-        translateY =
-          pinEnd - cardTop + stackPositionPx + itemStackDistance * i;
-      }
-
-      const newTransform = {
-        translateY: Math.round(translateY * 100) / 100,
-        scale: Math.round(scale * 1000) / 1000,
-        rotation: Math.round(rotation * 100) / 100,
-        blur: Math.round(blur * 100) / 100,
-      };
-
-      const lastTransform = lastTransformsRef.current.get(i);
-      const hasChanged =
-        !lastTransform ||
-        Math.abs(lastTransform.translateY - newTransform.translateY) > 0.5 ||
-        Math.abs(lastTransform.scale - newTransform.scale) > 0.002 ||
-        Math.abs(lastTransform.rotation - newTransform.rotation) > 0.1 ||
-        Math.abs(lastTransform.blur - newTransform.blur) > 0.1;
-
-      if (hasChanged) {
-        const transform = `translate3d(0, ${newTransform.translateY}px, 0) scale(${newTransform.scale}) rotate(${newTransform.rotation}deg)`;
-        const filter =
-          newTransform.blur > 0 ? `blur(${newTransform.blur}px)` : "";
-
-        card.style.transform = transform;
-        card.style.filter = filter;
-
-        lastTransformsRef.current.set(i, newTransform);
-      }
-
-      if (i === cardsRef.current.length - 1) {
-        const isInView = scrollTop >= pinStart && scrollTop <= pinEnd;
-        if (isInView && !stackCompletedRef.current) {
-          stackCompletedRef.current = true;
-          onStackComplete?.();
-        } else if (!isInView && stackCompletedRef.current) {
-          stackCompletedRef.current = false;
-        }
-      }
-    });
-
-    isUpdatingRef.current = false;
-  }, [
-    itemScale,
-    itemStackDistance,
-    stackPosition,
-    scaleEndPosition,
-    baseScale,
-    rotationAmount,
-    blurAmount,
-    useWindowScroll,
-    onStackComplete,
-    calculateProgress,
-    parsePercentage,
-    getScrollData,
-    getElementOffset,
-  ]);
-
-  const handleScroll = useCallback(() => {
-    updateCardTransforms();
-  }, [updateCardTransforms]);
-
-  const setupScrollHandler = useCallback(() => {
-    if (useWindowScroll) {
-      // Use native window scroll — no Lenis overlay needed.
-      // RAF-debounced to avoid double-processing and jitter.
-      let ticking = false;
-      const onScroll = () => {
-        if (!ticking) {
-          ticking = true;
-          animationFrameRef.current = requestAnimationFrame(() => {
-            handleScroll();
-            ticking = false;
-          });
-        }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      // Store a cleanup reference
-      lenisRef.current = null;
-      return () => {
-        window.removeEventListener("scroll", onScroll);
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
-        }
-      };
-    } else {
-      const scroller = scrollerRef.current;
-      if (!scroller) return;
-
-      const lenis = new Lenis({
-        wrapper: scroller,
-        content: scroller.querySelector(".scroll-stack-inner") as HTMLElement,
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 2,
-        infinite: false,
-        gestureOrientation: "vertical",
-        wheelMultiplier: 1,
-        lerp: 0.1,
-        syncTouch: true,
-        syncTouchLerp: 0.075,
-      });
-
-      lenis.on("scroll", handleScroll);
-
-      const raf = (time: number) => {
-        lenis.raf(time);
-        animationFrameRef.current = requestAnimationFrame(raf);
-      };
-      animationFrameRef.current = requestAnimationFrame(raf);
-
-      lenisRef.current = lenis;
-      return () => {
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
-        }
-        lenis.destroy();
-      };
-    }
-  }, [handleScroll, useWindowScroll]);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useIsoLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller && !useWindowScroll) return;
+    const root = rootRef.current;
+    if (!root) return;
 
     const cards = Array.from(
-      useWindowScroll
-        ? document.querySelectorAll<HTMLElement>(".scroll-stack-card")
-        : scroller
-          ? scroller.querySelectorAll<HTMLElement>(".scroll-stack-card")
-          : []
+      root.querySelectorAll<HTMLElement>(".scroll-stack-card"),
     );
-
-    cardsRef.current = cards;
-    const transformsCache = lastTransformsRef.current;
+    const endEl = root.querySelector<HTMLElement>(".scroll-stack-end");
+    if (cards.length === 0 || !endEl) return;
 
     cards.forEach((card, i) => {
-      if (i < cards.length - 1) {
-        card.style.marginBottom = `${itemDistance}px`;
-      }
-      card.style.willChange = "transform";
+      if (i < cards.length - 1) card.style.marginBottom = `${itemDistance}px`;
       card.style.transformOrigin = "top center";
+      card.style.willChange = "transform";
       card.style.backfaceVisibility = "hidden";
     });
 
-    const cleanup = setupScrollHandler();
+    // Reduced motion: leave the cards in natural flow, fully sized. No pin,
+    // no scrub — the four chapters just read as four stacked panels.
+    if (prefersReducedMotion()) {
+      return () => {
+        cards.forEach((card) => {
+          card.style.marginBottom = "";
+          card.style.transformOrigin = "";
+          card.style.willChange = "";
+          card.style.backfaceVisibility = "";
+        });
+      };
+    }
 
-    updateCardTransforms();
+    registerGsap();
+
+    const pct = (value: string) => (parseFloat(value) / 100) * window.innerHeight;
+
+    // Layout-true document offsets, measured with every transform removed so
+    // the reading can't be polluted by this effect's own output.
+    let tops: number[] = [];
+    let endTop = 0;
+    const measure = () => {
+      const prev = cards.map((c) => c.style.transform);
+      cards.forEach((c) => (c.style.transform = "none"));
+      // Force one reflow so the cleared transforms are reflected.
+      void root.offsetHeight;
+      const scrollY = window.scrollY;
+      tops = cards.map((c) => c.getBoundingClientRect().top + scrollY);
+      endTop = endEl.getBoundingClientRect().top + scrollY;
+      cards.forEach((c, i) => (c.style.transform = prev[i]));
+    };
+
+    const lastTransforms = new Map<number, { y: number; scale: number }>();
+    let completed = false;
+
+    const apply = (scrollTop: number) => {
+      if (tops.length === 0) return;
+      const stackPx = pct(stackPosition);
+      const scaleEndPx = pct(scaleEndPosition);
+      const pinEnd = endTop - window.innerHeight / 2;
+
+      cards.forEach((card, i) => {
+        const cardTop = tops[i];
+        const lockAt = cardTop - stackPx - itemStackDistance * i;
+        const scaleDone = cardTop - scaleEndPx;
+
+        const scaleProgress =
+          scaleDone === lockAt
+            ? scrollTop >= lockAt
+              ? 1
+              : 0
+            : Math.min(
+                Math.max((scrollTop - lockAt) / (scaleDone - lockAt), 0),
+                1,
+              );
+        const targetScale = baseScale + i * itemScale;
+        const scale = 1 - scaleProgress * (1 - targetScale);
+
+        let y = 0;
+        if (scrollTop >= lockAt) {
+          const anchor = Math.min(scrollTop, pinEnd);
+          y = anchor - cardTop + stackPx + itemStackDistance * i;
+        }
+
+        const rounded = {
+          y: Math.round(y * 100) / 100,
+          scale: Math.round(scale * 1000) / 1000,
+        };
+        const prev = lastTransforms.get(i);
+        if (
+          !prev ||
+          Math.abs(prev.y - rounded.y) > 0.5 ||
+          Math.abs(prev.scale - rounded.scale) > 0.002
+        ) {
+          card.style.transform = `translate3d(0, ${rounded.y}px, 0) scale(${rounded.scale})`;
+          lastTransforms.set(i, rounded);
+        }
+      });
+
+      const lastLockAt =
+        tops[cards.length - 1] -
+        pct(stackPosition) -
+        itemStackDistance * (cards.length - 1);
+      const isComplete = scrollTop >= lastLockAt && scrollTop <= pinEnd;
+      if (isComplete && !completed) {
+        completed = true;
+        onStackComplete?.();
+      } else if (!isComplete && completed) {
+        completed = false;
+      }
+    };
+
+    const trigger = ScrollTrigger.create({
+      trigger: root,
+      start: "top bottom",
+      end: "bottom top",
+      onRefreshInit: measure,
+      onRefresh: (self) => apply(self.scroll()),
+      onUpdate: (self) => apply(self.scroll()),
+    });
+
+    // Position the cards for wherever the page already is on mount; the
+    // ScrollTrigger schedules its own refresh (re-running measure + apply)
+    // once layout settles.
+    measure();
+    apply(window.scrollY);
 
     return () => {
-      cleanup?.();
-      stackCompletedRef.current = false;
-      cardsRef.current = [];
-      transformsCache.clear();
-      isUpdatingRef.current = false;
+      trigger.kill();
+      cards.forEach((card) => {
+        card.style.transform = "";
+        card.style.marginBottom = "";
+        card.style.transformOrigin = "";
+        card.style.willChange = "";
+        card.style.backfaceVisibility = "";
+      });
     };
   }, [
     itemDistance,
@@ -355,23 +226,14 @@ const ScrollStack = ({
     stackPosition,
     scaleEndPosition,
     baseScale,
-    scaleDuration,
-    rotationAmount,
-    blurAmount,
-    useWindowScroll,
     onStackComplete,
-    setupScrollHandler,
-    updateCardTransforms,
   ]);
 
   return (
-    <div
-      className={`scroll-stack-scroller ${className}`.trim()}
-      ref={scrollerRef}
-    >
+    <div className={`scroll-stack-scroller ${className}`.trim()} ref={rootRef}>
       <div className="scroll-stack-inner">
         {children}
-        {/* Spacer so the last pin can release cleanly */}
+        {/* Spacer so the last card can release its lock cleanly. */}
         <div className="scroll-stack-end" />
       </div>
     </div>
