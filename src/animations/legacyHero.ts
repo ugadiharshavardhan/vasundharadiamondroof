@@ -62,87 +62,47 @@ const present = <T,>(list: (T | null | undefined)[]): T[] =>
 export function createLegacyHeroIntro(t: LegacyHeroTargets): gsap.core.Timeline {
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-  // ---- Explicit start state, so the timeline is self-contained and a
-  //      re-run (reduced-motion toggle) always begins from the same place.
-  if (t.overlay) gsap.set(t.overlay, { opacity: 1 });
-  if (t.vignette) gsap.set(t.vignette, { opacity: 0, scale: 1.08 });
-  if (t.emblem) gsap.set(t.emblem, { opacity: 0, y: 10 });
+  // Explicit start state
+  if (t.emblem) gsap.set(t.emblem, { opacity: 0, y: 8 });
   if (t.navItems.length) gsap.set(t.navItems, { opacity: 0, y: 6 });
-  if (t.eyebrow) gsap.set(t.eyebrow, { opacity: 0, y: 12 });
-  if (t.panelLeft) gsap.set(t.panelLeft, { xPercent: 0 });
-  if (t.panelRight) gsap.set(t.panelRight, { xPercent: 0 });
-  if (t.headlineLines.length) gsap.set(t.headlineLines, { yPercent: 115 });
-  if (t.supportLines.length) gsap.set(t.supportLines, { opacity: 0, y: 16 });
-  if (t.cta) gsap.set(t.cta, { opacity: 0, y: 12 });
-  if (t.drawn.length) gsap.set(t.drawn, { strokeDashoffset: 1 });
+  if (t.eyebrow) gsap.set(t.eyebrow, { opacity: 0, y: 10 });
+  if (t.headlineLines.length) gsap.set(t.headlineLines, { yPercent: 110 });
+  if (t.supportLines.length) gsap.set(t.supportLines, { opacity: 0, y: 12 });
+  if (t.cta) gsap.set(t.cta, { opacity: 0, y: 10 });
 
-  // Promote only what moves, and only for the duration of the intro.
-  const promoted = present<HTMLElement>([
-    t.panelLeft,
-    t.panelRight,
-    ...t.headlineLines,
-  ]);
+  const promoted = present<HTMLElement>([...t.headlineLines]);
   if (promoted.length) gsap.set(promoted, { willChange: "transform" });
 
-  // ---- PHASE 1 — a dark chamber; vignette breathes in; the emblem catches light.
-  if (t.vignette)
-    tl.to(t.vignette, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 0);
-  if (t.overlay)
-    tl.to(t.overlay, { opacity: 0.45, duration: 1.1, ease: "power2.inOut" }, 0);
+  // Immediate, elegant reveal
   if (t.emblem)
-    tl.to(t.emblem, { opacity: 1, y: 0, duration: DUR.emblem, ease: "expo.out" }, 0.35);
+    tl.to(t.emblem, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.05);
 
-  // ---- PHASE 2 — the panels part; the room finishes lighting.
-  if (t.panelLeft)
-    tl.to(
-      t.panelLeft,
-      { xPercent: -100, duration: DUR.curtain, ease: "power3.inOut" },
-      0.75,
-    );
-  if (t.panelRight)
-    tl.to(
-      t.panelRight,
-      { xPercent: 100, duration: DUR.curtain, ease: "power3.inOut" },
-      0.75,
-    );
-  if (t.overlay)
-    tl.to(
-      t.overlay,
-      { opacity: 0, duration: DUR.curtain * 0.9, ease: "power2.inOut" },
-      0.8,
-    );
   if (t.navItems.length)
     tl.to(
       t.navItems,
-      { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power2.out" },
-      1.55,
+      { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" },
+      0.1,
     );
 
-  // ---- PHASE 3 — the words: eyebrow, headline line-by-line, sentence, CTA.
   if (t.eyebrow)
-    tl.to(t.eyebrow, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.85);
+    tl.to(t.eyebrow, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+
   if (t.headlineLines.length)
     tl.to(
       t.headlineLines,
-      { yPercent: 0, duration: DUR.line, ease: "expo.out", stagger: 0.18 },
-      2.0,
+      { yPercent: 0, duration: 0.75, ease: "power3.out", stagger: 0.1 },
+      0.15,
     );
+
   if (t.supportLines.length)
     tl.to(
       t.supportLines,
-      { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.12 },
-      "-=0.2",
+      { opacity: 1, y: 0, duration: 0.55, ease: "power2.out", stagger: 0.08 },
+      0.3,
     );
-  if (t.cta)
-    tl.to(t.cta, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.1");
 
-  // ---- PHASE 4 — the architecture draws itself around the chamber.
-  if (t.drawn.length)
-    tl.to(
-      t.drawn,
-      { strokeDashoffset: 0, duration: DUR.draw, ease: "power2.inOut", stagger: 0.06 },
-      2.55,
-    );
+  if (t.cta)
+    tl.to(t.cta, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4);
 
   tl.eventCallback("onComplete", () => {
     if (promoted.length) gsap.set(promoted, { willChange: "auto" });
@@ -151,12 +111,9 @@ export function createLegacyHeroIntro(t: LegacyHeroTargets): gsap.core.Timeline 
   return tl;
 }
 
-/** Reduced-motion path: present the fully-lit chamber, no movement. */
+/** Reduced-motion path: present everything immediately with no motion. */
 export function settleLegacyHero(t: LegacyHeroTargets): void {
-  if (t.overlay) gsap.set(t.overlay, { opacity: 0 });
-
   const shown = present<HTMLElement>([
-    t.vignette,
     t.emblem,
     t.eyebrow,
     t.cta,
@@ -164,10 +121,8 @@ export function settleLegacyHero(t: LegacyHeroTargets): void {
     ...t.supportLines,
   ]);
   if (shown.length)
-    gsap.set(shown, { opacity: 1, x: 0, y: 0, scale: 1, clearProps: "transform" });
+    gsap.set(shown, { opacity: 1, x: 0, y: 0, scale: 1, clearProps: "transform,opacity" });
 
-  if (t.headlineLines.length) gsap.set(t.headlineLines, { yPercent: 0 });
-  if (t.panelLeft) gsap.set(t.panelLeft, { xPercent: -100 });
-  if (t.panelRight) gsap.set(t.panelRight, { xPercent: 100 });
-  if (t.drawn.length) gsap.set(t.drawn, { strokeDashoffset: 0 });
+  if (t.headlineLines.length)
+    gsap.set(t.headlineLines, { yPercent: 0, clearProps: "transform" });
 }
